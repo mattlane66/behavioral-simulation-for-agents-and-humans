@@ -1,0 +1,217 @@
+"""Deterministic descriptive validation and conditional i.i.d. PPI inference.
+
+No result is human evidence or promotion of a simulation grade. Design and
+holdout independence are researcher attestations, not facts verified by code.
+"""
+from __future__ import annotations
+import argparse
+import json
+import math
+import random
+import statistics as st
+from collections import defaultdict
+from pathlib import Path
+from scarce_evidence import rectify_mean
+
+
+def number(x):
+    if type(x) not in (int,float) or not math.isfinite(x):
+        raise ValueError("Expected finite number")
+    return float(x)
+
+
+def paired(rows):
+    if not isinstance(rows,list) or len(rows)<2:
+        raise ValueError("At least two matched rows required")
+    ids=set()
+    out=[]
+    for r in rows:
+        key=r["unit_id"]
+        if not isinstance(key,str) or not key or key in ids:
+            raise ValueError("Unique matched unit IDs required")
+        ids.add(key)
+        out.append((number(r["prediction"]),number(r["human_outcome"])))
+    return out
+
+
+def ppi_interval(request):
+    """Asymptotic normal CI, conditional on fixed or independently tuned weight."""
+    confidence=number(request.get("confidence",.95))
+    if not 0<confidence<1:
+        raise ValueError("Confidence must lie in (0,1)")
+    result=rectify_mean(request)
+    def interval(mean,var):
+        if var<=0 or not math.isfinite(var):
+            return None
+        radius=st.NormalDist().inv_cdf((1+confidence)/2)*math.sqrt(var)
+        return [mean-radius,mean+radius]
+    return {**result,"confidence":confidence,
+            "interval":interval(result["rectified_mean"],result["estimated_variance"]),
+            "human_only_interval":interval(result["human_only_mean"],result["human_only_estimated_variance"]),
+            "interval_method":"ASYMPTOTIC_NORMAL_CONDITIONAL_ON_FIXED_WEIGHT",
+            "limitations":["Independent i.i.d. same-target samples and finite variances required.",
+                           "Small or degenerate samples can give unreliable or unavailable intervals.",
+                           "No coverage guarantee for weighted, clustered, finite-population or adaptive designs."]}
+
+
+def brier_reliability(rows):
+    """Binary Brier score and exact forecast-group decomposition.
+
+    Groups use identical stated forecast probabilities; sparse continuous forecasts
+    may overstate apparent resolution. This is not a fitted calibrator.
+    """
+    pairs=paired(rows)
+    groups=defaultdict(list)
+    for p,y in pairs:
+        if not 0<=p<=1 or y not in (0.,1.):
+            raise ValueError("Binary labels and probabilities in [0,1] required")
+        groups[p].append(y)
+    n=len(pairs)
+    base=st.mean(y for _,y in pairs)
+    bins=[{"probability":p,"n":len(ys),"observed_rate":st.mean(ys)}
+          for p,ys in sorted(groups.items())]
+    reliability=math.fsum(b["n"]/n*(b["probability"]-b["observed_rate"])**2 for b in bins)
+    resolution=math.fsum(b["n"]/n*(b["observed_rate"]-base)**2 for b in bins)
+    uncertainty=base*(1-base)
+    return {"n":n,"base_rate":base,"brier":st.mean((p-y)**2 for p,y in pairs),
+            "reliability":reliability,"resolution":resolution,"uncertainty":uncertainty,
+            "groups":bins,"grouping":"EXACT_FORECAST_VALUES",
+            "note":"Descriptive on supplied rows; use independent holdout and sufficient group counts."}
+
+
+def risk_coverage(rows, threshold):
+    """Accept increasingly permissive predicted-error thresholds; ties enter together."""
+    pairs=paired(rows)
+    threshold=number(threshold)
+    if not 0<=threshold<=1 or any(not 0<=v<=1 for pair in pairs for v in pair):
+        raise ValueError("Errors and decision threshold must be in [0,1]")
+    by_score=defaultdict(list)
+    for p,y in pairs:
+        by_score[p].append(y)
+    n=len(pairs)
+    count=bad=0
+    total=0.
+    points=[{"max_predicted_error":None,"coverage":0.,"accepted":0,"risk":None,"mean_actual_error":None}]
+    for score,ys in sorted(by_score.items()):
+        count+=len(ys)
+        bad+=sum(y>=threshold for y in ys)
+        total+=math.fsum(ys)
+        points.append({"max_predicted_error":score,"coverage":count/n,"accepted":count,
+                       "risk":bad/count,"mean_actual_error":total/count})
+    return {"n":n,"decision_error_threshold":threshold,"points":points,
+            "rule":"accept predicted error <= cutoff; actual error >= threshold is failure"}
+
+
+def ranks(values):
+    order=sorted(range(len(values)),key=lambda i:values[i])
+    result=[0.]*len(values)
+    i=0
+    while i<len(order):
+        j=i+1
+        while j<len(order) and values[order[j]]==values[order[i]]: j+=1
+        for k in order[i:j]: result[k]=(i+1+j)/2
+        i=j
+    return result
+
+
+def association_distortion(rows):
+    """Matched numeric item profiles; adaptation of Park v4 structural diagnostics."""
+    if not isinstance(rows,list) or len(rows)<3:
+        raise ValueError("At least three matched profiles required")
+    ids=set()
+    human=[]
+    model=[]
+    items=None
+    for row in rows:
+        key=row["unit_id"]
+        h,p=row["human"],row["model"]
+        if not isinstance(key,str) or not key or key in ids:
+            raise ValueError("Unique unit IDs required")
+        ids.add(key)
+        if not isinstance(h,dict) or not isinstance(p,dict) or set(h)!=set(p):
+            raise ValueError("Matched item dictionaries required")
+        if items is None: items=sorted(h)
+        if set(h)!=set(items) or len(items)<2:
+            raise ValueError("Complete aligned items; missingness must be handled externally")
+        human.append([number(h[i]) for i in items])
+        model.append([number(p[i]) for i in items])
+    hcols=list(zip(*human))
+    pcols=list(zip(*model))
+    def corr(x,y):
+        return st.correlation(ranks(x),ranks(y)) if len(set(x))>1 and len(set(y))>1 else None
+    relations=[]
+    for i in range(len(items)):
+        for j in range(i+1,len(items)):
+            h,p=corr(hcols[i],hcols[j]),corr(pcols[i],pcols[j])
+            relations.append({"items":[items[i],items[j]],"human_spearman":h,"model_spearman":p,
+                              "absolute_gap":abs(h-p) if h is not None and p is not None else None})
+    valid=[r for r in relations if r["absolute_gap"] is not None]
+    h_strength=st.mean(abs(r["human_spearman"]) for r in valid) if valid else None
+    p_strength=st.mean(abs(r["model_spearman"]) for r in valid) if valid else None
+    return {"n":len(rows),"relations":relations,"valid_relations":len(valid),
+            "undefined_relations":len(relations)-len(valid),
+            "mean_absolute_association_gap":st.mean(r["absolute_gap"] for r in valid) if valid else None,
+            "absolute_association_strength_ratio":p_strength/h_strength if h_strength else None,
+            "human_mean_absolute_association":h_strength,"model_mean_absolute_association":p_strength}
+
+
+def grouped_error_bootstrap(request):
+    """Percentile interval for row-weighted MAE; resample independent groups together."""
+    rows=request["rows"]
+    design=request["design"]
+    if design.get("independent_groups_attested") is not True or not isinstance(design.get("group_definition"),str) or not design["group_definition"].strip():
+        raise ValueError("Declare and attest independent sampling groups")
+    pairs=paired(rows)
+    groups=defaultdict(list)
+    for row,(p,y) in zip(rows,pairs,strict=True):
+        key=row["group_id"]
+        if not isinstance(key,str) or not key: raise ValueError("Explicit group ID required")
+        groups[key].append(abs(p-y))
+    if len(groups)<2: raise ValueError("At least two independent groups required")
+    draws=request["draws"]
+    seed=request["seed"]
+    confidence=number(request.get("confidence",.95))
+    if type(draws) is not int or not 100<=draws<=20000 or type(seed) is not int or not 0<confidence<1:
+        raise ValueError("Declare seed, 100–20000 draws and confidence in (0,1)")
+    summaries=[(math.fsum(v),len(v)) for _,v in sorted(groups.items())]
+    rng=random.Random(seed)
+    estimates=[]
+    for _ in range(draws):
+        sample=rng.choices(summaries,k=len(summaries))
+        estimates.append(math.fsum(s for s,_ in sample)/sum(n for _,n in sample))
+    estimates.sort()
+    def quantile(p):
+        i=p*(len(estimates)-1)
+        lo=math.floor(i)
+        hi=math.ceil(i)
+        return estimates[lo]+(i-lo)*(estimates[hi]-estimates[lo])
+    tail=(1-confidence)/2
+    return {"n_rows":len(rows),"n_groups":len(groups),"row_weighted_mae":st.mean(abs(p-y) for p,y in pairs),
+            "interval":[quantile(tail),quantile(1-tail)],"confidence":confidence,
+            "draws":draws,"seed":seed,"method":"GROUP_PERCENTILE_BOOTSTRAP",
+            "note":"Independence attested, not proven; few groups or nonrepresentative sampling undermine inference."}
+
+
+def run(request):
+    op=request["operation"]
+    if op=="ppi_interval": out=ppi_interval(request)
+    elif op=="brier_reliability": out=brier_reliability(request["rows"])
+    elif op=="risk_coverage": out=risk_coverage(request["rows"],request["threshold"])
+    elif op=="association_distortion": out=association_distortion(request["rows"])
+    elif op=="grouped_error_bootstrap": out=grouped_error_bootstrap(request)
+    else: raise ValueError("Unknown evaluation operation")
+    return {"operation":op,"validation_status":"NOT_ASSESSED","grade_promotion":False,"result":out}
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("input",type=Path)
+    parser.add_argument("output",type=Path)
+    args=parser.parse_args()
+    result=run(json.loads(args.input.read_text(encoding="utf-8")))
+    with args.output.open("x",encoding="utf-8") as out:
+        json.dump(result,out,indent=2,allow_nan=False)
+        out.write("\n")
+
+
+if __name__=="__main__": main()
