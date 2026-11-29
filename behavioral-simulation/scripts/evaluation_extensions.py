@@ -1,0 +1,200 @@
+"""Source-inspired evaluation kernels. No empirical grade promotion."""
+from __future__ import annotations
+import math
+import random
+import statistics as st
+from collections import Counter, defaultdict
+from mathematical_evaluation import number, paired
+
+
+def ordinal_w1(a,b,low,high):
+    if not a or not b or high<=low: raise ValueError("Invalid scale or empty group")
+    if any(not low<=x<=high for x in a+b): raise ValueError("Out of range")
+    points=sorted(set(a+b))
+    ca,cb=Counter(a),Counter(b)
+    pa=pb=total=0.
+    for x,y in zip(points,points[1:]):
+        pa+=ca[x]/len(a); pb+=cb[x]/len(b)
+        total+=abs(pa-pb)*(y-x)
+    return total
+
+
+def item_distortion(request):
+    """Complete paired item records; explicit numeric scales and item aggregation."""
+    rows=request["rows"]
+    scales=request["scales"]
+    if not scales or len(rows)<2: raise ValueError("Need declared items and paired participants")
+    keys=set(scales)
+    ids=set()
+    by_item={}
+    for row in rows:
+        key=row["unit_id"]
+        if not isinstance(key,str) or not key or key in ids: raise ValueError("Unique participant IDs")
+        ids.add(key)
+        if set(row["human"])!=keys or set(row["model"])!=keys:
+            raise ValueError("Complete aligned items; missingness not silently imputed")
+    for item in sorted(keys):
+        lo,hi=map(number,scales[item])
+        h=[number(r["human"][item]) for r in rows]; p=[number(r["model"][item]) for r in rows]
+        w=ordinal_w1(h,p,lo,hi)
+        hs,ps=st.stdev(h),st.stdev(p)
+        by_item[item]={"glass_delta":(st.mean(p)-st.mean(h))/hs if hs else None,
+                       "sd_ratio":ps/hs if hs else None,"wasserstein":w,
+                       "normalized_wasserstein":w/(hi-lo),"human_mean":st.mean(h),"model_mean":st.mean(p)}
+    ds=[abs(r["glass_delta"]) for r in by_item.values() if r["glass_delta"] is not None]
+    rs=[r["sd_ratio"] for r in by_item.values() if r["sd_ratio"] is not None]
+    return {"items":by_item,"n":len(rows),"mean_absolute_glass_delta":st.mean(ds) if ds else None,
+            "median_sd_ratio":st.median(rs) if rs else None,
+            "median_normalized_wasserstein":st.median(r["normalized_wasserstein"] for r in by_item.values()),
+            "undefined_standardized_items":len(keys)-len(ds)}
+
+
+def retest_accuracy(request):
+    """Per-person raw and retest-relative accuracy; undefined zero denominators retained."""
+    rows=request["rows"]
+    seen=set(); raw=[]; retest=[]; ratios=[]
+    for r in rows:
+        key=r["unit_id"]
+        if not isinstance(key,str) or not key or key in seen: raise ValueError("Unique IDs")
+        seen.add(key)
+        h,p,t=r["human"],r["model"],r["retest"]
+        if not isinstance(h,list) or not h or len(h)!=len(p) or len(h)!=len(t):
+            raise ValueError("Aligned nonempty item responses required")
+        if any(v is None or isinstance(v,(dict,list)) for v in h+p+t):
+            raise ValueError("Missing or non-scalar response")
+        a=sum(x==y for x,y in zip(h,p))/len(h)
+        b=sum(x==y for x,y in zip(h,t))/len(h)
+        raw.append(a); retest.append(b)
+        if b>0: ratios.append(a/b)
+    if not raw: raise ValueError("No participants")
+    return {"n":len(raw),"mean_person_raw_accuracy":st.mean(raw),"mean_person_retest":st.mean(retest),
+            "mean_person_retest_ratio":st.mean(ratios) if ratios else None,"undefined_ratios":len(raw)-len(ratios),
+            "note":"Unclipped ratios; source-specific recoding/clipping must be separately matched."}
+
+
+def subgroup_error(request):
+    """Declared outcome bounds, study-level means and group error disparities."""
+    rows=request["rows"]; pairs=paired(rows)
+    groups=defaultdict(list); studies=defaultdict(list)
+    for r,(p,y) in zip(rows,pairs,strict=True):
+        lo,hi=map(number,r["bounds"])
+        if hi<=lo or not lo<=p<=hi or not lo<=y<=hi: raise ValueError("Invalid declared response range")
+        g,s=r["group_id"],r["study_id"]
+        if not all(isinstance(x,str) and x for x in (g,s)): raise ValueError("Group and study required")
+        error=abs(p-y)/(hi-lo)
+        groups[g].append(error); studies[s].append(error)
+    stats={g:{"n":len(v),"normalized_mae":st.mean(v)} for g,v in sorted(groups.items())}
+    vals=[r["normalized_mae"] for r in stats.values()]
+    return {"groups":stats,"group_max_min_error":max(vals)-min(vals),
+            "study_macro_normalized_mae":st.mean(st.mean(v) for v in studies.values()),
+            "n_studies":len(studies),"note":"Descriptive subgroup performance, not causal fairness or representative inference."}
+
+
+def empirical_sampling_baseline(request):
+    """Same-size empirical resampling W1 comparator with a fixed seed."""
+    vals=[number(x) for x in request["reference"]]; lo,hi=map(number,request["bounds"])
+    n,draws,seed=request["sample_size"],request["draws"],request["seed"]
+    if type(n) is not int or n<1 or type(draws) is not int or not 1<=draws<=20000 or type(seed) is not int:
+        raise ValueError("Declare sample size, bounded draws and seed")
+    if not vals or hi<=lo or any(not lo<=v<=hi for v in vals): raise ValueError("Invalid reference")
+    rng=random.Random(seed)
+    d=[ordinal_w1(vals,rng.choices(vals,k=n),lo,hi) for _ in range(draws)]
+    return {"mean_w1":st.mean(d),"normalized_mean_w1":st.mean(d)/(hi-lo),"draws":draws,"seed":seed,
+            "note":"Empirical resampling comparator, not an unattainable upper bound."}
+
+
+def intervention_effect(request):
+    """Matched-arm or paired within-unit effects; no causal claim from an attestation."""
+    design=request["design"]
+    if design not in ("INDEPENDENT_ARMS","PAIRED"):
+        raise ValueError("Unsupported design")
+    binary=request.get("binary",False)
+    if type(binary) is not bool: raise ValueError("binary must be boolean")
+    def vals(rows):
+        pairs=paired(rows)
+        if binary and any(x not in (0.,1.) for pair in pairs for x in pair):
+            raise ValueError("Binary outcomes must be 0/1")
+        return [y for p,y in pairs],[p for p,y in pairs]
+    control,treat=request["control"],request["treatment"]
+    hc,pc=vals(control); ht,pt=vals(treat)
+    cids=[r["unit_id"] for r in control]; tids=[r["unit_id"] for r in treat]
+    if design=="PAIRED" and cids!=tids: raise ValueError("Paired rows must share ordered IDs")
+    if design=="INDEPENDENT_ARMS" and set(cids)&set(tids): raise ValueError("Arms overlap")
+    def effect(c,t):
+        raw=st.mean(t)-st.mean(c)
+        if binary: return raw,2*(math.asin(math.sqrt(st.mean(t)))-math.asin(math.sqrt(st.mean(c))))
+        if design=="PAIRED":
+            sd=st.stdev([a-b for a,b in zip(t,c)])
+        else:
+            sd=math.sqrt(((len(c)-1)*st.variance(c)+(len(t)-1)*st.variance(t))/(len(c)+len(t)-2))
+        return raw,raw/sd if sd else None
+    h,hs=effect(hc,ht); p,ps=effect(pc,pt)
+    return {"human_raw_effect":h,"model_raw_effect":p,"raw_effect_gap":p-h,
+            "human_standardized_effect":hs,"model_standardized_effect":ps,
+            "standardized_effect_ratio":ps/hs if hs not in (None,0) and ps is not None else None,
+            "note":"Descriptive effects under declared design; causal identification and near-zero ratio stability require review."}
+
+
+def joint_distortion(request):
+    """Compare two-item joint PMFs versus matching marginals."""
+    rows=request["rows"]; ids=set(); h=Counter(); p=Counter()
+    for r in rows:
+        key=r["unit_id"]
+        if not isinstance(key,str) or not key or key in ids: raise ValueError("Unique unit IDs")
+        ids.add(key)
+        a,b=r["human"],r["model"]
+        if len(a)!=2 or len(b)!=2 or any(not isinstance(x,str) or not x for x in a+b):
+            raise ValueError("Two declared categorical items")
+        h[tuple(a)]+=1; p[tuple(b)]+=1
+    n=len(ids)
+    if not n: raise ValueError("No records")
+    joint=sum(abs(h[k]-p[k]) for k in h.keys()|p.keys())/(2*n)
+    margins=[]
+    for i in (0,1):
+        a,b=Counter(),Counter()
+        for k,v in h.items(): a[k[i]]+=v
+        for k,v in p.items(): b[k[i]]+=v
+        margins.append(sum(abs(a[k]-b[k]) for k in a.keys()|b.keys())/(2*n))
+    return {"n":n,"joint_tvd":joint,"marginal_tvd":margins}
+
+
+def measurement_artifacts(request):
+    """Repeated model draws compared with human between-person spread and heaping."""
+    rows=request["rows"]; ids=set(); hs=[]; within=[]; all_draws=[]
+    step=number(request["heaping_step"])
+    if step<=0: raise ValueError("Positive heaping step")
+    for r in rows:
+        key=r["unit_id"]
+        if not isinstance(key,str) or not key or key in ids: raise ValueError("Unique IDs")
+        ids.add(key); hs.append(number(r["human"]))
+        draws=[number(x) for x in r["draws"]]
+        if len(draws)<2: raise ValueError("At least two model draws per profile")
+        all_draws.extend(draws); within.append(st.variance(draws))
+    if len(hs)<2: raise ValueError("Need two profiles")
+    def heap(x): return sum(math.isclose(v/step,round(v/step),rel_tol=0,abs_tol=1e-8) for v in x)/len(x)
+    return {"human_between_variance":st.variance(hs),"mean_model_within_variance":st.mean(within),
+            "human_heaping_rate":heap(hs),"draw_heaping_rate":heap(all_draws),
+            "note":"Draw variation is not posterior uncertainty or prediction error."}
+
+
+def ppi_allocation(request):
+    """Planning variance for fixed lambda, independent i.i.d. samples, pilot moments."""
+    vp,vr,lam=map(number,(request["prediction_variance"],request["residual_variance"],request["weight"]))
+    ch,cu,budget=map(number,(request["human_cost"],request["unlabeled_cost"],request["budget"]))
+    if min(vp,vr)<0 or not 0<=lam<=1 or min(ch,cu,budget)<=0 or budget/ch>100000:
+        raise ValueError("Invalid or unbounded allocation inputs")
+    best=None
+    for nh in range(2,math.floor(budget/ch)+1):
+        nu=math.floor((budget-nh*ch)/cu)
+        if nu<2: continue
+        variance=lam**2*vp/nu+vr/nh
+        candidate=(variance,-nh,nu)
+        if best is None or candidate<best: best=candidate
+    if best is None: raise ValueError("Budget cannot support two samples")
+    return {"n_human":-best[1],"n_unlabeled":best[2],"planned_variance":best[0],
+            "note":"Conditional planning calculation using supplied pilot moments and fixed weight; not achieved precision."}
+
+
+OPERATIONS={"item_distortion":item_distortion,"retest_accuracy":retest_accuracy,"subgroup_error":subgroup_error,
+            "empirical_sampling_baseline":empirical_sampling_baseline,"intervention_effect":intervention_effect,
+            "joint_distortion":joint_distortion,"measurement_artifacts":measurement_artifacts,"ppi_allocation":ppi_allocation}

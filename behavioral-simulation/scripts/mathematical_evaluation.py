@@ -199,7 +199,12 @@ def run(request):
     elif op=="risk_coverage": out=risk_coverage(request["rows"],request["threshold"])
     elif op=="association_distortion": out=association_distortion(request["rows"])
     elif op=="grouped_error_bootstrap": out=grouped_error_bootstrap(request)
-    else: raise ValueError("Unknown evaluation operation")
+    else:
+        from evaluation_extensions import OPERATIONS as metrics
+        from agent_primitives import OPERATIONS as agents
+        ops={**metrics,**agents}
+        if op not in ops: raise ValueError("Unknown evaluation operation")
+        out=ops[op](request)
     return {"operation":op,"validation_status":"NOT_ASSESSED","grade_promotion":False,"result":out}
 
 
