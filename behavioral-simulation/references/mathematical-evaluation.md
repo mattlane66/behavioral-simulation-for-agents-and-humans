@@ -28,3 +28,12 @@ All dispatch through mathematical_evaluation.py. See source and fixtures for exa
 | branch_diffusion | Social Simulacra/agent-dynamics-inspired bounded synchronous scenario branching with common seeded random numbers, separate independent adoption/exposure/abandonment. No actual language generation or estimated probabilities. |
 
 Use declared human outcomes for empirical metrics and explicit synthetic inputs for scenarios. Audit independent splits and permission separately. Neither successful fixture nor parameter fit proves transfer.
+
+## Further calibration, structure and replication diagnostics
+
+- isotonic_error_calibration: independent calibration and test group_id and unit_id, score and actual_error in [0,1], frozen design attestations, failure_threshold. Pool adjacent violators on calibration only and report held-out Brier, raw and constant baselines, risk–coverage and out-of-range scores. This is a simple adapted calibrator, not Simile's trained model.
+- dimensional_distortion: matched complete human/model numeric item dictionaries and explicit shrinkage in [0,1]; optional complete numeric covariate. Shared nonconstant item set, Spearman correlation matrices, identity shrinkage, first eigenvalue share and optional covariate Pearson association. Source-specific Park regularization and coding are not claimed.
+- coefficient_distortion: matched rows with declared complete common numeric feature dictionary, human_outcome and prediction; QR linear least squares. Report coefficient differences and sign reversal. No causal inference or source-specific Bisbee reanalysis.
+- fixed_frame_replay: full known outcome frame with one frozen prediction per unit, fixed weight, label_counts, draws and seed. Common sampled labels without replacement, human-only and rectified point-error curves, no i.i.d. confidence interval. Not a reconstruction of Krsteski's exact Table 2 or training allocation.
+
+All are callable through the same CLI. Source datasets and prospective independent outcomes are still essential for actual validation.

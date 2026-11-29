@@ -202,7 +202,8 @@ def run(request):
     else:
         from evaluation_extensions import OPERATIONS as metrics
         from agent_primitives import OPERATIONS as agents
-        ops={**metrics,**agents}
+        from calibration_extensions import OPERATIONS as calibration
+        ops={**metrics,**agents,**calibration}
         if op not in ops: raise ValueError("Unknown evaluation operation")
         out=ops[op](request)
     return {"operation":op,"validation_status":"NOT_ASSESSED","grade_promotion":False,"result":out}
