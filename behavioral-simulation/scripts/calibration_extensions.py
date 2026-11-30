@@ -179,5 +179,51 @@ def fixed_frame_replay(request):
             "note":"Retrospective fixed frame benchmark with frozen predictor and common random splits. No population CI."}
 
 
+def fixed_frame_design(request):
+    """Fixed-weight difference estimator, simple random sampling without replacement."""
+    design=request["design"]
+    for field in ("complete_frame_attested","srs_without_replacement_attested",
+                  "weight_frozen_before_sampling","predictions_frozen_before_sampling"):
+        if design.get(field) is not True:
+            raise ValueError("Missing design attestation: "+field)
+    rows=request["frame"]
+    if not isinstance(rows,list) or not rows:
+        raise ValueError("Nonempty fixed frame required")
+    predictions={}
+    for row in rows:
+        key=row["unit_id"]
+        if not isinstance(key,str) or not key or key in predictions:
+            raise ValueError("Unique frame unit IDs required")
+        predictions[key]=number(row["prediction"])
+    labels=request["labels"]
+    if not isinstance(labels,list) or not labels:
+        raise ValueError("Nonempty labeled sample required")
+    w=number(request["weight"])
+    if not 0<=w<=1: raise ValueError("Fixed weight must be in [0,1]")
+    seen=set(); residuals=[]; outcomes=[]
+    for row in labels:
+        key=row["unit_id"]
+        if not isinstance(key,str) or key not in predictions or key in seen:
+            raise ValueError("Labels must be unique members of the fixed frame")
+        seen.add(key); y=number(row["human_outcome"])
+        outcomes.append(y); residuals.append(y-w*predictions[key])
+    n,N=len(labels),len(rows)
+    if n<2 and n<N: raise ValueError("At least two labels required to estimate variance")
+    fpc=1-n/N
+    estimate=st.mean(outcomes) if n==N else w*st.mean(predictions.values())+st.mean(residuals)
+    variance=fpc*st.variance(residuals)/n if n<N else 0.
+    human_variance=fpc*st.variance(outcomes)/n if n<N else 0.
+    return {"frame_n":N,"label_n":n,"weight":w,"finite_population_correction":fpc,
+            "estimate":estimate,"estimated_design_variance":variance,
+            "estimated_design_se":math.sqrt(variance),
+            "human_only_estimate":st.mean(outcomes),
+            "human_only_estimated_design_variance":human_variance,
+            "method":"FIXED_WEIGHT_SRSWOR_DIFFERENCE_ESTIMATOR",
+            "census":n==N,"interval":None,
+            "note":"Design-unbiased point and variance estimators under attested fixed-frame SRS. "
+                   "No confidence interval or coverage claim. Zero sample residual variance need not mean zero uncertainty. "
+                   "No adaptive weight, clustered, stratified, or unequal-probability inference."}
+
+
 OPERATIONS={"isotonic_error_calibration":isotonic_error_calibration,"dimensional_distortion":dimensional_distortion,
-            "coefficient_distortion":coefficient_distortion,"fixed_frame_replay":fixed_frame_replay}
+            "coefficient_distortion":coefficient_distortion,"fixed_frame_replay":fixed_frame_replay,"fixed_frame_design":fixed_frame_design}
