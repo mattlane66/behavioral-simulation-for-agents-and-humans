@@ -11,7 +11,7 @@ import random
 import statistics as st
 from collections import defaultdict
 from pathlib import Path
-from scarce_evidence import rectify_mean
+from scarce_evidence import _rows, rectify_mean
 
 
 def number(x):
@@ -34,8 +34,75 @@ def paired(rows):
     return out
 
 
+def ppi_plus_plus_mean(request):
+    """Scalar same-label PPI++, Angelopoulos et al. v2 Example 6.1 and Algorithm 2.
+
+    Empirical moments use divisor m, not m-1. The predictor must be frozen
+    independently of both samples; the tuning rule, not its value, is frozen.
+    """
+    design = request["design"]
+    for field in ("same_target_distribution", "independent_iid_samples",
+                  "real_covariate_frame", "real_human_labels",
+                  "frozen_independent_predictor", "tuning_rule_predeclared"):
+        if design.get(field) is not True:
+            raise ValueError("Missing design attestation: " + field)
+    for field in ("population", "estimand", "model_version", "provenance"):
+        if not isinstance(design.get(field), str) or not design[field].strip():
+            raise ValueError("Missing design metadata: " + field)
+    if "weight" in request or "tuning" in request:
+        raise ValueError("Same-label tuning cannot also take a fixed weight or pilot")
+    ui, u, _ = _rows(request["unlabeled"])
+    hi, p, y = _rows(request["labeled"], True)
+    if ui & hi:
+        raise ValueError("Labeled and unlabeled units overlap")
+    confidence = number(request.get("confidence", .95))
+    if not 0 < confidence < 1:
+        raise ValueError("Confidence must lie in (0,1)")
+    n, N = len(y), len(u)
+    pooled_var = st.pvariance(p + u)
+    covariance = st.covariance(y, p) * (n - 1) / n
+    weight = covariance / ((1 + n / N) * pooled_var) if pooled_var else 0.0
+    residual = [a - weight * b for a, b in zip(y, p, strict=True)]
+    estimate = st.mean(y) + weight * (st.mean(u) - st.mean(p))
+    variance = weight ** 2 * pooled_var / N + st.pvariance(residual) / n
+    baseline = st.pvariance(y) / n
+    if not all(math.isfinite(x) for x in (weight, estimate, variance, baseline)):
+        raise ValueError("Nonfinite PPI++ output")
+    z = st.NormalDist().inv_cdf((1 + confidence) / 2)
+
+    def interval(mean, var):
+        if var <= 0:
+            return None
+        radius = z * math.sqrt(var)
+        return [mean - radius, mean + radius]
+
+    return {"evidence_type": "SIMULATED_ESTIMATE",
+            "estimate_basis": "MODEL_ASSISTED_STATISTICAL_ESTIMATE",
+            "method": "PPI_PLUS_PLUS_SCALAR_MEAN",
+            "weight_selection": "SAME_LABEL_UNCONSTRAINED_PLUGIN",
+            "weight": weight, "n_human": n, "n_real_covariate_units": N,
+            "human_only_mean": st.mean(y), "raw_prediction_mean": st.mean(u),
+            "rectified_mean": estimate, "estimated_variance": variance,
+            "human_only_estimated_variance": baseline,
+            "confidence": confidence, "interval": interval(estimate, variance),
+            "human_only_interval": interval(st.mean(y), baseline),
+            "interval_method": "ASYMPTOTIC_NORMAL_SAME_LABEL_PLUGIN",
+            "moment_convention": "EMPIRICAL_DIVISOR_M",
+            "degenerate_pooled_predictions": pooled_var == 0,
+            "design_attested_not_verified": True, "grade_promotion": False,
+            "limitations": [
+                "Independent i.i.d. same-target samples; frozen independent predictor.",
+                "Asymptotic inference, not finite-sample unbiasedness or guaranteed gain.",
+                "Not valid for finite-population, clustered, weighted or adaptive sampling.",
+                "Constant predictions fall back to the human-only estimate."]}
+
+
 def ppi_interval(request):
     """Asymptotic normal CI, conditional on fixed or independently tuned weight."""
+    if request.get("tuning_mode") == "SAME_LABEL_PPI_PLUS_PLUS":
+        return ppi_plus_plus_mean(request)
+    if "tuning_mode" in request:
+        raise ValueError("Unknown PPI tuning mode")
     confidence=number(request.get("confidence",.95))
     if not 0<confidence<1:
         raise ValueError("Confidence must lie in (0,1)")
