@@ -195,6 +195,61 @@ def ppi_allocation(request):
             "note":"Conditional planning calculation using supplied pilot moments and fixed weight; not achieved precision."}
 
 
-OPERATIONS={"item_distortion":item_distortion,"retest_accuracy":retest_accuracy,"subgroup_error":subgroup_error,
+def socsci210_evaluate(request):
+    """SocSci210 v1 §3.2: response accuracy and cell/study macro W1.
+
+    Ground-truth cell range is the paper's stated normalization. Equal-size
+    paired empirical distributions have W1 equal to mean sorted-pair distance.
+    Constant cells are rejected explicitly because the source formula is undefined.
+    """
+    design = request["design"]
+    if design.get("holdout_predictions_attested") is not True:
+        raise ValueError("Held-out predictions must be attested")
+    for field in ("dataset_revision", "model_revision", "split_id", "provenance"):
+        if not isinstance(design.get(field), str) or not design[field].strip():
+            raise ValueError("Missing design metadata: " + field)
+    rows = request["rows"]
+    values = paired(rows)
+    cells = defaultdict(list)
+    for row, (p, y) in zip(rows, values, strict=True):
+        key = tuple(row[name] for name in ("study_id", "condition_id", "outcome_id"))
+        if any(not isinstance(v, str) or not v.strip() for v in key):
+            raise ValueError("Explicit study, condition and outcome IDs required")
+        cells[key].append((p, y))
+    study_errors = defaultdict(list)
+    study_w1 = defaultdict(list)
+    cell_results = []
+    for (study, condition, outcome), pairs in sorted(cells.items()):
+        predictions, human = map(list, zip(*pairs))
+        lo, hi = min(human), max(human)
+        width = hi - lo
+        if not math.isfinite(width) or width <= 0:
+            raise ValueError("Undefined ground-truth range for cell " + repr((study, condition, outcome)))
+        errors = [abs(p - y) / width for p, y in pairs]
+        w1 = st.mean(abs(p - y) / width for p, y in
+                     zip(sorted(predictions), sorted(human), strict=True))
+        if not all(math.isfinite(x) for x in (*errors, w1)):
+            raise ValueError("Nonfinite normalized distance")
+        study_errors[study].extend(errors)
+        study_w1[study].append(w1)
+        cell_results.append({"study_id": study, "condition_id": condition,
+                             "outcome_id": outcome, "n": len(pairs),
+                             "human_min": lo, "human_max": hi,
+                             "normalized_mae": st.mean(errors), "normalized_w1": w1,
+                             "predictions_outside_observed_range":
+                                 sum(not lo <= p <= hi for p in predictions)})
+    studies = [{"study_id": s, "n_responses": len(study_errors[s]),
+                "n_cells": len(study_w1[s]), "individual_accuracy": 1 - st.mean(study_errors[s]),
+                "distribution_distance": st.mean(study_w1[s])} for s in sorted(study_errors)]
+    return {"method": "SOCSCI210_V1_SECTION_3_2_METRICS",
+            "individual_accuracy": st.mean(s["individual_accuracy"] for s in studies),
+            "distribution_distance": st.mean(s["distribution_distance"] for s in studies),
+            "n_studies": len(studies), "n_cells": len(cell_results), "n_responses": len(rows),
+            "studies": studies, "cells": cell_results, "design_attested_not_verified": True,
+            "note": "No clipping; predictions beyond observed extrema flagged. Constant cells rejected. "
+                    "Source splits and model training are not verified by this operation."}
+
+
+OPERATIONS={"socsci210_evaluate":socsci210_evaluate,"item_distortion":item_distortion,"retest_accuracy":retest_accuracy,"subgroup_error":subgroup_error,
             "empirical_sampling_baseline":empirical_sampling_baseline,"intervention_effect":intervention_effect,
             "joint_distortion":joint_distortion,"measurement_artifacts":measurement_artifacts,"ppi_allocation":ppi_allocation}
