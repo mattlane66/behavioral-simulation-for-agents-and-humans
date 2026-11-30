@@ -43,3 +43,7 @@ python evals/socsci210_public_baseline.py path/to/socsci210
 Bisbee uses pandas, pyreadr and SciPy. SocSci210 uses PyArrow and the existing
 simulation evaluator. Results are empirical benchmark computations. They do
 not validate Lead User recommendations or raise any simulation's evidence grade.
+
+### SocSci210 source-style reference comparators
+
+With seed `20261130` the public replay combined both participant halves in the 40 designated test studies for the reference comparators. It retained 482,568 public responses across 801 cells and omitted 74 responses across two constant cells. The continuous uniform benchmark gave expected accuracy 0.610361 and distribution W1 0.196399. The 100 within-cell bootstrap draws gave macro W1 0.013162. The published evaluator, exact draw schedule, repeated-person resampling convention and model outputs remain unaudited at this scale. The [aggregate receipt](../evals/socsci210-reference-comparators-results.json) preserves the dataset revision and seed.

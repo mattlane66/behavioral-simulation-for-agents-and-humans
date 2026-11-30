@@ -68,7 +68,7 @@ def ppi_plus_plus_mean(request):
     baseline = st.pvariance(y) / n
     if not all(math.isfinite(x) for x in (weight, estimate, variance, baseline)):
         raise ValueError("Nonfinite PPI++ output")
-    z = st.NormalDist().inv_cdf((1 + confidence) / 2)
+    z = -st.NormalDist().inv_cdf((1 - confidence) / 2)
 
     def interval(mean, var):
         if var <= 0:
@@ -110,7 +110,7 @@ def ppi_interval(request):
     def interval(mean,var):
         if var<=0 or not math.isfinite(var):
             return None
-        radius=st.NormalDist().inv_cdf((1+confidence)/2)*math.sqrt(var)
+        radius=-st.NormalDist().inv_cdf((1-confidence)/2)*math.sqrt(var)
         return [mean-radius,mean+radius]
     return {**result,"confidence":confidence,
             "interval":interval(result["rectified_mean"],result["estimated_variance"]),
@@ -262,6 +262,9 @@ def grouped_error_bootstrap(request):
 def run(request):
     op=request["operation"]
     if op=="ppi_interval": out=ppi_interval(request)
+    elif op=="ppi_linear_regression":
+        from ppi_linear import ppi_linear_regression
+        out=ppi_linear_regression(request)
     elif op=="brier_reliability": out=brier_reliability(request["rows"])
     elif op=="risk_coverage": out=risk_coverage(request["rows"],request["threshold"])
     elif op=="association_distortion": out=association_distortion(request["rows"])

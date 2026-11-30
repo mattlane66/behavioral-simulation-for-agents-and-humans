@@ -16,7 +16,7 @@ import sys
 from pyarrow.parquet import ParquetFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "behavioral-simulation/scripts"))
-from evaluation_extensions import socsci210_evaluate
+from evaluation_extensions import socsci210_evaluate, socsci210_reference_baselines
 
 REVISION = "048481111a4425ed83dc0eacf15f8431f252b21a"
 COLUMNS = ["study_id", "participant", "sample_id", "condition_num", "task_num", "response"]
@@ -27,7 +27,7 @@ def hash_index(*values):
     return int.from_bytes(sha256(data).digest()[:8], "big")
 
 
-def evaluate(root, revision):
+def evaluate(root, revision, source_baselines_seed=None):
     split = json.loads((root / "participant_mapping.json").read_text(encoding="utf-8"))
     seen, unseen = map(set, (split["seen"], split["unseen"]))
     files = sorted(root.glob("train-*-of-00017.parquet"))
@@ -87,7 +87,7 @@ def evaluate(root, revision):
             "individual_accuracy", "distribution_distance", "n_studies", "n_cells", "n_responses",
         )
         report[method] = {key: scores[key] for key in aggregate_fields}
-    return {
+    result = {
         "dataset_revision": revision, "verified_row_count": all_counts.total(),
         "verified_study_count": len(all_counts), "official_study_split_counts": [len(seen), len(unseen)],
         "calibration_responses": sum(map(len, calibration.values())),
@@ -98,9 +98,32 @@ def evaluate(root, revision):
                   "No fine-tuned model replay, calibration claim for an LLM, or unseen-study prediction.",
     }
 
+    if source_baselines_seed is not None:
+        reference = []
+        skipped = Counter()
+        for study, condition, task in calibration.keys() | holdout.keys():
+            key = study, condition, task
+            original = calibration.get(key, []) + [value for _, value in holdout.get(key, [])]
+            if len(set(original)) < 2:
+                skipped["cells"] += 1
+                skipped["responses"] += len(original)
+                continue
+            reference.append({"study_id": study, "condition_id": condition,
+                              "outcome_id": task, "responses": original})
+        scores = socsci210_reference_baselines({"seed": source_baselines_seed, "cells": reference})
+        result["source_reference_comparators"] = {
+            **{key: value for key, value in scores.items() if key != "studies"},
+            "studies": len(scores["studies"]), "cells": len(reference),
+            "responses": sum(len(cell["responses"]) for cell in reference),
+            "undefined_range_omissions": dict(skipped),
+        }
+    return result
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dataset", type=Path)
+    parser.add_argument("--source-baselines-seed", type=int)
     args = parser.parse_args()
-    print(json.dumps(evaluate(args.dataset, REVISION), indent=2, allow_nan=False))
+    print(json.dumps(evaluate(args.dataset, REVISION, args.source_baselines_seed),
+                     indent=2, allow_nan=False))

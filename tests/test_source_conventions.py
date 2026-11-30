@@ -1,0 +1,92 @@
+"""Hand-derived reference cases for two publication/code discrepancies."""
+import math
+import pathlib
+import statistics
+import sys
+import unittest
+from fractions import Fraction
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "behavioral-simulation/scripts"))
+from mathematical_evaluation import run
+
+
+class TestSmallvilleReference(unittest.TestCase):
+    def test_rank_order_weights_constant_columns_and_idle_filter(self):
+        request = {"operation": "memory_retrieval", "now_hour": 10, "k": 3, "memories": [
+            {"id": "new", "embedding_key": "new", "last_access_hour": 9,
+             "importance": 5, "relevance": 0, "permitted": True},
+            {"id": "old", "embedding_key": "old", "last_access_hour": 1,
+             "importance": 5, "relevance": 0, "permitted": True},
+            {"id": "idle", "embedding_key": "is idle", "last_access_hour": 3,
+             "importance": 1, "relevance": 1, "permitted": True},
+            {"id": "excluded", "permitted": False},
+        ]}
+        result = run(dict(request, convention="SMALLVILLE_REFERENCE_RANK"))["result"]
+        self.assertEqual([row["id"] for row in result["selected"]], ["old", "new"])
+        self.assertEqual([row["score"] for row in result["selected"]], [3., 2.5])
+        del request["memories"][2]
+        result = run(request)["result"]
+        self.assertEqual([row["id"] for row in result["selected"]], ["new", "old"])
+        self.assertEqual([row["score"] for row in result["selected"]], [1., 0.])
+
+
+class TestQuadraticPPI(unittest.TestCase):
+    def setUp(self):
+        try:
+            import numpy  # noqa: F401
+        except ImportError:
+            self.skipTest("Install NumPy to exercise quadratic PPI++")
+        self.request = {
+            "operation": "ppi_linear_regression", "features": ["x"], "weight": .5,
+            "design": {**dict.fromkeys(("same_target_distribution", "independent_iid_samples",
+                                       "real_covariate_frame", "real_human_labels",
+                                       "frozen_independent_predictor", "tuning_rule_predeclared"), True),
+                       **dict.fromkeys(("population", "estimand", "model_version", "provenance"), "fixture")},
+            "labeled": [{"unit_id": str(i), "x": [x], "human_outcome": y, "prediction": p}
+                        for i, (x,y,p) in enumerate([(1,3,1),(2,2,2),(3,4,5)])],
+            "unlabeled": [{"unit_id": "u1", "x": [1], "prediction": 4},
+                          {"unit_id": "u2", "x": [4], "prediction": 9}],
+        }
+
+    def test_rational_derivative_and_empirical_sandwich(self):
+        # Derivative of the exact weighted loss is (79/12)*theta - 13.
+        theta = Fraction(156, 79)
+        def gradient(x, y):
+            return x * (x * theta - y)
+        label = [gradient(1, 3), gradient(2, 2), gradient(3, 4)]
+        pred = [gradient(1, 1), gradient(2, 2), gradient(3, 5)]
+        rectified = [y - p / 2 for y,p in zip(label,pred)]
+        all_pred = pred + [gradient(1, 4), gradient(4, 9)]
+
+        def variance_direct(values):
+            return sum((a - b)**2 for a in values for b in values) / (2 * len(values)**2)
+
+        variance = (variance_direct(rectified) / 3 + variance_direct(all_pred) / 8) / Fraction(14, 3)**2
+        result = run(self.request)["result"]
+        self.assertAlmostEqual(result["coefficients"][0], float(theta), places=13)
+        self.assertAlmostEqual(result["covariance"][0][0], float(variance), places=13)
+        z = statistics.NormalDist().inv_cdf(.975)
+        self.assertAlmostEqual(result["intervals"][0][0], float(theta) - z * math.sqrt(variance))
+
+    def test_intercept_matches_scalar_when_plugin_in_convex_range(self):
+        for row in self.request["labeled"] + self.request["unlabeled"]:
+            row["x"] = [1]
+        del self.request["weight"]
+        scalar = dict(self.request, operation="ppi_interval", tuning_mode="SAME_LABEL_PPI_PLUS_PLUS")
+        a, b = run(scalar)["result"], run(self.request)["result"]
+        self.assertGreaterEqual(a["weight"], 0)
+        self.assertLessEqual(a["weight"], 1)
+        self.assertAlmostEqual(b["weight"], a["weight"])
+        self.assertAlmostEqual(b["coefficients"][0], a["rectified_mean"])
+        self.assertAlmostEqual(b["covariance"][0][0], a["estimated_variance"])
+
+    def test_missing_singular_and_almost_one_confidence(self):
+        request = dict(self.request, confidence=math.nextafter(1., 0.))
+        self.assertTrue(all(map(math.isfinite, run(request)["result"]["intervals"][0])))
+        request["labeled"][0]["x"] = [None]
+        with self.assertRaises(ValueError):
+            run(request)
+        for row in request["labeled"]:
+            row["x"] = [0]
+        with self.assertRaisesRegex(ValueError, "rank deficient"):
+            run(request)

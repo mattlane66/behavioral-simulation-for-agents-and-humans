@@ -62,3 +62,34 @@ class SocSci210Tests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReferenceComparators(unittest.TestCase):
+    def test_binary_uniform_integral_and_empirical_binomial_expectation(self):
+        from evaluation_extensions import socsci210_reference_baselines
+
+        # For two observations {0,1}, the empirical and uniform quantiles
+        # produce triangular areas 1/8 + 1/8. Bootstrap counts 0,1,2 have
+        # exact probabilities 1/4,1/2,1/4 and distances 1/2,0,1/2.
+        request = {"seed": 722, "cells": [
+            {"study_id": str(i), "condition_id": "c", "outcome_id": "o",
+             "responses": [10, 14]} for i in range(40)]}
+        result = socsci210_reference_baselines(request)
+        self.assertEqual(result["uniform_individual_accuracy"], .5)
+        self.assertEqual(result["uniform_distribution_distance"], .25)
+        self.assertAlmostEqual(result["empirical_bootstrap_distance"], .25, delta=.016)
+        self.assertEqual(result, socsci210_reference_baselines(request))
+
+    def test_study_macro_and_constant_cell(self):
+        from evaluation_extensions import socsci210_reference_baselines
+
+        cells = [
+            {"study_id": "a", "condition_id": "c", "outcome_id": "o", "responses": [0, 1]},
+            {"study_id": "b", "condition_id": "c", "outcome_id": "o", "responses": [0, 1, .5, .5]},
+        ]
+        result = socsci210_reference_baselines({"seed": 1, "cells": cells})
+        # A has expected uniform accuracy .5. B has .625; study weights are equal.
+        self.assertEqual(result["uniform_individual_accuracy"], .5625)
+        cells[1]["responses"] = [0, 0]
+        with self.assertRaisesRegex(ValueError, "Undefined ground-truth range"):
+            socsci210_reference_baselines({"seed": 1, "cells": cells})

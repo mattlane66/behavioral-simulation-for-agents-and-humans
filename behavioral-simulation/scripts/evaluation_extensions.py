@@ -4,6 +4,7 @@ import math
 import random
 import statistics as st
 from collections import Counter, defaultdict
+from itertools import accumulate
 from mathematical_evaluation import number, paired
 
 
@@ -250,6 +251,77 @@ def socsci210_evaluate(request):
                     "Source splits and model training are not verified by this operation."}
 
 
-OPERATIONS={"socsci210_evaluate":socsci210_evaluate,"item_distortion":item_distortion,"retest_accuracy":retest_accuracy,"subgroup_error":subgroup_error,
+def socsci210_reference_baselines(request):
+    """SocSci210 proceedings §5.2: empirical bootstrap and continuous uniform."""
+    seed = request["seed"]
+    if type(seed) is not int:
+        raise ValueError("Declare an integer bootstrap seed")
+    cells = request["cells"]
+    if (not isinstance(cells, list) or not cells
+            or sum(len(row["responses"]) for row in cells) > 1_000_000):
+        raise ValueError("Provide nonempty cells with at most 1,000,000 total responses")
+    seen = set()
+    grouped = defaultdict(list)
+    for row in cells:
+        key = tuple(row[name] for name in ("study_id", "condition_id", "outcome_id"))
+        if any(not isinstance(v, str) or not v.strip() for v in key) or key in seen:
+            raise ValueError("Explicit unique study, condition and outcome IDs required")
+        seen.add(key)
+        human = row["responses"]
+        if not isinstance(human, list) or len(human) < 2:
+            raise ValueError("Each cell needs at least two observed responses")
+        grouped[key[0]].append((key, [number(x) for x in human]))
+
+    def cell_scores(key, human, rng):
+        n = len(human)
+        low, high = min(human), max(human)
+        width = high - low
+        if not math.isfinite(width) or width <= 0:
+            raise ValueError("Undefined ground-truth range for cell " + repr(key))
+        frequencies = Counter((value - low) / width for value in human)
+        values, counts = zip(*sorted(frequencies.items()), strict=True)
+        cumulative = list(accumulate(counts))
+        widths = [b - a for a,b in zip(values, values[1:])]
+        bootstrap = []
+        for _ in range(100):
+            draws = Counter(rng.choices(values, cum_weights=cumulative, k=n))
+            running = list(accumulate(draws[value] for value in values))
+            bootstrap.append(math.fsum(abs(a - b) / n * gap for a,b,gap in
+                                       zip(cumulative, running, widths)))
+        uniform_w1 = 0.
+        start = 0
+        for value, stop in zip(values, cumulative, strict=True):
+            # Integrate absolute quantile difference over [start/n, stop/n].
+            a, b = start / n - value, stop / n - value
+            uniform_w1 += (b * abs(b) - a * abs(a)) / 2
+            start = stop
+        uniform_mae = math.fsum(c * (v*v + (1-v)**2) / 2
+                               for v,c in zip(values, counts, strict=True)) / n
+        return {"condition_id": key[1], "outcome_id": key[2], "n": n,
+                "uniform_w1": uniform_w1, "uniform_expected_mae": uniform_mae,
+                "empirical_bootstrap_mean_w1": st.mean(bootstrap)}
+
+    rng = random.Random(seed)
+    studies = []
+    for study, items in sorted(grouped.items()):
+        outcomes = [cell_scores(key, human, rng) for key, human in sorted(items)]
+        n = sum(row["n"] for row in outcomes)
+        accuracy = 1 - math.fsum(r["n"] * r["uniform_expected_mae"] for r in outcomes) / n
+        studies.append({"study_id": study, "n_responses": n, "cells": outcomes,
+                        "uniform_individual_accuracy": accuracy,
+                        "uniform_distribution_distance": st.mean(r["uniform_w1"] for r in outcomes),
+                        "empirical_bootstrap_distance": st.mean(r["empirical_bootstrap_mean_w1"]
+                                                                for r in outcomes)})
+    return {"method": "SOCSCI210_PROCEEDINGS_SECTION_5_2_REFERENCE_COMPARATORS",
+            "draws_per_cell": 100, "seed": seed, "studies": studies,
+            **{field: st.mean(study[field] for study in studies)
+               for field in ("uniform_individual_accuracy", "uniform_distribution_distance",
+                             "empirical_bootstrap_distance")},
+            "note": "Continuous uniform expectations and seeded within-cell bootstrap. "
+                    "These are reference comparators; original parsing and model replay are separate."}
+
+
+OPERATIONS={"socsci210_reference_baselines":socsci210_reference_baselines,
+            "socsci210_evaluate":socsci210_evaluate,"item_distortion":item_distortion,"retest_accuracy":retest_accuracy,"subgroup_error":subgroup_error,
             "empirical_sampling_baseline":empirical_sampling_baseline,"intervention_effect":intervention_effect,
             "joint_distortion":joint_distortion,"measurement_artifacts":measurement_artifacts,"ppi_allocation":ppi_allocation}

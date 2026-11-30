@@ -7,8 +7,12 @@ from mathematical_evaluation import number
 
 
 def memory_retrieval(request):
-    """Paper-style elapsed-hour recency, relevance and importance min-max scoring."""
-    now=number(request["now_hour"]); decay=number(request.get("decay",.995))
+    """Rank permitted memories using a named paper or Smallville convention."""
+    convention = request.get("convention", "ELAPSED_HOUR_MINMAX_ADAPTATION")
+    if convention not in ("ELAPSED_HOUR_MINMAX_ADAPTATION", "SMALLVILLE_REFERENCE_RANK"):
+        raise ValueError("Unknown memory retrieval convention")
+    reference = convention == "SMALLVILLE_REFERENCE_RANK"
+    now=number(request["now_hour"]); decay=number(request.get("decay", .99 if reference else .995))
     weights=[number(x) for x in request.get("weights",[1,1,1])]
     k=request["k"]; rows=request["memories"]
     if not 0<decay<=1 or len(weights)!=3 or min(weights)<0 or not any(weights) or type(k) is not int or k<1:
@@ -19,18 +23,39 @@ def memory_retrieval(request):
         if not isinstance(key,str) or not key or key in ids: raise ValueError("Unique memory IDs")
         ids.add(key)
         if row.get("permitted") is not True: continue
-        age=now-number(row["last_access_hour"])
+        if reference:
+            key_text = row.get("embedding_key")
+            if not isinstance(key_text, str):
+                raise ValueError("Smallville reference requires each permitted embedding key")
+            if "idle" in key_text:
+                continue
+        accessed = number(row["last_access_hour"])
+        age=now-accessed
         importance=number(row["importance"]); relevance=number(row["relevance"])
         if age<0 or not -1<=relevance<=1: raise ValueError("Invalid elapsed time or cosine")
-        entries.append((key,(decay**age,importance,relevance)))
-    if not entries: return {"selected":[],"method":"ELAPSED_HOUR_MINMAX_ADAPTATION"}
-    bounds=[(min(v[i] for _,v in entries),max(v[i] for _,v in entries)) for i in range(3)]
+        entries.append((key, accessed, importance, relevance))
+    if not entries: return {"selected":[],"method":convention}
+    if reference:
+        # Stable ascending access order is what the pinned code does, even
+        # though it gives older entries larger recency terms for decay < 1.
+        entries.sort(key=lambda entry: entry[1])
+        weights = [weight * multiplier for weight, multiplier in zip(weights, (.5, 2, 3))]
+    values = [
+        (key, (decay ** (rank if reference else now - accessed), importance, relevance))
+        for rank, (key, accessed, importance, relevance) in enumerate(entries, 1)
+    ]
+    midpoint = .5 if reference else 0.
+    bounds=[(min(v[i] for _,v in values),max(v[i] for _,v in values)) for i in range(3)]
     result=[]
-    for key,v in entries:
-        normalized=[(x-lo)/(hi-lo) if hi>lo else 0. for x,(lo,hi) in zip(v,bounds)]
+    for key,v in values:
+        normalized=[(x-lo)/(hi-lo) if hi>lo else midpoint for x,(lo,hi) in zip(v,bounds)]
         result.append({"id":key,"score":sum(w*x for w,x in zip(weights,normalized)),"components":normalized})
-    return {"selected":sorted(result,key=lambda r:(-r["score"],r["id"]))[:k],
-            "method":"ELAPSED_HOUR_MINMAX_ADAPTATION","note":"No reflection or language-model memory claim."}
+    if reference:
+        result.sort(key=lambda row: -row["score"])
+    else:
+        result.sort(key=lambda row: (-row["score"], row["id"]))
+    return {"selected": result[:k], "method": convention,
+            "note": "Stateless scoring on supplied vectors and permitted rows. No reflection or model execution."}
 
 
 def branch_diffusion(request):
