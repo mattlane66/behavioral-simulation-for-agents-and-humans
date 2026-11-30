@@ -37,3 +37,11 @@ Use declared human outcomes for empirical metrics and explicit synthetic inputs 
 - fixed_frame_replay: full known outcome frame with one frozen prediction per unit, fixed weight, label_counts, draws and seed. Common sampled labels without replacement, human-only and rectified point-error curves, no i.i.d. confidence interval. Not a reconstruction of Krsteski's exact Table 2 or training allocation.
 
 All are callable through the same CLI. Source datasets and prospective independent outcomes are still essential for actual validation.
+
+## Fixed finite-frame design estimator (SRS without replacement)
+
+The operation `fixed_frame_design` is a fixed-weight generalized difference estimator, not adaptive PPI++. Supply a complete `frame` of unique unit IDs and frozen predictions, `labels` with unique sampled IDs and human outcomes, `weight` in [0,1], and `design` attestations: `complete_frame_attested`, `srs_without_replacement_attested`, `weight_frozen_before_sampling`, and `predictions_frozen_before_sampling`. All must be true. The labels must be drawn by simple random sampling without replacement; purposive public retrieval is not eligible.
+
+For N frame units, n sampled labels, fixed prediction f and weight w, let r=y-wf. The estimate is w times frame mean(f) plus sample mean(r). Estimated design variance is (1-n/N) times sample variance(r)/n. See [Sample Surveys, Chapter 6, Simple Random Sampling](https://homepages.ecs.vuw.ac.nz/~rarnold/STAT392/SampleSurveysBook/_book/simple-random-sampling.html). A census returns the observed mean and zero design variance; a zero sample residual variance otherwise does not imply known truth. No confidence interval is emitted. There is no design-independent validity claim for stratification, clustering, unequal probabilities or adaptive tuning.
+
+The executable oracle test enumerates every possible sample for a five-unit frame and compares mean estimates and average estimated variance to the exact sampling distribution. This is numerical assurance only, not a replication of Krsteski or PPI++ empirical results. Use the existing mathematical evaluation CLI with the operation and fields above.
