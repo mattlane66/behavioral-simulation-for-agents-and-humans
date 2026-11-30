@@ -278,6 +278,8 @@ def stratified_frame_design(request):
     baseline = math.fsum(s["population_fraction"] * s["human_only_estimate"] for s in strata)
     baseline_variance = math.fsum(s["population_fraction"] ** 2
                                  * s["human_only_estimated_design_variance"] for s in strata)
+    if len(labels) == N:
+        estimate = baseline = st.mean(number(row["human_outcome"]) for row in labels)
     if not all(math.isfinite(x) for x in (estimate, variance, baseline, baseline_variance)):
         raise ValueError("Nonfinite stratified design estimate")
     return {"method": "FIXED_WEIGHT_STRATIFIED_SRSWOR_DIFFERENCE_ESTIMATOR",
