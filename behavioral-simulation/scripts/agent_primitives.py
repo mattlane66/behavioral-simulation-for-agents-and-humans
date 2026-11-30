@@ -105,4 +105,65 @@ def branch_diffusion(request):
             "note":"Conditional scenario with imposed probabilities, common random numbers and synchronous updates; not predicted human behavior."}
 
 
-OPERATIONS={"memory_retrieval":memory_retrieval,"branch_diffusion":branch_diffusion}
+def social_thread_fork(request):
+    """Prepare Social Simulacra's utterance-level forks from a frozen ancestor path."""
+    rows = request["thread"]
+    if not isinstance(rows, list) or not 1 <= len(rows) <= 500:
+        raise ValueError("Provide 1–500 chronological utterances")
+    indexed = {}
+    for entry in rows:
+        key, parent = entry["id"], entry["parent_id"]
+        if (not isinstance(key, str) or not key or key in indexed
+                or (not indexed and parent is not None)
+                or (indexed and (not isinstance(parent, str) or parent not in indexed))):
+            raise ValueError("Use one root and unique IDs with earlier parents")
+        if any(not isinstance(entry[field], str) or not entry[field].strip() for field in ("speaker", "text")):
+            raise ValueError("Every utterance needs speaker and text")
+        indexed[key] = {field: entry[field] for field in ("id", "parent_id", "speaker", "text")}
+    selected = request["reply_to_id"]
+    if not isinstance(selected, str) or selected not in indexed:
+        raise ValueError("Choose an existing utterance as the fork point")
+
+    context = []
+    cursor = selected
+    while cursor is not None:
+        utterance = indexed[cursor]
+        context.append(utterance)
+        cursor = utterance["parent_id"]
+    context.reverse()
+
+    variants = request["variants"]
+    if not isinstance(variants, list) or not 1 <= len(variants) <= 32:
+        raise ValueError("Provide 1–32 explicit fork alternatives")
+    identities = set()
+    alternatives = []
+    for variant in variants:
+        key = variant["id"]
+        kind = variant["kind"]
+        persona = variant["reply_persona"]
+        if not isinstance(key, str) or not key or key in identities:
+            raise ValueError("Fork alternatives need unique IDs")
+        if kind not in ("WHAT_IF_PERSONA", "WHAT_IF_INTERVENTION", "MULTIVERSE_REPEAT"):
+            raise ValueError("Unknown utterance fork procedure")
+        if not isinstance(persona, str) or not persona.strip():
+            raise ValueError("Declare the next persona for each alternative")
+        if kind == "MULTIVERSE_REPEAT" and persona != request.get("base_reply_persona"):
+            raise ValueError("A Multiverse repeat must preserve the declared base reply persona")
+        intervention = variant.get("intervention")
+        has_intervention = isinstance(intervention, str) and bool(intervention.strip())
+        if (kind == "WHAT_IF_INTERVENTION" and not has_intervention
+                or kind != "WHAT_IF_INTERVENTION" and intervention is not None):
+            raise ValueError("Name the intervention only for an intervention alternative")
+        identities.add(key)
+        alternatives.append({"id": key, "kind": kind, "reply_persona": persona,
+                             "intervention": intervention, "parent_id": selected,
+                             "source_temperature": .8 if kind == "MULTIVERSE_REPEAT" else .7})
+    return {"procedure": "SOCIAL_SIMULACRA_UTTERANCE_FORK_PLAN",
+            "ancestor_context": context, "alternatives": alternatives,
+            "execution_status": "STRUCTURAL_PLAN_ONLY",
+            "note": "The immutable shared context contains only the selected utterance and its ancestors. "
+                    "The plan leaves text generation to a separately configured simulation."}
+
+
+OPERATIONS={"memory_retrieval":memory_retrieval,"branch_diffusion":branch_diffusion,
+            "social_thread_fork":social_thread_fork}

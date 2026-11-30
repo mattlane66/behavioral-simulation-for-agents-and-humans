@@ -119,3 +119,37 @@ class TestParkDependence(unittest.TestCase):
         excluded = self.joint(human, {("0", "0"): 29, ("NEW", "0"): 71})
         self.assertIsNone(excluded["dependence_tvd"])
         self.assertEqual(excluded["model_pairs_on_human_support"], 29)
+
+
+class TestSocialThreadFork(unittest.TestCase):
+    def setUp(self):
+        self.thread = [
+            {"id": key, "parent_id": parent, "speaker": key, "text": "hypothetical " + key}
+            for key, parent in [("root", None), ("same-branch", "root"), ("sibling", "root"),
+                                ("selected", "same-branch"), ("descendant", "selected")]
+        ]
+        self.request = {"operation": "social_thread_fork", "thread": self.thread,
+                        "reply_to_id": "selected", "base_reply_persona": "same replier",
+                        "variants": [{"id": "a", "kind": "WHAT_IF_INTERVENTION",
+                                      "reply_persona": "moderator", "intervention": "invite clarification"},
+                                     {"id": "b", "kind": "MULTIVERSE_REPEAT",
+                                      "reply_persona": "same replier"}]}
+
+    def test_exact_ancestor_path_and_no_mutation(self):
+        import copy
+        before = copy.deepcopy(self.request)
+        result = run(self.request)["result"]
+        self.assertEqual(self.request, before)
+        self.assertEqual([x["id"] for x in result["ancestor_context"]], ["root", "same-branch", "selected"])
+        self.assertEqual([x["parent_id"] for x in result["alternatives"]], ["selected", "selected"])
+        self.assertEqual([x["source_temperature"] for x in result["alternatives"]], [.7, .8])
+        self.assertEqual(result["execution_status"], "STRUCTURAL_PLAN_ONLY")
+
+    def test_ancestor_and_intervention_constraints(self):
+        self.thread[1]["parent_id"] = "descendant"
+        with self.assertRaisesRegex(ValueError, "earlier parents"):
+            run(self.request)
+        self.thread[1]["parent_id"] = "root"
+        self.request["variants"][0].pop("intervention")
+        with self.assertRaisesRegex(ValueError, "intervention"):
+            run(self.request)
