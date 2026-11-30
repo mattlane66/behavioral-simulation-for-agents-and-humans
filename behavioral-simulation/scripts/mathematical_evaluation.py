@@ -265,6 +265,9 @@ def run(request):
     elif op=="ppi_linear_regression":
         from ppi_linear import ppi_linear_regression
         out=ppi_linear_regression(request)
+    elif op=="ppi_logistic_regression":
+        from ppi_logistic import ppi_logistic_regression
+        out=ppi_logistic_regression(request)
     elif op=="brier_reliability": out=brier_reliability(request["rows"])
     elif op=="risk_coverage": out=risk_coverage(request["rows"],request["threshold"])
     elif op=="association_distortion": out=association_distortion(request["rows"])

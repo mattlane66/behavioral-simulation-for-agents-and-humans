@@ -153,3 +153,64 @@ class TestSocialThreadFork(unittest.TestCase):
         self.request["variants"][0].pop("intervention")
         with self.assertRaisesRegex(ValueError, "intervention"):
             run(self.request)
+
+
+class TestLogisticPPI(unittest.TestCase):
+    def setUp(self):
+        try:
+            import scipy.optimize  # noqa: F401
+        except ImportError:
+            self.skipTest("Install SciPy to exercise logistic PPI++")
+        self.request = {
+            "operation": "ppi_logistic_regression", "features": ["intercept"], "weight": .5,
+            "design": {**dict.fromkeys(("same_target_distribution", "independent_iid_samples",
+                                       "real_covariate_frame", "real_human_labels",
+                                       "frozen_independent_predictor", "tuning_rule_predeclared"), True),
+                       **dict.fromkeys(("population", "estimand", "model_version", "provenance"), "fixture")},
+            "labeled": [{"unit_id": str(i), "x": [1], "human_outcome": y, "prediction": p}
+                        for i, (y, p) in enumerate([(0,.2),(1,.4),(1,.6),(0,.8)])],
+            "unlabeled": [{"unit_id": "u1", "x": [1], "prediction": .6},
+                          {"unit_id": "u2", "x": [1], "prediction": .8}],
+        }
+
+    def test_intercept_exact_score_and_delta_variance(self):
+        # The rectified logistic share is 1/2 + (7/10-1/2)/2.
+        share = Fraction(3, 5)
+        coef = math.log(float(share / (1 - share)))
+        v_proxy = statistics.pvariance([.2, .4, .6, .8, .6, .8]) / 8
+        v_resid = statistics.pvariance([-.1, .8, .7, -.4]) / 4
+        expected = (v_proxy + v_resid) / float((share * (1 - share))**2)
+        result = run(self.request)["result"]
+        self.assertAlmostEqual(result["coefficients"][0], coef, places=10)
+        self.assertAlmostEqual(result["covariance"][0][0], expected, places=10)
+
+    def test_infeasible_and_unsupported_weights_reject(self):
+        for row in self.request["labeled"]:
+            row["human_outcome"] = 1
+        with self.assertRaisesRegex(ValueError, "finite interior"):
+            run(self.request)
+        self.request["weight"] = 2
+        with self.assertRaisesRegex(ValueError, "weight"):
+            run(self.request)
+
+    def test_two_indicator_columns_give_independent_group_optima(self):
+        request = dict(self.request, features=["a", "b"], labeled=[
+            {"unit_id": f"l{i}", "x": [int(i < 2), int(i >= 2)], "human_outcome": y,
+             "prediction": p} for i, (y,p) in enumerate([(0,.2),(1,.4),(0,.5),(1,.9)])],
+            unlabeled=[{"unit_id": f"u{i}", "x": [int(i < 2), int(i >= 2)], "prediction": p}
+                       for i,p in enumerate([.8,.8,.3,.3])])
+        output = run(request)["result"]
+        self.assertAlmostEqual(output["coefficients"][0], math.log(3), places=9)
+        self.assertAlmostEqual(output["coefficients"][1], math.log(3/7), places=9)
+        self.assertAlmostEqual(output["covariance"][0][1], output["covariance"][1][0])
+        self.assertTrue(all(v > 0 for v in (output["covariance"][0][0], output["covariance"][1][1])))
+
+    def test_trace_tuning_clips_anticorrelated_proxy_and_keeps_classical_solution(self):
+        del self.request["weight"]
+        for row in self.request["labeled"]:
+            row["prediction"] = 1 - row["human_outcome"]
+        output = run(self.request)["result"]
+        self.assertLess(output["unclipped_weight"], 0)
+        self.assertEqual(output["weight"], 0)
+        self.assertAlmostEqual(output["coefficients"][0], 0, places=12)
+        self.assertAlmostEqual(output["covariance"][0][0], 1)

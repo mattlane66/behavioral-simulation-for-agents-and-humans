@@ -7,13 +7,7 @@ from statistics import NormalDist
 from mathematical_evaluation import number
 
 
-def ppi_linear_regression(request):
-    """PPI++ v2 §3 (5), Algorithm 2 and §6.2 (8), for quadratic loss."""
-    try:
-        import numpy as np
-    except ImportError as error:
-        raise ValueError("The quadratic PPI++ operation requires NumPy") from error
-
+def regression_inputs(request, np):
     design = request["design"]
     for field in ("same_target_distribution", "independent_iid_samples", "real_covariate_frame",
                   "real_human_labels", "frozen_independent_predictor", "tuning_rule_predeclared"):
@@ -35,7 +29,7 @@ def ppi_linear_regression(request):
 
     def unpack(rows, labeled):
         if not isinstance(rows, list) or len(rows) < (max(2, d + 1) if labeled else 2):
-            raise ValueError("Insufficient rows for quadratic PPI++")
+            raise ValueError("Insufficient rows for prediction-powered regression")
         x, p, y = [], [], []
         for row in rows:
             key = row["unit_id"]
@@ -52,6 +46,17 @@ def ppi_linear_regression(request):
 
     x, p, y = unpack(request["labeled"], True)
     xu, pu, _ = unpack(request["unlabeled"], False)
+    return names, confidence, x, p, y, xu, pu
+
+
+def ppi_linear_regression(request):
+    """PPI++ v2 §3 (5), Algorithm 2 and §6.2 (8), for quadratic loss."""
+    try:
+        import numpy as np
+    except ImportError as error:
+        raise ValueError("The quadratic PPI++ operation requires NumPy") from error
+
+    names, confidence, x, p, y, xu, pu = regression_inputs(request, np)
     n, N = len(x), len(xu)
     # The column scaling is a numerical reparameterization. Undo it before
     # Euclidean trace tuning because the estimand's units define that trace.
