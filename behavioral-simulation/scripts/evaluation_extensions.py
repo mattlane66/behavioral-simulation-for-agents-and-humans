@@ -136,8 +136,46 @@ def intervention_effect(request):
             "note":"Descriptive effects under declared design; causal identification and near-zero ratio stability require review."}
 
 
+def park_v4_joint_dependence(human, model):
+    """Smoothed 200-step IPF on joint support, following Park v4's public code."""
+    left = sorted({a for a, _ in human})
+    right = sorted({b for _, b in human})
+    if len(left) * len(right) > 10_000:
+        raise ValueError("Joint dependence comparison exceeds 10,000 cells")
+    n_human = human.total()
+    n_model = sum(model[a,b] for a in left for b in right)
+    if n_model < 30:
+        return {"dependence_tvd": None, "model_pairs_on_human_support": n_model,
+                "issue": "FEWER_THAN_30_MODEL_PAIRS_ON_HUMAN_SUPPORT"}
+    h = [[human[a,b] / n_human for b in right] for a in left]
+    adjusted = [[model[a,b] / n_model + 1e-9 for b in right] for a in left]
+    r = [math.fsum(row) for row in h]
+    c = [math.fsum(col) for col in zip(*h)]
+    for _ in range(200):
+        for i, row in enumerate(adjusted):
+            scale = r[i] / math.fsum(row)
+            adjusted[i] = [value * scale for value in row]
+        scales = [target / math.fsum(col) for target, col in zip(c, zip(*adjusted), strict=True)]
+        adjusted = [[value * scale for value, scale in zip(row, scales, strict=True)]
+                    for row in adjusted]
+    error = max(abs(target - math.fsum(margin))
+                for target, margin in zip(r + c, adjusted + list(zip(*adjusted)), strict=True))
+    converged = error <= 1e-8
+    tvd = 0.5 * math.fsum(abs(fit - observed)
+                          for fit_row, h_row in zip(adjusted, h, strict=True)
+                          for fit, observed in zip(fit_row, h_row, strict=True))
+    return {"dependence_tvd": tvd if converged else None,
+            "model_pairs_on_human_support": n_model, "human_pairs": n_human,
+            "model_pairs_excluded": model.total() - n_model, "iterations": 200,
+            "pseudocount_pmf": 1e-9, "max_margin_error": error,
+            "issue": None if converged else "MARGIN_TOLERANCE_NOT_MET"}
+
+
 def joint_distortion(request):
     """Compare two-item joint PMFs versus matching marginals."""
+    mode = request.get("dependence_mode")
+    if mode not in (None, "PARK_V4_IPF_SMOOTHED_200"):
+        raise ValueError("Unknown joint dependence convention")
     rows=request["rows"]; ids=set(); h=Counter(); p=Counter()
     for r in rows:
         key=r["unit_id"]
@@ -156,7 +194,10 @@ def joint_distortion(request):
         for k,v in h.items(): a[k[i]]+=v
         for k,v in p.items(): b[k[i]]+=v
         margins.append(sum(abs(a[k]-b[k]) for k in a.keys()|b.keys())/(2*n))
-    return {"n":n,"joint_tvd":joint,"marginal_tvd":margins}
+    output = {"n":n,"joint_tvd":joint,"marginal_tvd":margins}
+    if mode:
+        output["dependence"] = {"method": mode, **park_v4_joint_dependence(h, p)}
+    return output
 
 
 def measurement_artifacts(request):

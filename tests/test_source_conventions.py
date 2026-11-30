@@ -90,3 +90,32 @@ class TestQuadraticPPI(unittest.TestCase):
             row["x"] = [0]
         with self.assertRaisesRegex(ValueError, "rank deficient"):
             run(request)
+
+
+class TestParkDependence(unittest.TestCase):
+    def joint(self, h, m):
+        left = [pair for pair, count in h.items() for _ in range(count)]
+        right = [pair for pair, count in m.items() for _ in range(count)]
+        result = run({
+            "operation": "joint_distortion",
+            "dependence_mode": "PARK_V4_IPF_SMOOTHED_200",
+            "rows": [{"unit_id": str(i), "human": list(a), "model": list(b)}
+                     for i, (a, b) in enumerate(zip(left, right, strict=True))],
+        })
+        return result["result"]["dependence"]
+
+    def test_equal_marginals_keep_joint_dependence_error(self):
+        human = {("0", "0"): 25, ("0", "1"): 25, ("1", "0"): 25, ("1", "1"): 25}
+        model = {("0", "0"): 40, ("0", "1"): 10, ("1", "0"): 10, ("1", "1"): 40}
+        result = self.joint(human, model)
+        self.assertAlmostEqual(result["dependence_tvd"], .3 / (1 + 4e-9))
+        self.assertIsNone(result["issue"])
+
+    def test_independence_remains_after_margin_adjustment(self):
+        human = {("0", "0"): 25, ("0", "1"): 25, ("1", "0"): 25, ("1", "1"): 25}
+        model = {("0", "0"): 40, ("0", "1"): 40, ("1", "0"): 10, ("1", "1"): 10}
+        result = self.joint(human, model)
+        self.assertLess(result["dependence_tvd"], 1e-14)
+        excluded = self.joint(human, {("0", "0"): 29, ("NEW", "0"): 71})
+        self.assertIsNone(excluded["dependence_tvd"])
+        self.assertEqual(excluded["model_pairs_on_human_support"], 29)
