@@ -225,5 +225,73 @@ def fixed_frame_design(request):
                    "No adaptive weight, clustered, stratified, or unequal-probability inference."}
 
 
-OPERATIONS={"isotonic_error_calibration":isotonic_error_calibration,"dimensional_distortion":dimensional_distortion,
+def stratified_frame_design(request):
+    """Fixed-weight difference estimator, independent SRSWOR in frozen strata."""
+    design = request["design"]
+    for field in ("complete_frame_attested", "strata_frozen_before_sampling",
+                  "sample_sizes_frozen_before_sampling",
+                  "independent_stratum_srswor_attested",
+                  "weight_frozen_before_sampling", "predictions_frozen_before_sampling"):
+        if design.get(field) is not True:
+            raise ValueError("Missing design attestation: " + field)
+    rows, labels = request["frame"], request["labels"]
+    if not isinstance(rows, list) or not rows or not isinstance(labels, list) or not labels:
+        raise ValueError("Nonempty frame and labels required")
+    frames, samples, membership = defaultdict(list), defaultdict(list), {}
+    for row in rows:
+        key, h = row["unit_id"], row["stratum_id"]
+        if not isinstance(key, str) or not key or key in membership:
+            raise ValueError("Unique frame unit IDs required")
+        if not isinstance(h, str) or not h.strip():
+            raise ValueError("Explicit nonempty stratum ID required")
+        membership[key] = h
+        frames[h].append(row)
+    declared = request["sample_sizes"]
+    if not isinstance(declared, dict) or set(declared) != set(frames):
+        raise ValueError("Declare fixed sample size for every stratum")
+    seen = set()
+    for row in labels:
+        key = row["unit_id"]
+        if not isinstance(key, str) or key not in membership or key in seen:
+            raise ValueError("Labels must be unique members of the fixed frame")
+        seen.add(key)
+        h = membership[key]
+        if "stratum_id" in row and row["stratum_id"] != h:
+            raise ValueError("Label stratum disagrees with frozen frame")
+        samples[h].append(row)
+    strata = []
+    N = len(rows)
+    for h in sorted(frames):
+        nh, Nh = declared[h], len(frames[h])
+        if type(nh) is not int or not 1 <= nh <= Nh or nh != len(samples[h]):
+            raise ValueError("Declared stratum sample size must match labels")
+        local = fixed_frame_design({
+            "design": dict.fromkeys(("complete_frame_attested",
+                "srs_without_replacement_attested", "weight_frozen_before_sampling",
+                "predictions_frozen_before_sampling"), True),
+            "frame": frames[h], "labels": samples[h], "weight": request["weight"]})
+        fraction = Nh / N
+        strata.append({"stratum_id": h, "population_fraction": fraction, **local})
+    estimate = math.fsum(s["population_fraction"] * s["estimate"] for s in strata)
+    variance = math.fsum(s["population_fraction"] ** 2 * s["estimated_design_variance"]
+                        for s in strata)
+    baseline = math.fsum(s["population_fraction"] * s["human_only_estimate"] for s in strata)
+    baseline_variance = math.fsum(s["population_fraction"] ** 2
+                                 * s["human_only_estimated_design_variance"] for s in strata)
+    if not all(math.isfinite(x) for x in (estimate, variance, baseline, baseline_variance)):
+        raise ValueError("Nonfinite stratified design estimate")
+    return {"method": "FIXED_WEIGHT_STRATIFIED_SRSWOR_DIFFERENCE_ESTIMATOR",
+            "frame_n": N, "label_n": len(labels), "weight": request["weight"],
+            "estimate": estimate, "estimated_design_variance": variance,
+            "estimated_design_se": math.sqrt(variance),
+            "human_only_estimate": baseline,
+            "human_only_estimated_design_variance": baseline_variance,
+            "strata": strata, "census": len(labels) == N, "interval": None,
+            "design_attested_not_verified": True,
+            "note": "Population-size-weighted independent stratum estimators. "
+                    "No cluster, adaptive, or within-stratum unequal-probability inference. "
+                    "No confidence interval or empirical validity claim."}
+
+
+OPERATIONS={"stratified_frame_design":stratified_frame_design,"isotonic_error_calibration":isotonic_error_calibration,"dimensional_distortion":dimensional_distortion,
             "coefficient_distortion":coefficient_distortion,"fixed_frame_replay":fixed_frame_replay,"fixed_frame_design":fixed_frame_design}
