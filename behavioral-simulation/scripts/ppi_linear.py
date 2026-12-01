@@ -49,6 +49,15 @@ def regression_inputs(request, np):
     return names, confidence, x, p, y, xu, pu
 
 
+def one_step_requested(request):
+    mode = request.get("tuning_mode", "CLIPPED_TRACE")
+    if mode not in ("CLIPPED_TRACE", "UNCLIPPED_ONE_STEP"):
+        raise ValueError("Unknown regression PPI++ tuning mode")
+    if mode == "UNCLIPPED_ONE_STEP" and "weight" in request:
+        raise ValueError("One-step trace tuning cannot also take a fixed weight")
+    return mode == "UNCLIPPED_ONE_STEP"
+
+
 def ppi_linear_regression(request):
     """PPI++ v2 §3 (5), Algorithm 2 and §6.2 (8), for quadratic loss."""
     try:
@@ -57,6 +66,7 @@ def ppi_linear_regression(request):
         raise ValueError("The quadratic PPI++ operation requires NumPy") from error
 
     names, confidence, x, p, y, xu, pu = regression_inputs(request, np)
+    one_step = one_step_requested(request)
     n, N = len(x), len(xu)
     # The column scaling is a numerical reparameterization. Undo it before
     # Euclidean trace tuning because the estimand's units define that trace.
@@ -91,13 +101,20 @@ def ppi_linear_regression(request):
                 denominator = (1 + n / N) * np.mean(np.sum(pooled**2, axis=1))
                 raw_weight = float(np.mean(np.sum(iy * center(ip), axis=1)) / denominator
                                    if denominator else 0)
-                weight = min(1., max(0., raw_weight))
-                convention = "CLIPPED_TRACE_PLUGIN_AT_CLASSICAL"
+                if not math.isfinite(raw_weight):
+                    raise ValueError("Nonfinite quadratic power estimate")
+                if one_step:
+                    weight, convention = raw_weight, "UNCLIPPED_ONE_STEP_FROM_CLASSICAL"
+                else:
+                    weight, convention = min(1., max(0., raw_weight)), "CLIPPED_TRACE_PLUGIN_AT_CLASSICAL"
             rectified_h = (1 - weight) * h + weight * hu
             if np.linalg.cond(rectified_h) >= 1 / math.sqrt(np.finfo(float).eps):
                 raise ValueError("Rectified objective is singular or ill-conditioned")
             rhs = x.T @ (y - weight * p) / n + weight * (xu.T @ pu / N)
-            theta = np.linalg.solve(rectified_h, rhs)
+            if one_step:
+                theta = classical - np.linalg.solve(rectified_h, rectified_h @ classical - rhs)
+            else:
+                theta = np.linalg.solve(rectified_h, rhs)
             iy = influence(x, x @ theta - y)
             ip = influence(x, x @ theta - p)
             iu = influence(xu, xu @ theta - pu)

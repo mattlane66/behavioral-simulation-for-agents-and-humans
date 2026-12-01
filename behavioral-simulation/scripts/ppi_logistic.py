@@ -4,7 +4,7 @@ import math
 from statistics import NormalDist
 
 from mathematical_evaluation import number
-from ppi_linear import regression_inputs
+from ppi_linear import one_step_requested, regression_inputs
 
 
 def ppi_logistic_regression(request):
@@ -21,6 +21,7 @@ def ppi_logistic_regression(request):
     if not (np.all((y == 0) | (y == 1)) and np.all((0 <= p) & (p <= 1))
             and np.all((0 <= pu) & (pu <= 1))):
         raise ValueError("Binary labels and predictions in [0,1] are required")
+    one_step = one_step_requested(request)
     n, N = len(y), len(pu)
     if n + N > 20_000:
         raise ValueError("Logistic identification check is bounded to 20,000 sample rows")
@@ -112,15 +113,27 @@ def ppi_logistic_regression(request):
             raise ValueError("Fixed logistic weight must lie in [0,1]")
         convention = "FIXED_WEIGHT"
     else:
-        iy, ip, pooled = influences(fit(0), use_pooled_hessian=False)
+        classical = fit(0)
+        iy, ip, pooled = influences(classical, use_pooled_hessian=False)
         denominator = (1 + n / N) * np.mean(np.sum(pooled**2, axis=1))
         raw_weight = float(np.mean(np.sum(center(iy) * center(ip), axis=1)) / denominator
                            if denominator else 0)
         if not math.isfinite(raw_weight):
             raise ValueError("Nonfinite logistic power estimate")
-        weight = min(1., max(0., raw_weight))
-        convention = "CLIPPED_TRACE_PLUGIN_AT_CLASSICAL"
-    theta = fit(weight)
+        if one_step:
+            weight, convention = raw_weight, "UNCLIPPED_ONE_STEP_FROM_CLASSICAL"
+        else:
+            weight, convention = min(1., max(0., raw_weight)), "CLIPPED_TRACE_PLUGIN_AT_CLASSICAL"
+    if one_step:
+        weights = np.concatenate((np.full(n, (1 - weight) / n), np.full(N, weight / N)))
+        mu = expit(both @ classical)
+        score = both.T @ (weights * mu) - (human_linear + weight * correction_linear)
+        curvature = hessian(both, classical, weights)
+        if not np.all(np.isfinite(curvature)) or np.linalg.cond(curvature) >= max_condition:
+            raise ValueError("The one-step rectified Hessian is singular or ill-conditioned")
+        theta = classical - np.linalg.solve(curvature, score)
+    else:
+        theta = fit(weight)
     iy, ip, pooled = influences(theta)
     residual = center(iy - weight * ip)
     covariance = residual.T @ residual / n**2 + weight**2 * (pooled.T @ pooled) / ((n + N) * N)

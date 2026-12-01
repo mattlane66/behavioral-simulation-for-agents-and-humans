@@ -286,6 +286,16 @@ def run(request):
     elif op=="ppi_logistic_regression":
         from ppi_logistic import ppi_logistic_regression
         out=ppi_logistic_regression(request)
+    elif op=="ppi_poisson_regression":
+        from ppi_poisson import ppi_poisson_regression
+        out=ppi_poisson_regression(request)
+    elif op=="ppi_odds_ratio":
+        from ppi_odds import ppi_odds_ratio
+        out=ppi_odds_ratio(request)
+    elif op in ("smallville_memory_tick", "smallville_grid_path"):
+        from smallville_state import smallville_grid_path, smallville_memory_tick
+        out = {"smallville_memory_tick": smallville_memory_tick,
+               "smallville_grid_path": smallville_grid_path}[op](request)
     elif op=="brier_reliability": out=brier_reliability(request["rows"])
     elif op=="risk_coverage": out=risk_coverage(request["rows"],request["threshold"])
     elif op=="association_distortion": out=association_distortion(request["rows"])
