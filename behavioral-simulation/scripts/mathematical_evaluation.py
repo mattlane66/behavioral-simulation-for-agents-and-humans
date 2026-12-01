@@ -59,12 +59,30 @@ def ppi_plus_plus_mean(request):
     if not 0 < confidence < 1:
         raise ValueError("Confidence must lie in (0,1)")
     n, N = len(y), len(u)
-    pooled_var = st.pvariance(p + u)
-    covariance = st.covariance(y, p) * (n - 1) / n
-    weight = covariance / ((1 + n / N) * pooled_var) if pooled_var else 0.0
-    residual = [a - weight * b for a, b in zip(y, p, strict=True)]
-    estimate = st.mean(y) + weight * (st.mean(u) - st.mean(p))
-    variance = weight ** 2 * pooled_var / N + st.pvariance(residual) / n
+    low, high = min(min(p), min(u)), max(max(p), max(u))
+    degenerate = low == high
+    weight = 0.
+    if degenerate:
+        estimate, variance = st.mean(y), st.pvariance(y) / n
+    else:
+        # Prediction location and scale cancel from the rectifier and its
+        # variance. Work in a bounded coordinate system before taking moments.
+        scale = high - low
+        if math.isfinite(scale):
+            pn = [(value - low) / scale for value in p]
+            un = [(value - low) / scale for value in u]
+        else:
+            scale = max(-low, high)
+            pn = [value / scale for value in p]
+            un = [value / scale for value in u]
+        pooled_var = st.pvariance(pn + un)
+        covariance = st.covariance(y, pn) * ((n - 1) / n)
+        normalized_weight = covariance / ((1 + n / N) * pooled_var)
+        weight = normalized_weight / scale
+        residual = [a - normalized_weight * b for a, b in zip(y, pn, strict=True)]
+        estimate = st.mean(y) + normalized_weight * (st.mean(un) - st.mean(pn))
+        proxy_se = normalized_weight * math.sqrt(pooled_var / N)
+        variance = proxy_se * proxy_se + st.pvariance(residual) / n
     baseline = st.pvariance(y) / n
     if not all(math.isfinite(x) for x in (weight, estimate, variance, baseline)):
         raise ValueError("Nonfinite PPI++ output")
@@ -88,7 +106,7 @@ def ppi_plus_plus_mean(request):
             "human_only_interval": interval(st.mean(y), baseline),
             "interval_method": "ASYMPTOTIC_NORMAL_SAME_LABEL_PLUGIN",
             "moment_convention": "EMPIRICAL_DIVISOR_M",
-            "degenerate_pooled_predictions": pooled_var == 0,
+            "degenerate_pooled_predictions": degenerate,
             "design_attested_not_verified": True, "grade_promotion": False,
             "limitations": [
                 "Independent i.i.d. same-target samples; frozen independent predictor.",

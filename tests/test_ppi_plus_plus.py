@@ -59,6 +59,23 @@ class PowerTuningTests(unittest.TestCase):
         self.assertTrue(r["degenerate_pooled_predictions"])
         self.assertEqual(r["interval"], r["human_only_interval"])
 
+    def test_prediction_units_do_not_change_inference(self):
+        for scale in (1e-300, 1e-200, 1e-170, 1., 1e170, 1e300, 1e308):
+            with self.subTest(scale=scale):
+                r = run(request([-1, 1], [-scale, scale], [scale, scale]))["result"]
+                self.assertFalse(r["degenerate_pooled_predictions"])
+                self.assertAlmostEqual(r["weight"] * scale, 2 / 3)
+                self.assertAlmostEqual(r["rectified_mean"], 2 / 3)
+                self.assertAlmostEqual(r["estimated_variance"], 2 / 9)
+
+    def test_nearly_equal_large_predictions_keep_ulp_scale_differences(self):
+        lo = 1e300
+        hi = math.nextafter(lo, math.inf)
+        r = run(request([-1, 1], [lo, hi], [hi, hi]))["result"]
+        self.assertAlmostEqual(r["rectified_mean"], 2 / 3)
+        self.assertAlmostEqual(r["estimated_variance"], 2 / 9)
+        self.assertAlmostEqual(r["weight"] * (hi - lo), 4 / 3)
+
     def test_rejects_mixed_modes_and_unattested_design(self):
         q = request([1, 2], [1, 2], [3, 4])
         q["weight"] = .5
