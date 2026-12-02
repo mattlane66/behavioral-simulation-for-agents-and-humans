@@ -4,6 +4,7 @@ import math
 from statistics import NormalDist
 
 from mathematical_evaluation import number
+from ppi_joint import joint_confidence_fields
 from ppi_linear import one_step_requested, regression_inputs
 
 
@@ -150,4 +151,5 @@ def ppi_logistic_regression(request):
             "intervals": [bounds if v > 0 else None for bounds, v in
                           zip(interval.tolist(), variance, strict=True)],
             "confidence": confidence, "n_human": n, "n_unlabeled": N,
-            "design_attested_not_verified": True, "grade_promotion": False}
+            "design_attested_not_verified": True, "grade_promotion": False,
+            **joint_confidence_fields(request, coefficient, covariance, confidence, np)}

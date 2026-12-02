@@ -5,6 +5,7 @@ import math
 from statistics import NormalDist
 
 from mathematical_evaluation import number
+from ppi_joint import joint_confidence_fields
 
 
 def regression_inputs(request, np):
@@ -136,4 +137,5 @@ def ppi_linear_regression(request):
             "intervals": [interval if v > 0 else None
                           for interval, v in zip(intervals.tolist(), variance, strict=True)],
             "confidence": confidence, "n_human": n, "n_unlabeled": N,
-            "design_attested_not_verified": True, "grade_promotion": False}
+            "design_attested_not_verified": True, "grade_promotion": False,
+            **joint_confidence_fields(request, coefficient, covariance, confidence, np)}

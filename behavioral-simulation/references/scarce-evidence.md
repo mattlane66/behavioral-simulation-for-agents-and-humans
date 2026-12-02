@@ -65,3 +65,14 @@ Keep the output outside evidence banks. Run `python -m unittest discover -s test
 - Lead User Research: optional discovery/repair/interpretation lane, never qualifies generated cases.
 - Scaled Interview Data Assistant: optional after actual reviewed checkpoint; preserve all original evidence/codes and human review/permission gates; use shared method without overwriting existing SSR results.
 - Empirical benchmark needed: compare search-only and simulation-assisted discovery under equal budget on blind source corpora; independently score new real qualified episodes, refutations, diversity, precision and time. For population claims compare human-only, raw model and rectified estimators on held-out real data. No scientific effectiveness claim before evaluation.
+
+## Simultaneous PPI++ regression intervals
+
+Request `joint_confidence: true` on quadratic, binary logistic, or Poisson PPI++ to return both
+vector confidence sets from [PPI++ v2 §4, p. 9](https://arxiv.org/pdf/2311.01453v2#page=9).
+The estimator covariance already includes sample-size scaling. To assess ellipsoid membership,
+subtract the estimated coefficient vector, divide componentwise by `marginal_scales`, solve
+the lower triangular system with `correlation_cholesky_lower`, and compare the squared norm
+to `mahalanobis_squared_threshold`. The Bonferroni rectangle uses one interval per feature
+and controls the joint asymptotic error through the union bound. Singular or ill-conditioned
+correlation suppresses the ellipsoid. A zero marginal variance suppresses both sets.
