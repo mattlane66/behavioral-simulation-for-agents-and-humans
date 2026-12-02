@@ -57,13 +57,15 @@ def ppi_poisson_regression(request):
         # A finite identified optimum needs a sufficient statistic in the
         # relative interior of the positively weighted design cone.
         design = (z * w[:, None]).T
+        statistic_scale = max(1., float(np.max(np.abs(linear))))
         lp = linprog(np.r_[np.zeros(len(w)), -1.], A_eq=np.column_stack((design, design.sum(1))),
-                     b_eq=linear, bounds=[(0, None)] * len(w) + [(0, 1)], method="highs")
+                     b_eq=linear / statistic_scale,
+                     bounds=[(0, None)] * len(w) + [(0, 1)], method="highs")
         if not lp.success or lp.x[-1] <= 1e-8:
             raise ValueError("Poisson loss has no well-identified finite interior solution")
         theta = np.zeros(len(names))
         objective = float(w.sum())
-        tolerance = 1e-10 * max(1., float(np.max(np.abs(linear))))
+        tolerance = 1e-10 * statistic_scale
         for _ in range(150):
             weighted_rates = w * rates(z, theta)
             score = z.T @ weighted_rates - linear
@@ -71,7 +73,9 @@ def ppi_poisson_regression(request):
                 return theta
             direction = np.linalg.solve(hessian(z, weighted_rates), score)
             slope = score @ direction
-            factor = 1.
+            # Bound the initial change in log rate before ordinary backtracking.
+            largest_log_step = float(np.max(np.abs(z @ direction)))
+            factor = 8. / largest_log_step if largest_log_step > 8. else 1.
             for _ in range(40):
                 trial = theta - factor * direction
                 trial_rates = rates(z, trial)

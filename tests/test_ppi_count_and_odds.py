@@ -11,6 +11,23 @@ from test_ppi_plus_plus import request
 
 
 class SourceInferenceTests(unittest.TestCase):
+    def test_large_finite_counts_match_saturated_group_scores(self):
+        try:
+            import scipy.optimize  # noqa: F401
+        except ImportError:
+            self.skipTest("SciPy is required")
+        for scale in (1, 10**12, 10**18, 10**25, 10**60):
+            with self.subTest(scale=scale):
+                q = request([scale, 3 * scale, 4 * scale, 8 * scale], [0] * 4, [0] * 4)
+                q.pop("tuning_mode")
+                q.update(operation="ppi_poisson_regression", features=["a", "b"], weight=0)
+                for rows in (q["labeled"], q["unlabeled"]):
+                    for i, row in enumerate(rows):
+                        row["x"] = [1, 0] if i < 2 else [0, 1]
+                result = run(q)["result"]
+                for actual, expected_rate in zip(result["coefficients"], (2 * scale, 6 * scale), strict=True):
+                    self.assertAlmostEqual(actual, math.log(expected_rate), places=9)
+
     def test_count_glm_matches_closed_form_and_empirical_sandwich(self):
         try:
             import scipy.optimize  # noqa: F401
