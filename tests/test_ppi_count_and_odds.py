@@ -16,7 +16,7 @@ class SourceInferenceTests(unittest.TestCase):
             import scipy.optimize  # noqa: F401
         except ImportError:
             self.skipTest("SciPy is required")
-        for scale in (1, 10**12, 10**18, 10**25, 10**60, 10**154, 10**200):
+        for scale in (1, 10**12, 10**18, 10**25, 10**60, 10**154, 10**200, 10**300):
             with self.subTest(scale=scale):
                 q = request([scale, 3 * scale, 4 * scale, 8 * scale], [0] * 4, [0] * 4)
                 q.pop("tuning_mode")

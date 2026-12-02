@@ -70,9 +70,12 @@ def ppi_poisson_regression(request):
         def converged(score, weighted_rates):
             # Use a scale per feature so large groups do not mask small scores.
             score_scale = np.maximum(1., np.abs(z).T @ weighted_rates)
-            return np.all(np.abs(score) <= 1e-10 * score_scale)
+            return (np.all(np.isfinite(score_scale))
+                    and np.all(np.abs(score) <= 1e-10 * score_scale))
 
-        for _ in range(150):
+        # Near the finite float limit, separate groups may need alternating
+        # bounded log-rate steps before a full Newton step becomes possible.
+        for _ in range(256):
             weighted_rates = w * rates(z, theta)
             score = z.T @ weighted_rates - linear
             if converged(score, weighted_rates):
