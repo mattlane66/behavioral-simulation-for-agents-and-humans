@@ -8,7 +8,7 @@ from mathematical_evaluation import number
 from ppi_joint import joint_confidence_fields
 
 
-def regression_inputs(request, np):
+def regression_inputs(request, np, *, outcome=number, prediction=number):
     design = request["design"]
     for field in ("same_target_distribution", "independent_iid_samples", "real_covariate_frame",
                   "real_human_labels", "frozen_independent_predictor", "tuning_rule_predeclared"):
@@ -40,9 +40,9 @@ def regression_inputs(request, np):
             if not isinstance(row["x"], list) or len(row["x"]) != d:
                 raise ValueError("Every row needs a complete feature vector")
             x.append([number(value) for value in row["x"]])
-            p.append(number(row["prediction"]))
+            p.append(prediction(row["prediction"]))
             if labeled:
-                y.append(number(row["human_outcome"]))
+                y.append(outcome(row["human_outcome"]))
         return np.asarray(x), np.asarray(p), np.asarray(y)
 
     x, p, y = unpack(request["labeled"], True)

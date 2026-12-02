@@ -289,6 +289,9 @@ def run(request):
     elif op=="ppi_poisson_regression":
         from ppi_poisson import ppi_poisson_regression
         out=ppi_poisson_regression(request)
+    elif op=="ppi_multiclass_regression":
+        from ppi_multiclass import ppi_multiclass_regression
+        out=ppi_multiclass_regression(request)
     elif op=="ppi_odds_ratio":
         from ppi_odds import ppi_odds_ratio
         out=ppi_odds_ratio(request)

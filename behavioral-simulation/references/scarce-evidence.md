@@ -76,3 +76,15 @@ the lower triangular system with `correlation_cholesky_lower`, and compare the s
 to `mahalanobis_squared_threshold`. The Bonferroni rectangle uses one interval per feature
 and controls the joint asymptotic error through the union bound. Singular or ill-conditioned
 correlation suppresses the ellipsoid. A zero marginal variance suppresses both sets.
+
+## Multiclass PPI++
+
+Use `ppi_multiclass_regression` for the [v2 §3.1 Eq. (6) softmax objective](https://arxiv.org/pdf/2311.01453v2#page=7).
+List at least three mutually exclusive classes, with the reference class last. The result
+orders coefficients by class and then feature. Supply observed class labels and the frozen
+predicted label or probability vector in the same class order. Probability vectors extend the
+hard-label sufficient statistic by its expectation. The rectified loss, labeled tuning Hessian,
+and pooled inference Hessian retain the distinct conventions used by the binary operation.
+Fixed weight, clipped trace tuning, and signed one-step tuning require the common sampling and
+provenance attestations. A sparse feasibility check rejects noninterior sufficient statistics.
+Optional joint confidence sets use the identified class-to-reference coefficient vector.
