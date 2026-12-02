@@ -64,29 +64,36 @@ def ppi_poisson_regression(request):
         if not lp.success or lp.x[-1] <= 1e-8:
             raise ValueError("Poisson loss has no well-identified finite interior solution")
         theta = np.zeros(len(names))
-        objective = float(w.sum())
-        tolerance = 1e-10 * statistic_scale
+        scaled_linear = linear / statistic_scale
+        objective = float(w.sum()) / statistic_scale
+
+        def converged(score, weighted_rates):
+            # Use a scale per feature so large groups do not mask small scores.
+            score_scale = np.maximum(1., np.abs(z).T @ weighted_rates)
+            return np.all(np.abs(score) <= 1e-10 * score_scale)
+
         for _ in range(150):
             weighted_rates = w * rates(z, theta)
             score = z.T @ weighted_rates - linear
-            if np.max(np.abs(score)) <= tolerance:
+            if converged(score, weighted_rates):
                 return theta
             direction = np.linalg.solve(hessian(z, weighted_rates), score)
-            slope = score @ direction
             # Bound the initial change in log rate before ordinary backtracking.
             largest_log_step = float(np.max(np.abs(z @ direction)))
-            factor = 8. / largest_log_step if largest_log_step > 8. else 1.
+            step = direction * (8. / largest_log_step) if largest_log_step > 8. else direction
+            scaled_score = score / statistic_scale
             for _ in range(40):
-                trial = theta - factor * direction
+                trial = theta - step
                 trial_rates = rates(z, trial)
                 if np.all(np.isfinite(trial_rates)):
-                    value = w @ trial_rates - linear @ trial
-                    next_score = z.T @ (w * trial_rates) - linear
-                    if math.isfinite(value) and (np.max(np.abs(next_score)) <= tolerance
-                                                or value <= objective - 1e-4 * factor * slope):
+                    next_rates = w * trial_rates
+                    value = np.sum(next_rates / statistic_scale) - scaled_linear @ trial
+                    next_score = z.T @ next_rates - linear
+                    if math.isfinite(value) and (converged(next_score, next_rates)
+                                                or value <= objective - 1e-4 * (scaled_score @ step)):
                         theta, objective = trial, value
                         break
-                factor *= .5
+                step = .5 * step
             else:
                 raise ValueError("Poisson optimizer could not find a finite descent step")
         raise ValueError("Poisson solver did not reach the stated score tolerance")
