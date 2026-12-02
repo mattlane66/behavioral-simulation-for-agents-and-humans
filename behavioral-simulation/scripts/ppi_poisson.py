@@ -31,8 +31,10 @@ def ppi_poisson_regression(request):
     if not np.all(np.isfinite(both)):
         raise ValueError("Nonfinite scaled design")
     max_condition = 1 / math.sqrt(np.finfo(float).eps)
-    labeled_stat = x.T @ (y / n)
-    proxy_delta = xu.T @ (pu / m) - x.T @ (p / n)
+    unlabeled_proxy_stat = xu.T @ (pu / m)
+
+    def sufficient_stat(weight):
+        return x.T @ (y / n - weight * (p / n)) + weight * unlabeled_proxy_stat
 
     def center(values):
         return values - values.mean(axis=0)
@@ -48,7 +50,7 @@ def ppi_poisson_regression(request):
             return np.exp(z @ theta)
 
     def fit(weight):
-        linear = labeled_stat + weight * proxy_delta
+        linear = sufficient_stat(weight)
         weights = np.concatenate((np.full(n, (1 - weight) / n), np.full(m, weight / m)))
         positive = weights > 0
         z, w = both[positive], weights[positive]
@@ -70,7 +72,7 @@ def ppi_poisson_regression(request):
 
         def converged(score, weighted_rates):
             # Use a scale per feature so large groups do not mask small scores.
-            score_scale = np.maximum(1., np.abs(z).T @ weighted_rates)
+            score_scale = np.maximum(np.abs(linear), np.abs(z).T @ weighted_rates)
             return (np.all(np.isfinite(score_scale))
                     and np.all(np.abs(score) <= 1e-10 * score_scale))
 
@@ -134,7 +136,7 @@ def ppi_poisson_regression(request):
     if one_step:
         weights = np.concatenate((np.full(n, (1 - weight) / n), np.full(m, weight / m)))
         mu = rates(both, classical)
-        score = both.T @ (weights * mu) - (labeled_stat + weight * proxy_delta)
+        score = both.T @ (weights * mu) - sufficient_stat(weight)
         curvature = hessian(both, weights * mu)
         if not np.all(np.isfinite(curvature)) or np.linalg.cond(curvature) >= max_condition:
             raise ValueError("The one-step rectified Hessian is singular or ill-conditioned")

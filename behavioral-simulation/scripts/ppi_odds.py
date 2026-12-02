@@ -1,4 +1,4 @@
-"""Binary conditional odds-ratio PPI++ using Appendix C of arXiv:2311.01453v2."""
+"""Conditional odds-ratio PPI++ using Appendix C of arXiv:2311.01453v2."""
 
 import math
 from statistics import NormalDist
@@ -8,14 +8,25 @@ from scarce_evidence import _rows
 
 
 def ppi_odds_ratio(request):
-    """Tune two conditional means and construct the Appendix C delta interval."""
+    """Tune two conditional means and construct the Appendix C delta interval.
+
+    The probability option adapts the hard predictor indicator to a bounded
+    score. The observed outcome and the observed stratum remain binary.
+    """
     labeled, unlabeled = request["labeled"], request["unlabeled"]
     hi, p, y = _rows(labeled, True)
     ui, u, _ = _rows(unlabeled)
     if hi & ui:
         raise ValueError("Labeled and unlabeled units overlap")
-    if any(v not in (0, 1) for v in p + y + u):
-        raise ValueError("Appendix C requires binary outcomes and hard binary predictions")
+    convention = request.get("prediction_mode", "HARD_BINARY")
+    if convention not in ("HARD_BINARY", "SOFT_PROBABILITY"):
+        raise ValueError("Unknown odds-ratio prediction mode")
+    if any(v not in (0, 1) for v in y):
+        raise ValueError("Appendix C requires binary human outcomes")
+    if convention == "HARD_BINARY" and any(v not in (0, 1) for v in p + u):
+        raise ValueError("Appendix C requires hard binary predictions by default")
+    if convention == "SOFT_PROBABILITY" and any(not 0 <= v <= 1 for v in p + u):
+        raise ValueError("Soft probability predictions must lie in [0,1]")
     if any(type(r.get("stratum")) is not int or r["stratum"] not in (0, 1) for r in labeled + unlabeled):
         raise ValueError("Every unit must have an observed binary integer stratum")
     if request["design"].get("conditional_independence_given_strata") is not True:
@@ -47,7 +58,9 @@ def ppi_odds_ratio(request):
             return None
         return result if result > 0 else None
 
-    return {"method": "PPI_PLUS_PLUS_CONDITIONAL_ODDS_RATIO_APPENDIX_C",
+    method = ("PPI_PLUS_PLUS_CONDITIONAL_ODDS_RATIO_APPENDIX_C_SOFT_PROXY_ADAPTATION"
+              if convention == "SOFT_PROBABILITY" else "PPI_PLUS_PLUS_CONDITIONAL_ODDS_RATIO_APPENDIX_C")
+    return {"method": method,
             "strata": estimates, "log_odds_ratio": center, "log_odds_variance": variance,
             "odds_ratio": exponentiate(center), "confidence": confidence,
             "log_interval": interval, "odds_interval": [exponentiate(x) for x in interval] if interval else None,

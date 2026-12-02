@@ -11,6 +11,20 @@ from test_ppi_plus_plus import request
 
 
 class SourceInferenceTests(unittest.TestCase):
+    def test_small_positive_rate_matches_relative_score_tolerance(self):
+        try:
+            import scipy.optimize  # noqa: F401
+        except ImportError:
+            self.skipTest("SciPy is required")
+        proxy_rate = 2e-8
+        q = request([1] * 4, [1] * 4, [proxy_rate] * 2)
+        q.pop("tuning_mode")
+        q.update(operation="ppi_poisson_regression", features=["intercept"], weight=1)
+        for row in q["labeled"] + q["unlabeled"]:
+            row["x"] = [1]
+        result = run(q)["result"]
+        self.assertAlmostEqual(result["coefficients"][0], math.log(proxy_rate), places=9)
+
     def test_large_finite_counts_match_saturated_group_scores(self):
         try:
             import scipy.optimize  # noqa: F401
@@ -66,6 +80,36 @@ class SourceInferenceTests(unittest.TestCase):
         self.assertAlmostEqual(r["log_interval"][1], math.log(9) + 1.6448536269514722 * math.sqrt(8/3))
         q["labeled"][0]["human_outcome"] = 0
         with self.assertRaisesRegex(ValueError, "strictly inside"):
+            run(q)
+
+    def test_conditional_odds_soft_scores_preserve_affine_proxy_invariance(self):
+        q = request([1, 0, 0, 1, 1, 1, 0, 1], [1, 1, 0, 0, 1, 1, 0, 0], [1, 0, 0, 1, 1, 0])
+        q["operation"] = "ppi_odds_ratio"
+        q["design"]["conditional_independence_given_strata"] = True
+        for rows, size in ((q["labeled"], 4), (q["unlabeled"], 3)):
+            for idx, row in enumerate(rows):
+                row["stratum"] = int(idx >= size)
+        hard = run(q)["result"]
+        for row in q["labeled"] + q["unlabeled"]:
+            row["prediction"] = .125 + .5 * row["prediction"]
+        with self.assertRaisesRegex(ValueError, "hard binary"):
+            run(q)
+        q["prediction_mode"] = "SOFT_PROBABILITY"
+        soft = run(q)["result"]
+        self.assertIn("SOFT_PROXY_ADAPTATION", soft["method"])
+        self.assertAlmostEqual(soft["log_odds_ratio"], hard["log_odds_ratio"])
+        self.assertAlmostEqual(soft["log_odds_variance"], hard["log_odds_variance"])
+        self.assertNotEqual(soft["strata"][1]["weight"], 0)
+        for a, b in zip(hard["strata"], soft["strata"]):
+            self.assertAlmostEqual(b["weight"], 2 * a["weight"])
+        for invalid in (-.01, 1.01, float("nan")):
+            with self.subTest(invalid=invalid):
+                q["unlabeled"][0]["prediction"] = invalid
+                with self.assertRaises(ValueError):
+                    run(q)
+        q["prediction_mode"] = "UNKNOWN"
+        q["unlabeled"][0]["prediction"] = .5
+        with self.assertRaisesRegex(ValueError, "Unknown odds-ratio"):
             run(q)
 
 
