@@ -67,3 +67,7 @@ Local adaptations of SI §5 and §§11–14: `rationale_diagnostics` reports nor
 ## Social Simulacra conditional continuation
 
 `social_thread_continuation` implements a declared local control-flow adaptation of [Park et al. §4.2.3](https://arxiv.org/abs/2208.04024): Gaussian continuation centered .65, 50% fresh-vs-prior persona choice, no consecutive same speaker, ancestor context, explicit stop/cap. Specify seed, SD, cap, character budget, fictional personas, rules, root and frozen model configuration. Returns exact next reply packet; replay supplied generated replies with matching digest/configuration. No provider calls; local clipping, linear chain, fallback and truncation rules are explicit deviations. Synthetic scenario only.
+
+## SocSci210 fine-tuning objective audit
+
+`socsci210_training_objectives` calculates sequence-level SFT negative log-likelihood, oracle reasoning-target augmentation and DPO logistic loss plus derivative on supplied policy/reference log probabilities, matching §4 Eq. (1)/(2) arithmetic. `socsci210_demographic_pairs` constructs a deterministic local sample of contrast pairs from authorized training-only rows in the same study/condition/outcome with differing responses and distinct participants; rejects within-study training/holdout participant overlap. These are training-input and objective controls, not actual fine-tuning or checkpoint execution. [Source](https://arxiv.org/html/2509.05830v2).
