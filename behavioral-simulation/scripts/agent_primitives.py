@@ -165,5 +165,7 @@ def social_thread_fork(request):
                     "The plan leaves text generation to a separately configured simulation."}
 
 
-OPERATIONS={"memory_retrieval":memory_retrieval,"branch_diffusion":branch_diffusion,
+from social_continuation import social_thread_continuation
+
+OPERATIONS={"social_thread_continuation":social_thread_continuation,"memory_retrieval":memory_retrieval,"branch_diffusion":branch_diffusion,
             "social_thread_fork":social_thread_fork}

@@ -63,3 +63,7 @@ Use `socsci210_subgroup_parity` in `mathematical_evaluation.py` for matched base
 ## Bisbee supplementary rationale and transfer diagnostics
 
 Local adaptations of SI §5 and §§11–14: `rationale_diagnostics` reports normalized topic-weighted score means, group topic mass and explicit paired embedding/score distances; `bradley_terry` fits observed unordered pair counts with an explicit reference and refuses separated/disconnected directed wins; `transfer_f1` returns per-class confusion and support-weighted/macro F1 on declared evaluation cells (including empty cells). Source archive details and SI disagreements remain relevant; no reproduction of topic fitting, archived embeddings, prompts or original pair construction, no claim of temporal independence from a contamination scan. See https://doi.org/10.1017/pan.2024.5 .
+
+## Social Simulacra conditional continuation
+
+`social_thread_continuation` implements a declared local control-flow adaptation of [Park et al. §4.2.3](https://arxiv.org/abs/2208.04024): Gaussian continuation centered .65, 50% fresh-vs-prior persona choice, no consecutive same speaker, ancestor context, explicit stop/cap. Specify seed, SD, cap, character budget, fictional personas, rules, root and frozen model configuration. Returns exact next reply packet; replay supplied generated replies with matching digest/configuration. No provider calls; local clipping, linear chain, fallback and truncation rules are explicit deviations. Synthetic scenario only.
