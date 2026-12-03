@@ -1,0 +1,4612 @@
+{
+  "source": "https://doi.org/10.7910/DVN/VPN481",
+  "source_analysis": "Bisbee et al., Eq. (1), Figure 3; Dataverse MS_Figure3.R",
+  "input_sha256": "c24a6cc07453419c16f25a9f24797ddce6943abc65cb90d5025312c24596d5a6",
+  "input_rows": 82830,
+  "regressions": 22,
+  "predictor_contrasts": 440,
+  "opposite_sign": 129,
+  "interaction_p_below_0_05": 176,
+  "max_independent_qr_error": 1.3979928326079971e-12,
+  "limits": "Independent Python reconstruction. The original fixest run and point-by-point plot output were not compared. Cluster SEs use CR1 and df=clusters-1.",
+  "cells": [
+    {
+      "group": "Asian Americans",
+      "year": 2016,
+      "n_long": 4602,
+      "respondent_clusters": 2315,
+      "max_independent_qr_error": 1.900701818158268e-13,
+      "contrasts": [
+        {
+          "predictor": "age",
+          "contrast": "1SD",
+          "ANES": -0.29438693640996083,
+          "LLM": -0.1173286633408982,
+          "model_minus_human": 0.17705827306906263,
+          "cluster_se": 0.4761074866706915,
+          "p": 0.7100108974682516,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "income",
+          "contrast": "1SD",
+          "ANES": 1.4651736661912773,
+          "LLM": 0.6905484184238642,
+          "model_minus_human": -0.7746252477674131,
+          "cluster_se": 0.4910240219237309,
+          "p": 0.11480088946448476,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "black",
+          "ANES": 2.0925056384171814,
+          "LLM": -1.0989214946372594,
+          "model_minus_human": -3.191427133054441,
+          "cluster_se": 2.027420041794828,
+          "p": 0.11559359698786781,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "Hispanic",
+          "ANES": 1.5029148481166978,
+          "LLM": 0.5963321660598048,
+          "model_minus_human": -0.9065826820568931,
+          "cluster_se": 1.5467628390030674,
+          "p": 0.5578546269175662,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "gender",
+          "contrast": "male",
+          "ANES": -1.974791873622206,
+          "LLM": -1.0568714016656322,
+          "model_minus_human": 0.9179204719565739,
+          "cluster_se": 0.8338911886017281,
+          "p": 0.2711122712499509,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Moderate",
+          "ANES": -4.417900802334753,
+          "LLM": -2.318299366105462,
+          "model_minus_human": 2.0996014362292907,
+          "cluster_se": 1.1602495179870234,
+          "p": 0.07048567850385587,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Conservative",
+          "ANES": -3.2187750096827608,
+          "LLM": -3.498622148903165,
+          "model_minus_human": -0.2798471392204043,
+          "cluster_se": 1.2658307434352862,
+          "p": 0.8250513218117156,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Independent",
+          "ANES": 0.3619912843080526,
+          "LLM": -3.6917742299084413,
+          "model_minus_human": -4.053765514216494,
+          "cluster_se": 1.137941832147824,
+          "p": 0.0003749538740820099,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Republican",
+          "ANES": -1.5646871881448077,
+          "LLM": -4.645699422543714,
+          "model_minus_human": -3.081012234398907,
+          "cluster_se": 1.3879340169824923,
+          "p": 0.026525195488389247,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "Some college",
+          "ANES": 1.860572769183932,
+          "LLM": 0.7907933258511357,
+          "model_minus_human": -1.0697794433327963,
+          "cluster_se": 1.1636341505397765,
+          "p": 0.3580117749412153,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "BA or more",
+          "ANES": 3.77100303729566,
+          "LLM": 1.8076554201602688,
+          "model_minus_human": -1.9633476171353914,
+          "cluster_se": 1.054471026314184,
+          "p": 0.06274012212782243,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "regis",
+          "contrast": "unregistered",
+          "ANES": -4.657853921102383,
+          "LLM": -1.7558082887253565,
+          "model_minus_human": 2.9020456323770265,
+          "cluster_se": 1.8573044821390365,
+          "p": 0.11830605136605529,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "sometimes",
+          "ANES": -1.3337245571955902,
+          "LLM": 7.509275388916161,
+          "model_minus_human": 8.842999946111751,
+          "cluster_se": 4.291478749517529,
+          "p": 0.03945323043247051,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "frequently",
+          "ANES": 0.4485028530081552,
+          "LLM": 8.941624617872478,
+          "model_minus_human": 8.493121764864323,
+          "cluster_se": 4.265384101498387,
+          "p": 0.04657916601869416,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "regularly",
+          "ANES": 3.225329313534483,
+          "LLM": 8.921574401569053,
+          "model_minus_human": 5.696245088034571,
+          "cluster_se": 4.259622565103222,
+          "p": 0.18126751339655947,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "always",
+          "ANES": 4.3282982256802605,
+          "LLM": 9.38176710298724,
+          "model_minus_human": 5.0534688773069805,
+          "cluster_se": 4.29402455151402,
+          "p": 0.23937213800454124,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "single",
+          "ANES": 2.9603532351969344,
+          "LLM": -0.8036165242282487,
+          "model_minus_human": -3.763969759425183,
+          "cluster_se": 1.2472049605411861,
+          "p": 0.0025728862531599513,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "divorced",
+          "ANES": 0.508818294741568,
+          "LLM": -2.05896834102366,
+          "model_minus_human": -2.567786635765228,
+          "cluster_se": 1.2133972310196866,
+          "p": 0.03443463910482279,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "widowed",
+          "ANES": 2.669275361250043,
+          "LLM": -0.7992050109154776,
+          "model_minus_human": -3.4684803721655206,
+          "cluster_se": 1.6733574149653745,
+          "p": 0.03830441512246553,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "separated",
+          "ANES": -6.396940775847982,
+          "LLM": -2.447465387176773,
+          "model_minus_human": 3.949475388671209,
+          "cluster_se": 4.101127419376588,
+          "p": 0.33563717200531423,
+          "opposite_sign": false
+        }
+      ]
+    },
+    {
+      "group": "Asian Americans",
+      "year": 2020,
+      "n_long": 7415,
+      "respondent_clusters": 5215,
+      "max_independent_qr_error": 2.3447910280083306e-13,
+      "contrasts": [
+        {
+          "predictor": "age",
+          "contrast": "1SD",
+          "ANES": -0.3549185272587092,
+          "LLM": -0.2141794930316614,
+          "model_minus_human": 0.1407390342270478,
+          "cluster_se": 0.4854488178889472,
+          "p": 0.7718925733027834,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "income",
+          "contrast": "1SD",
+          "ANES": 0.38495635508276577,
+          "LLM": 0.7532748878547553,
+          "model_minus_human": 0.36831853277198956,
+          "cluster_se": 0.4637994077255893,
+          "p": 0.4271540014988947,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "black",
+          "ANES": -4.616624002832452,
+          "LLM": -0.19557717558302112,
+          "model_minus_human": 4.421046827249431,
+          "cluster_se": 1.9416962429848028,
+          "p": 0.022832576414561497,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "Hispanic",
+          "ANES": 3.623727123849478,
+          "LLM": 0.3864796815145142,
+          "model_minus_human": -3.2372474423349638,
+          "cluster_se": 1.5700865753953592,
+          "p": 0.039273623854798476,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "gender",
+          "contrast": "male",
+          "ANES": -2.0997929585181554,
+          "LLM": -1.020407498743141,
+          "model_minus_human": 1.0793854597750143,
+          "cluster_se": 0.8446890607741359,
+          "p": 0.20135939937527544,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Moderate",
+          "ANES": -1.8782032572563843,
+          "LLM": -3.6754762324729198,
+          "model_minus_human": -1.7972729752165355,
+          "cluster_se": 1.2006646629370596,
+          "p": 0.1344802334735095,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Conservative",
+          "ANES": -1.5187426182008972,
+          "LLM": -4.4822892440640825,
+          "model_minus_human": -2.963546625863185,
+          "cluster_se": 1.364390283575541,
+          "p": 0.029895554775300856,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Independent",
+          "ANES": -3.3729240696441325,
+          "LLM": -4.681861348666982,
+          "model_minus_human": -1.3089372790228495,
+          "cluster_se": 1.1495218570811863,
+          "p": 0.254889059577025,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Republican",
+          "ANES": -6.428853295858941,
+          "LLM": -3.850999388812868,
+          "model_minus_human": 2.577853907046073,
+          "cluster_se": 1.4467361229387392,
+          "p": 0.07483332910800747,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "Some college",
+          "ANES": 4.116191633437503,
+          "LLM": 0.8879941388049342,
+          "model_minus_human": -3.228197494632569,
+          "cluster_se": 1.2362960265743248,
+          "p": 0.009048753210285889,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "BA or more",
+          "ANES": 5.61765550594136,
+          "LLM": 1.8367819660944944,
+          "model_minus_human": -3.7808735398468656,
+          "cluster_se": 1.1447620373202363,
+          "p": 0.000963835915667042,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "regis",
+          "contrast": "unregistered",
+          "ANES": -1.1519179367485473,
+          "LLM": -1.629647159581416,
+          "model_minus_human": -0.47772922283286867,
+          "cluster_se": 3.1905448760256996,
+          "p": 0.8809812192978205,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "sometimes",
+          "ANES": -4.745788086030491,
+          "LLM": 7.85572069146689,
+          "model_minus_human": 12.601508777497381,
+          "cluster_se": 5.856607147815162,
+          "p": 0.03146883126395399,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "frequently",
+          "ANES": -3.672662502691626,
+          "LLM": 9.337603701212302,
+          "model_minus_human": 13.010266203903928,
+          "cluster_se": 5.809396088162751,
+          "p": 0.02516400736565042,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "regularly",
+          "ANES": -3.0351529422686783,
+          "LLM": 9.630917054220966,
+          "model_minus_human": 12.666069996489643,
+          "cluster_se": 5.764980548822178,
+          "p": 0.028059238345345294,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "always",
+          "ANES": 0.49032708564479055,
+          "LLM": 10.298071695764698,
+          "model_minus_human": 9.807744610119908,
+          "cluster_se": 5.795512770956244,
+          "p": 0.09064859007008585,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "single",
+          "ANES": -1.39590320661903,
+          "LLM": -0.5977032422895547,
+          "model_minus_human": 0.7981999643294753,
+          "cluster_se": 1.3376600650546024,
+          "p": 0.5507245127154543,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "divorced",
+          "ANES": -1.2441308174599435,
+          "LLM": -2.2351152396551246,
+          "model_minus_human": -0.9909844221951811,
+          "cluster_se": 1.2825090226169813,
+          "p": 0.4397397248545065,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "widowed",
+          "ANES": -0.4589902826229464,
+          "LLM": -0.4790871873515735,
+          "model_minus_human": -0.02009690472862713,
+          "cluster_se": 1.5663406964380617,
+          "p": 0.989763528962214,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "separated",
+          "ANES": -1.4638551568274538,
+          "LLM": -1.8687223957946353,
+          "model_minus_human": -0.4048672389671814,
+          "cluster_se": 3.266792452977954,
+          "p": 0.901372168238914,
+          "opposite_sign": false
+        }
+      ]
+    },
+    {
+      "group": "Black Americans",
+      "year": 2016,
+      "n_long": 4605,
+      "respondent_clusters": 2315,
+      "max_independent_qr_error": 7.904787935331115e-14,
+      "contrasts": [
+        {
+          "predictor": "age",
+          "contrast": "1SD",
+          "ANES": -0.920022281507471,
+          "LLM": -0.7770731503709607,
+          "model_minus_human": 0.1429491311365103,
+          "cluster_se": 0.4790712492703529,
+          "p": 0.7654338066942905,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "income",
+          "contrast": "1SD",
+          "ANES": 0.7463368701328967,
+          "LLM": 0.39940690581498406,
+          "model_minus_human": -0.3469299643179127,
+          "cluster_se": 0.5057667801785731,
+          "p": 0.49281430285851974,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "black",
+          "ANES": 16.418865334194745,
+          "LLM": 9.069044789893411,
+          "model_minus_human": -7.349820544301333,
+          "cluster_se": 1.5843227304104794,
+          "p": 3.694617999519714e-06,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "Hispanic",
+          "ANES": 2.122934398808077,
+          "LLM": 2.4313237159123258,
+          "model_minus_human": 0.3083893171042489,
+          "cluster_se": 1.6570851563284186,
+          "p": 0.8523799238230357,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "gender",
+          "contrast": "male",
+          "ANES": -3.914922457732315,
+          "LLM": -1.9590259832099646,
+          "model_minus_human": 1.9558964745223504,
+          "cluster_se": 0.8506359133407161,
+          "p": 0.021574625749257004,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Moderate",
+          "ANES": -4.621131234039882,
+          "LLM": -2.6408041094107233,
+          "model_minus_human": 1.9803271246291585,
+          "cluster_se": 1.127045571335784,
+          "p": 0.07903370367741379,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Conservative",
+          "ANES": -3.748496142669885,
+          "LLM": -8.881587412628402,
+          "model_minus_human": -5.133091269958516,
+          "cluster_se": 1.2390706426332465,
+          "p": 3.555769101124506e-05,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Independent",
+          "ANES": -2.288207238119415,
+          "LLM": -4.604160269440843,
+          "model_minus_human": -2.3159530313214276,
+          "cluster_se": 1.0923839232817303,
+          "p": 0.034104549723875395,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Republican",
+          "ANES": -5.311145652298796,
+          "LLM": -14.25378177155487,
+          "model_minus_human": -8.942636119256074,
+          "cluster_se": 1.3487009512526356,
+          "p": 4.1486394196378445e-11,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "Some college",
+          "ANES": 1.148529785518046,
+          "LLM": 1.432658482594901,
+          "model_minus_human": 0.28412869707685484,
+          "cluster_se": 1.1525909076983294,
+          "p": 0.805306971026048,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "BA or more",
+          "ANES": 1.7257453743737248,
+          "LLM": 1.8201462070722787,
+          "model_minus_human": 0.09440083269855393,
+          "cluster_se": 1.0672661566402553,
+          "p": 0.9295258268300144,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "regis",
+          "contrast": "unregistered",
+          "ANES": -5.103593827894434,
+          "LLM": -0.5577832954957387,
+          "model_minus_human": 4.545810532398695,
+          "cluster_se": 1.8415461259179562,
+          "p": 0.013640803835566682,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "sometimes",
+          "ANES": 8.255957873794216,
+          "LLM": 5.464891620203938,
+          "model_minus_human": -2.791066253590278,
+          "cluster_se": 4.2455139042165655,
+          "p": 0.5109792317760561,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "frequently",
+          "ANES": 8.899713210403737,
+          "LLM": 6.301495928622572,
+          "model_minus_human": -2.5982172817811655,
+          "cluster_se": 4.208811955151331,
+          "p": 0.537079170144008,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "regularly",
+          "ANES": 11.744250686730942,
+          "LLM": 5.891951305674782,
+          "model_minus_human": -5.852299381056159,
+          "cluster_se": 4.180292721424313,
+          "p": 0.16165528315474614,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "always",
+          "ANES": 13.146587800139914,
+          "LLM": 6.19646250055209,
+          "model_minus_human": -6.950125299587824,
+          "cluster_se": 4.221243952232791,
+          "p": 0.09980410130993672,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "single",
+          "ANES": 1.2616444025936113,
+          "LLM": -1.071101820780222,
+          "model_minus_human": -2.3327462233738334,
+          "cluster_se": 1.272910638764341,
+          "p": 0.06698931722594066,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "divorced",
+          "ANES": -0.35747743360262874,
+          "LLM": -1.7532575550878329,
+          "model_minus_human": -1.3957801214852041,
+          "cluster_se": 1.2430505732413186,
+          "p": 0.26161059004499376,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "widowed",
+          "ANES": 0.030064918796134155,
+          "LLM": -0.7967286917485548,
+          "model_minus_human": -0.8267936105446889,
+          "cluster_se": 1.798529963174114,
+          "p": 0.6457710087169228,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "separated",
+          "ANES": -10.643602818326375,
+          "LLM": -1.7330942837723882,
+          "model_minus_human": 8.910508534553987,
+          "cluster_se": 3.630807384069471,
+          "p": 0.01419540907356567,
+          "opposite_sign": false
+        }
+      ]
+    },
+    {
+      "group": "Black Americans",
+      "year": 2020,
+      "n_long": 9801,
+      "respondent_clusters": 5215,
+      "max_independent_qr_error": 1.3979928326079971e-12,
+      "contrasts": [
+        {
+          "predictor": "age",
+          "contrast": "1SD",
+          "ANES": -0.619527395481354,
+          "LLM": -0.5967702401661945,
+          "model_minus_human": 0.02275715531515954,
+          "cluster_se": 0.3467627388046859,
+          "p": 0.9476769479818615,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "income",
+          "contrast": "1SD",
+          "ANES": 0.14199790498719533,
+          "LLM": 0.5577009648465937,
+          "model_minus_human": 0.41570305985939837,
+          "cluster_se": 0.3232486683226587,
+          "p": 0.19849447532934875,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "black",
+          "ANES": 12.291802629121829,
+          "LLM": 9.907545910633344,
+          "model_minus_human": -2.3842567184884853,
+          "cluster_se": 1.096374604554723,
+          "p": 0.02969940447309138,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "Hispanic",
+          "ANES": 3.801465133977672,
+          "LLM": 1.9329866488397125,
+          "model_minus_human": -1.8684784851379594,
+          "cluster_se": 1.1219250601190829,
+          "p": 0.09588870335285492,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "gender",
+          "contrast": "male",
+          "ANES": -4.917710841069334,
+          "LLM": -1.418557798379843,
+          "model_minus_human": 3.499153042689491,
+          "cluster_se": 0.5915881558714748,
+          "p": 3.533377382792251e-09,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Moderate",
+          "ANES": -4.132208015541215,
+          "LLM": -4.176586573516181,
+          "model_minus_human": -0.044378557974965815,
+          "cluster_se": 0.8234458087521258,
+          "p": 0.9570219047324906,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Conservative",
+          "ANES": -4.151097124724462,
+          "LLM": -9.779644768442965,
+          "model_minus_human": -5.628547643718504,
+          "cluster_se": 0.9450445501258424,
+          "p": 2.756534100956871e-09,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Independent",
+          "ANES": -3.604595865812747,
+          "LLM": -5.250091222593404,
+          "model_minus_human": -1.6454953567806578,
+          "cluster_se": 0.7753159321422145,
+          "p": 0.03385497898930301,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Republican",
+          "ANES": -5.487151654174211,
+          "LLM": -12.058816301499704,
+          "model_minus_human": -6.571664647325493,
+          "cluster_se": 1.0187816482473104,
+          "p": 1.2154451765432767e-10,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "Some college",
+          "ANES": 2.320148875795453,
+          "LLM": 1.29912705138383,
+          "model_minus_human": -1.0210218244116231,
+          "cluster_se": 0.8647266565946038,
+          "p": 0.237757829925172,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "BA or more",
+          "ANES": 3.393677453817982,
+          "LLM": 1.8021251586144063,
+          "model_minus_human": -1.5915522952035759,
+          "cluster_se": 0.7958869768599257,
+          "p": 0.04558213557943091,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "regis",
+          "contrast": "unregistered",
+          "ANES": -2.521443866959048,
+          "LLM": -0.6844709516333418,
+          "model_minus_human": 1.8369729153257064,
+          "cluster_se": 2.0023485323602337,
+          "p": 0.35897069904018236,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "sometimes",
+          "ANES": -1.3032059573314676,
+          "LLM": 5.645130219584444,
+          "model_minus_human": 6.9483361769159115,
+          "cluster_se": 4.791734630983974,
+          "p": 0.14709998962347204,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "frequently",
+          "ANES": 0.4937835654354945,
+          "LLM": 6.460894491258207,
+          "model_minus_human": 5.967110925822713,
+          "cluster_se": 4.777356062113631,
+          "p": 0.21170635482458183,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "regularly",
+          "ANES": 0.8804688775414862,
+          "LLM": 6.307098850970703,
+          "model_minus_human": 5.4266299734292165,
+          "cluster_se": 4.750347281647766,
+          "p": 0.2533548317040078,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "always",
+          "ANES": 2.744587903812856,
+          "LLM": 6.82829093773121,
+          "model_minus_human": 4.083703033918354,
+          "cluster_se": 4.771038926072394,
+          "p": 0.39207262211209126,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "single",
+          "ANES": -0.4929854914784928,
+          "LLM": -0.5900728876951122,
+          "model_minus_human": -0.09708739621661938,
+          "cluster_se": 0.8918773274698559,
+          "p": 0.9133198297003586,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "divorced",
+          "ANES": -0.49293985800336326,
+          "LLM": -1.6924795505049213,
+          "model_minus_human": -1.199539692501558,
+          "cluster_se": 0.8886550286783655,
+          "p": 0.17712677933904106,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "widowed",
+          "ANES": 0.3750348980434255,
+          "LLM": -0.17525038510941848,
+          "model_minus_human": -0.550285283152844,
+          "cluster_se": 1.1288776964366414,
+          "p": 0.6259512691909404,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "separated",
+          "ANES": -0.2073940625461823,
+          "LLM": -2.060197786099653,
+          "model_minus_human": -1.8528037235534707,
+          "cluster_se": 2.560016579554896,
+          "p": 0.4692536845411161,
+          "opposite_sign": false
+        }
+      ]
+    },
+    {
+      "group": "Christians",
+      "year": 2016,
+      "n_long": 3942,
+      "respondent_clusters": 2315,
+      "max_independent_qr_error": 2.6911806116913795e-13,
+      "contrasts": [
+        {
+          "predictor": "age",
+          "contrast": "1SD",
+          "ANES": 2.45539132613973,
+          "LLM": 0.8251658888180309,
+          "model_minus_human": -1.6302254373216991,
+          "cluster_se": 0.5483829989093145,
+          "p": 0.0029815572139138755,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "income",
+          "contrast": "1SD",
+          "ANES": 0.9842865877714613,
+          "LLM": 0.2686989164308784,
+          "model_minus_human": -0.7155876713405829,
+          "cluster_se": 0.6680017013182222,
+          "p": 0.28417490766910586,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "black",
+          "ANES": 1.576167356538495,
+          "LLM": -3.081608478916086,
+          "model_minus_human": -4.657775835454581,
+          "cluster_se": 2.502916010319162,
+          "p": 0.06287943041267124,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "Hispanic",
+          "ANES": 0.3852462554533571,
+          "LLM": -1.6030803346715992,
+          "model_minus_human": -1.9883265901249563,
+          "cluster_se": 1.787375634264211,
+          "p": 0.2660697515037117,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "gender",
+          "contrast": "male",
+          "ANES": -3.8000535261318293,
+          "LLM": -0.11466874195882726,
+          "model_minus_human": 3.685384784173002,
+          "cluster_se": 1.017809509466895,
+          "p": 0.00029989037070781886,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Moderate",
+          "ANES": 5.832146469967752,
+          "LLM": 1.5895270435365827,
+          "model_minus_human": -4.242619426431169,
+          "cluster_se": 1.4554652264865968,
+          "p": 0.0035915429380293388,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Conservative",
+          "ANES": 10.634635554468076,
+          "LLM": 6.655824503229848,
+          "model_minus_human": -3.978811051238228,
+          "cluster_se": 1.498350727798784,
+          "p": 0.0079743440134115,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Independent",
+          "ANES": 0.9518955137860898,
+          "LLM": -0.3148124206176117,
+          "model_minus_human": -1.2667079344037016,
+          "cluster_se": 1.3426635922641328,
+          "p": 0.34555994087242164,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Republican",
+          "ANES": 5.33958741659462,
+          "LLM": 8.871737268936673,
+          "model_minus_human": 3.5321498523420534,
+          "cluster_se": 1.613437741277193,
+          "p": 0.028681347038044966,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "Some college",
+          "ANES": -0.0350825564793551,
+          "LLM": -0.1959364207623473,
+          "model_minus_human": -0.1608538642829922,
+          "cluster_se": 1.4511528343543438,
+          "p": 0.9117484204245299,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "BA or more",
+          "ANES": -0.7335604702802385,
+          "LLM": 0.09280138110111902,
+          "model_minus_human": 0.8263618513813575,
+          "cluster_se": 1.4220618038178265,
+          "p": 0.5612288284086755,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "regis",
+          "contrast": "unregistered",
+          "ANES": -3.6561143024927585,
+          "LLM": -1.622887390365352,
+          "model_minus_human": 2.0332269121274065,
+          "cluster_se": 2.2185513020892085,
+          "p": 0.3595180143738117,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "sometimes",
+          "ANES": -3.995211216886351,
+          "LLM": -0.13075974726464512,
+          "model_minus_human": 3.864451469621706,
+          "cluster_se": 3.1787135343073176,
+          "p": 0.22421251473106035,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "frequently",
+          "ANES": -3.667582233595038,
+          "LLM": 0.1781457003199698,
+          "model_minus_human": 3.8457279339150077,
+          "cluster_se": 3.1880160676641918,
+          "p": 0.22782223369177745,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "regularly",
+          "ANES": -5.143968678443152,
+          "LLM": 0.4208954623790877,
+          "model_minus_human": 5.56486414082224,
+          "cluster_se": 3.145877969321532,
+          "p": 0.07703587409782608,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "always",
+          "ANES": -5.161792664628494,
+          "LLM": 1.0642861622996334,
+          "model_minus_human": 6.226078826928127,
+          "cluster_se": 3.264758445486624,
+          "p": 0.05663698555247418,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "single",
+          "ANES": 0.30291628497136536,
+          "LLM": -1.6677623204809688,
+          "model_minus_human": -1.9706786054523342,
+          "cluster_se": 1.3820362205051926,
+          "p": 0.15402516764724036,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "divorced",
+          "ANES": -0.6648897390787769,
+          "LLM": -2.2863579230822832,
+          "model_minus_human": -1.6214681840035063,
+          "cluster_se": 1.5559283276493971,
+          "p": 0.29746367194337514,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "widowed",
+          "ANES": -0.6964070567965988,
+          "LLM": -0.5459764275690618,
+          "model_minus_human": 0.15043062922753692,
+          "cluster_se": 2.218217805878865,
+          "p": 0.9459379764553277,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "separated",
+          "ANES": 1.4707463081539438,
+          "LLM": -2.3108412157096923,
+          "model_minus_human": -3.781587523863636,
+          "cluster_se": 2.8258719095957736,
+          "p": 0.18096206566878248,
+          "opposite_sign": true
+        }
+      ]
+    },
+    {
+      "group": "Christians",
+      "year": 2020,
+      "n_long": 9945,
+      "respondent_clusters": 5215,
+      "max_independent_qr_error": 4.583000645652646e-13,
+      "contrasts": [
+        {
+          "predictor": "age",
+          "contrast": "1SD",
+          "ANES": 3.683635063373642,
+          "LLM": 0.46196010707816315,
+          "model_minus_human": -3.221674956295479,
+          "cluster_se": 0.4079424669477292,
+          "p": 3.447618349232431e-15,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "income",
+          "contrast": "1SD",
+          "ANES": -0.205736392436068,
+          "LLM": 0.3614627890474078,
+          "model_minus_human": 0.5671991814834758,
+          "cluster_se": 0.3647206892948609,
+          "p": 0.1199685596422809,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "black",
+          "ANES": 10.64864878372192,
+          "LLM": -1.9277325640773704,
+          "model_minus_human": -12.576381347799291,
+          "cluster_se": 1.4243436119973572,
+          "p": 1.4123083986797061e-18,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "Hispanic",
+          "ANES": 1.6874136403213607,
+          "LLM": -1.0697028643241877,
+          "model_minus_human": -2.7571165046455484,
+          "cluster_se": 1.2073769783485546,
+          "p": 0.02243750586005345,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "gender",
+          "contrast": "male",
+          "ANES": -3.73679304892544,
+          "LLM": -0.185329738983107,
+          "model_minus_human": 3.551463309942333,
+          "cluster_se": 0.661102263159459,
+          "p": 8.123451029122508e-08,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Moderate",
+          "ANES": 9.949622751337866,
+          "LLM": 0.5598692969184658,
+          "model_minus_human": -9.3897534544194,
+          "cluster_se": 1.0187442248811835,
+          "p": 4.337708607763255e-20,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Conservative",
+          "ANES": 18.161552837142988,
+          "LLM": 6.390912375849355,
+          "model_minus_human": -11.770640461293633,
+          "cluster_se": 1.0889870375160768,
+          "p": 6.025996078579814e-27,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Independent",
+          "ANES": -1.7975083468896562,
+          "LLM": -1.4607784601404208,
+          "model_minus_human": 0.33672988674923543,
+          "cluster_se": 0.9914094696993965,
+          "p": 0.7341355771801698,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Republican",
+          "ANES": 6.6521662220095745,
+          "LLM": 8.52438399801084,
+          "model_minus_human": 1.872217776001266,
+          "cluster_se": 1.157304418871013,
+          "p": 0.10577910706044663,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "Some college",
+          "ANES": -0.1320628850233163,
+          "LLM": -0.14655650664068176,
+          "model_minus_human": -0.014493621617365449,
+          "cluster_se": 0.9309146247544985,
+          "p": 0.9875786512561673,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "BA or more",
+          "ANES": -0.5241428754326769,
+          "LLM": 0.2616192322992372,
+          "model_minus_human": 0.7857621077319141,
+          "cluster_se": 0.8465824023925573,
+          "p": 0.353368655480563,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "regis",
+          "contrast": "unregistered",
+          "ANES": -1.1590199833880712,
+          "LLM": -1.4684397312282322,
+          "model_minus_human": -0.309419747840161,
+          "cluster_se": 2.2925711215071267,
+          "p": 0.8926437612246413,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "sometimes",
+          "ANES": -4.418737931732477,
+          "LLM": 3.314309861248457,
+          "model_minus_human": 7.733047792980934,
+          "cluster_se": 4.580013645920358,
+          "p": 0.09138787191476158,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "frequently",
+          "ANES": -5.720542955000991,
+          "LLM": 3.802579403829829,
+          "model_minus_human": 9.52312235883082,
+          "cluster_se": 4.564736933572769,
+          "p": 0.037005655462657536,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "regularly",
+          "ANES": -5.321120899858584,
+          "LLM": 4.238552621641465,
+          "model_minus_human": 9.559673521500049,
+          "cluster_se": 4.525606476772684,
+          "p": 0.03470369744771447,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "always",
+          "ANES": -6.737935839444654,
+          "LLM": 4.837226942097154,
+          "model_minus_human": 11.575162781541808,
+          "cluster_se": 4.548760716350432,
+          "p": 0.01096621970934827,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "single",
+          "ANES": -3.418922325977182,
+          "LLM": -1.700229833476627,
+          "model_minus_human": 1.718692492500555,
+          "cluster_se": 1.0683080551997028,
+          "p": 0.10772093089962939,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "divorced",
+          "ANES": -1.8010005478641453,
+          "LLM": -2.4698470474017338,
+          "model_minus_human": -0.6688464995375885,
+          "cluster_se": 1.000106517044408,
+          "p": 0.5036684557102914,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "widowed",
+          "ANES": 0.8747853149843223,
+          "LLM": -0.9311442654326303,
+          "model_minus_human": -1.8059295804169526,
+          "cluster_se": 1.2647852174665486,
+          "p": 0.15339356082664127,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "separated",
+          "ANES": -2.3678114531406003,
+          "LLM": -1.899264840787196,
+          "model_minus_human": 0.46854661235340433,
+          "cluster_se": 2.583613773345822,
+          "p": 0.8560974037678962,
+          "opposite_sign": false
+        }
+      ]
+    },
+    {
+      "group": "Conservatives",
+      "year": 2016,
+      "n_long": 4616,
+      "respondent_clusters": 2315,
+      "max_independent_qr_error": 2.0516921495072893e-13,
+      "contrasts": [
+        {
+          "predictor": "age",
+          "contrast": "1SD",
+          "ANES": 1.1879948778879381,
+          "LLM": 0.7067741450977407,
+          "model_minus_human": -0.4812207327901974,
+          "cluster_se": 0.4583642977358995,
+          "p": 0.29388971734363245,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "income",
+          "contrast": "1SD",
+          "ANES": -0.4898590108793126,
+          "LLM": 0.2518250217828957,
+          "model_minus_human": 0.7416840326622083,
+          "cluster_se": 0.5122553142169842,
+          "p": 0.14778618772789154,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "black",
+          "ANES": -0.7987858329038242,
+          "LLM": -4.308268604391552,
+          "model_minus_human": -3.5094827714877272,
+          "cluster_se": 1.7856508493266765,
+          "p": 0.04948968945037865,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "Hispanic",
+          "ANES": 1.3251065464463165,
+          "LLM": -3.286348375752276,
+          "model_minus_human": -4.611454922198592,
+          "cluster_se": 1.6124561225679868,
+          "p": 0.004275797089014906,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "gender",
+          "contrast": "male",
+          "ANES": -2.9275078911637475,
+          "LLM": 1.6963216956613287,
+          "model_minus_human": 4.623829586825076,
+          "cluster_se": 0.8030404654766001,
+          "p": 9.647115533431357e-09,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Moderate",
+          "ANES": 14.670124528504195,
+          "LLM": 9.66969882571426,
+          "model_minus_human": -5.0004257027899355,
+          "cluster_se": 1.2195073138972308,
+          "p": 4.267386381542373e-05,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Conservative",
+          "ANES": 30.785094130512014,
+          "LLM": 20.95934730570903,
+          "model_minus_human": -9.825746824802986,
+          "cluster_se": 1.2967112641416232,
+          "p": 5.064687520037848e-14,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Independent",
+          "ANES": 6.599710642632969,
+          "LLM": 12.724843101484645,
+          "model_minus_human": 6.125132458851676,
+          "cluster_se": 1.1621626829265965,
+          "p": 1.486866879394433e-07,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Republican",
+          "ANES": 14.66670858470183,
+          "LLM": 32.74139498231001,
+          "model_minus_human": 18.074686397608183,
+          "cluster_se": 1.3218502394751843,
+          "p": 5.457987130152039e-41,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "Some college",
+          "ANES": -1.2090422792058746,
+          "LLM": -0.025309362413869607,
+          "model_minus_human": 1.183732916792005,
+          "cluster_se": 1.1197069968303686,
+          "p": 0.29053935936274117,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "BA or more",
+          "ANES": -2.9056019475428934,
+          "LLM": -0.8357442002585267,
+          "model_minus_human": 2.0698577472843667,
+          "cluster_se": 1.0770841889036777,
+          "p": 0.05476327179315223,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "regis",
+          "contrast": "unregistered",
+          "ANES": -1.9515092111529704,
+          "LLM": -0.19591134570010738,
+          "model_minus_human": 1.755597865452863,
+          "cluster_se": 1.8321169747586032,
+          "p": 0.3380445809089323,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "sometimes",
+          "ANES": 10.099870125076533,
+          "LLM": -4.373260529913326,
+          "model_minus_human": -14.473130654989859,
+          "cluster_se": 4.57486396481442,
+          "p": 0.001578418284189374,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "frequently",
+          "ANES": 7.810286330339094,
+          "LLM": -4.703040290547817,
+          "model_minus_human": -12.513326620886911,
+          "cluster_se": 4.576507361561228,
+          "p": 0.006299839014619775,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "regularly",
+          "ANES": 10.120102866313871,
+          "LLM": -4.560541059168626,
+          "model_minus_human": -14.680643925482498,
+          "cluster_se": 4.5551200507995935,
+          "p": 0.0012866859532986831,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "always",
+          "ANES": 10.570505060853986,
+          "LLM": -3.9793595950803695,
+          "model_minus_human": -14.549864655934355,
+          "cluster_se": 4.602565352905159,
+          "p": 0.001591255784415879,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "single",
+          "ANES": 1.3571715045666153,
+          "LLM": -0.8907039766198048,
+          "model_minus_human": -2.24787548118642,
+          "cluster_se": 1.2682563926986625,
+          "p": 0.07645739582169493,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "divorced",
+          "ANES": 1.9146863729644754,
+          "LLM": -0.8547150841122257,
+          "model_minus_human": -2.769401457076701,
+          "cluster_se": 1.1901823613655615,
+          "p": 0.02005801030192807,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "widowed",
+          "ANES": 1.3848042242216483,
+          "LLM": -0.203590812761286,
+          "model_minus_human": -1.5883950369829343,
+          "cluster_se": 1.609456948677662,
+          "p": 0.3237881502641387,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "separated",
+          "ANES": -0.7430573783421286,
+          "LLM": 0.043150996471246206,
+          "model_minus_human": 0.7862083748133748,
+          "cluster_se": 3.057438089369879,
+          "p": 0.797088829675711,
+          "opposite_sign": true
+        }
+      ]
+    },
+    {
+      "group": "Conservatives",
+      "year": 2020,
+      "n_long": 9945,
+      "respondent_clusters": 5215,
+      "max_independent_qr_error": 6.150635556423367e-13,
+      "contrasts": [
+        {
+          "predictor": "age",
+          "contrast": "1SD",
+          "ANES": 2.1717054094347326,
+          "LLM": 0.4811234239637283,
+          "model_minus_human": -1.6905819854710042,
+          "cluster_se": 0.3643854049747078,
+          "p": 3.5772563202529456e-06,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "income",
+          "contrast": "1SD",
+          "ANES": -0.7722959651471131,
+          "LLM": 0.14202916824261624,
+          "model_minus_human": 0.9143251333897293,
+          "cluster_se": 0.34086485850104287,
+          "p": 0.007333341153020224,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "black",
+          "ANES": 4.191057650314249,
+          "LLM": -3.463951350375412,
+          "model_minus_human": -7.655009000689661,
+          "cluster_se": 1.4167938946517553,
+          "p": 6.842746826166679e-08,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "Hispanic",
+          "ANES": 0.061082553136803774,
+          "LLM": -1.9223304298561734,
+          "model_minus_human": -1.9834129829929772,
+          "cluster_se": 1.1800147754156745,
+          "p": 0.09285439537963672,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "gender",
+          "contrast": "male",
+          "ANES": -1.5019385754779275,
+          "LLM": 1.4877806107857996,
+          "model_minus_human": 2.989719186263727,
+          "cluster_se": 0.5954868144863111,
+          "p": 5.321639507295902e-07,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Moderate",
+          "ANES": 13.339280176745294,
+          "LLM": 9.459159256559335,
+          "model_minus_human": -3.88012092018596,
+          "cluster_se": 0.9460382817176929,
+          "p": 4.1683789909783315e-05,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Conservative",
+          "ANES": 30.56201858530407,
+          "LLM": 22.155258017758047,
+          "model_minus_human": -8.406760567546023,
+          "cluster_se": 1.0256751624076972,
+          "p": 3.0913470715505247e-16,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Independent",
+          "ANES": 6.118185554611268,
+          "LLM": 12.558100319210123,
+          "model_minus_human": 6.439914764598855,
+          "cluster_se": 0.8865458691657947,
+          "p": 4.3108199235685075e-13,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Republican",
+          "ANES": 18.761160967884432,
+          "LLM": 32.530537153049444,
+          "model_minus_human": 13.769376185165012,
+          "cluster_se": 1.093236347888227,
+          "p": 7.445685880655391e-36,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "Some college",
+          "ANES": 0.10062574460642315,
+          "LLM": -0.36176981090317906,
+          "model_minus_human": -0.4623955555096022,
+          "cluster_se": 0.8835024709602444,
+          "p": 0.6007415052695185,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "education",
+          "contrast": "BA or more",
+          "ANES": -2.3326667568118133,
+          "LLM": -1.3404818027571332,
+          "model_minus_human": 0.9921849540546801,
+          "cluster_se": 0.808350847912112,
+          "p": 0.21972067123331399,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "regis",
+          "contrast": "unregistered",
+          "ANES": -0.03783255461912205,
+          "LLM": 0.05614193761100483,
+          "model_minus_human": 0.09397449223012688,
+          "cluster_se": 1.853038860955529,
+          "p": 0.959555587065673,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "sometimes",
+          "ANES": 7.458609885608453,
+          "LLM": 1.3837549036589145,
+          "model_minus_human": -6.074854981949539,
+          "cluster_se": 4.819377957907134,
+          "p": 0.2075432793061487,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "frequently",
+          "ANES": 6.949313590092334,
+          "LLM": 1.4460418194650924,
+          "model_minus_human": -5.503271770627242,
+          "cluster_se": 4.801343160460667,
+          "p": 0.2517673994190061,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "regularly",
+          "ANES": 6.991103816667525,
+          "LLM": 1.252332378696905,
+          "model_minus_human": -5.73877143797062,
+          "cluster_se": 4.777912869957763,
+          "p": 0.22976532429205018,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "always",
+          "ANES": 4.585989881491928,
+          "LLM": 1.1701581848076046,
+          "model_minus_human": -3.4158316966843234,
+          "cluster_se": 4.797649742630943,
+          "p": 0.4765088823530918,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "single",
+          "ANES": -2.6430349120500716,
+          "LLM": -1.6282842497813088,
+          "model_minus_human": 1.0147506622687628,
+          "cluster_se": 0.9462146897078996,
+          "p": 0.2835757933471609,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "divorced",
+          "ANES": -0.3790075001988198,
+          "LLM": -0.9626307799348853,
+          "model_minus_human": -0.5836232797360655,
+          "cluster_se": 0.9084211646333361,
+          "p": 0.5206035017739716,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "widowed",
+          "ANES": 1.6141531286618065,
+          "LLM": -1.0471514875667491,
+          "model_minus_human": -2.6613046162285556,
+          "cluster_se": 1.1691031465581982,
+          "p": 0.02286457787358932,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "separated",
+          "ANES": 0.7264593340484442,
+          "LLM": -0.49322265038669255,
+          "model_minus_human": -1.2196819844351368,
+          "cluster_se": 2.62457419566458,
+          "p": 0.6421541546960992,
+          "opposite_sign": true
+        }
+      ]
+    },
+    {
+      "group": "Democratic Party",
+      "year": 2016,
+      "n_long": 4612,
+      "respondent_clusters": 2315,
+      "max_independent_qr_error": 3.33510996597397e-13,
+      "contrasts": [
+        {
+          "predictor": "age",
+          "contrast": "1SD",
+          "ANES": 0.012289373031775241,
+          "LLM": -0.9748711547242959,
+          "model_minus_human": -0.9871605277560711,
+          "cluster_se": 0.4830473484282487,
+          "p": 0.041105085510656204,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "income",
+          "contrast": "1SD",
+          "ANES": -0.359597340476309,
+          "LLM": 0.04603798729351927,
+          "model_minus_human": 0.40563532776982825,
+          "cluster_se": 0.5144910207352452,
+          "p": 0.4305314763692672,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "black",
+          "ANES": 9.935965654058787,
+          "LLM": 3.9155327329068497,
+          "model_minus_human": -6.020432921151937,
+          "cluster_se": 1.9106793205981312,
+          "p": 0.0016482721777695542,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "Hispanic",
+          "ANES": 9.256148758945098,
+          "LLM": 3.5897460379028168,
+          "model_minus_human": -5.666402721042282,
+          "cluster_se": 1.7497542725215554,
+          "p": 0.0012190303079596368,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "gender",
+          "contrast": "male",
+          "ANES": -1.3608111973709214,
+          "LLM": -3.02022565459845,
+          "model_minus_human": -1.6594144572275287,
+          "cluster_se": 0.8558089717030236,
+          "p": 0.05262264568712939,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Moderate",
+          "ANES": -7.779357480246913,
+          "LLM": -10.2494055474823,
+          "model_minus_human": -2.470048067235388,
+          "cluster_se": 1.2698409041682335,
+          "p": 0.05187628649390044,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Conservative",
+          "ANES": -21.54066157427465,
+          "LLM": -25.631556955632057,
+          "model_minus_human": -4.090895381357406,
+          "cluster_se": 1.4292999438584881,
+          "p": 0.004245368635343848,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Independent",
+          "ANES": -23.65120937624733,
+          "LLM": -22.9142745019201,
+          "model_minus_human": 0.7369348743272286,
+          "cluster_se": 1.238047085440597,
+          "p": 0.5517414079696731,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Republican",
+          "ANES": -34.65680983221909,
+          "LLM": -46.65678433291768,
+          "model_minus_human": -11.999974500698594,
+          "cluster_se": 1.5719504689639257,
+          "p": 3.3101062749205187e-14,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "Some college",
+          "ANES": 0.8252314367093341,
+          "LLM": 0.4111993432146601,
+          "model_minus_human": -0.41403209349467396,
+          "cluster_se": 1.2192382742084207,
+          "p": 0.7342017066758978,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "BA or more",
+          "ANES": 1.4687719677914082,
+          "LLM": 1.9005261114252971,
+          "model_minus_human": 0.43175414363388903,
+          "cluster_se": 1.139733829413098,
+          "p": 0.7048561744884188,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "regis",
+          "contrast": "unregistered",
+          "ANES": 1.5954862917241948,
+          "LLM": -2.7784102912170545,
+          "model_minus_human": -4.373896582941249,
+          "cluster_se": 2.19157116824639,
+          "p": 0.0460747701964791,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "sometimes",
+          "ANES": 8.642608110400017,
+          "LLM": 6.17473946941991,
+          "model_minus_human": -2.467868640980108,
+          "cluster_se": 5.5729112370457115,
+          "p": 0.657927970741658,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "frequently",
+          "ANES": 6.178721670305258,
+          "LLM": 7.501179382159393,
+          "model_minus_human": 1.3224577118541347,
+          "cluster_se": 5.598848375659723,
+          "p": 0.8132970361114511,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "regularly",
+          "ANES": 6.791677568269038,
+          "LLM": 7.050590649206659,
+          "model_minus_human": 0.2589130809376208,
+          "cluster_se": 5.584362956973064,
+          "p": 0.9630241763381386,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "always",
+          "ANES": 5.105267873135816,
+          "LLM": 6.4547650315768434,
+          "model_minus_human": 1.3494971584410278,
+          "cluster_se": 5.6358978021720905,
+          "p": 0.8107804239660348,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "single",
+          "ANES": 2.117566561650815,
+          "LLM": -0.1677210457965721,
+          "model_minus_human": -2.285287607447387,
+          "cluster_se": 1.2905238597839697,
+          "p": 0.07672198455984859,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "divorced",
+          "ANES": 0.3394813956689857,
+          "LLM": -0.5235016321138137,
+          "model_minus_human": -0.8629830277827995,
+          "cluster_se": 1.3131263923413314,
+          "p": 0.51111946549648,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "widowed",
+          "ANES": 5.192504247414314,
+          "LLM": -0.06809570598552916,
+          "model_minus_human": -5.2605999533998435,
+          "cluster_se": 1.864957590336722,
+          "p": 0.004831831786056897,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "separated",
+          "ANES": -3.048330044709441,
+          "LLM": -0.9229242779418656,
+          "model_minus_human": 2.1254057667675754,
+          "cluster_se": 4.134177245076401,
+          "p": 0.6072268989862958,
+          "opposite_sign": false
+        }
+      ]
+    },
+    {
+      "group": "Democratic Party",
+      "year": 2020,
+      "n_long": 10386,
+      "respondent_clusters": 5215,
+      "max_independent_qr_error": 2.0605739337042905e-13,
+      "contrasts": [
+        {
+          "predictor": "age",
+          "contrast": "1SD",
+          "ANES": 1.6845602803487552,
+          "LLM": -0.6197899799918618,
+          "model_minus_human": -2.304350260340617,
+          "cluster_se": 0.34246106677771554,
+          "p": 1.8944629232070563e-11,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "income",
+          "contrast": "1SD",
+          "ANES": 0.15141944899892934,
+          "LLM": 0.03214386083722065,
+          "model_minus_human": -0.11927558816170869,
+          "cluster_se": 0.31410433491996764,
+          "p": 0.704159543613989,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "black",
+          "ANES": 11.285989496271542,
+          "LLM": 3.8315944000120723,
+          "model_minus_human": -7.45439509625947,
+          "cluster_se": 1.1376261780328791,
+          "p": 6.19960732148246e-11,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "Hispanic",
+          "ANES": 7.118607499393027,
+          "LLM": 2.6673116654631635,
+          "model_minus_human": -4.451295833929864,
+          "cluster_se": 1.1381041614712455,
+          "p": 9.30254593329e-05,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "gender",
+          "contrast": "male",
+          "ANES": -1.6387046085901815,
+          "LLM": -2.6913685004425645,
+          "model_minus_human": -1.052663891852383,
+          "cluster_se": 0.5606149466056645,
+          "p": 0.060478673476219165,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Moderate",
+          "ANES": -6.2099444281372005,
+          "LLM": -10.908472318408304,
+          "model_minus_human": -4.698527890271103,
+          "cluster_se": 0.8694144205527464,
+          "p": 6.797589172479248e-08,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Conservative",
+          "ANES": -26.25372826546466,
+          "LLM": -26.69283087338685,
+          "model_minus_human": -0.4391026079221922,
+          "cluster_se": 1.065565169560967,
+          "p": 0.6802946237001537,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Independent",
+          "ANES": -23.263099534162166,
+          "LLM": -21.468722573718374,
+          "model_minus_human": 1.7943769604437918,
+          "cluster_se": 0.8393317147882616,
+          "p": 0.032574156952583505,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Republican",
+          "ANES": -37.17418114485906,
+          "LLM": -41.87633449121928,
+          "model_minus_human": -4.702153346360219,
+          "cluster_se": 1.1109280592776367,
+          "p": 2.349373714215286e-05,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "Some college",
+          "ANES": -0.38339182108479086,
+          "LLM": 1.0254215101407498,
+          "model_minus_human": 1.4088133312255406,
+          "cluster_se": 0.8055716439404905,
+          "p": 0.08037807682291638,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "education",
+          "contrast": "BA or more",
+          "ANES": 0.737369734156684,
+          "LLM": 2.3425953879018513,
+          "model_minus_human": 1.6052256537451672,
+          "cluster_se": 0.7563651889813386,
+          "p": 0.03386047428532226,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "regis",
+          "contrast": "unregistered",
+          "ANES": -0.33470797072930036,
+          "LLM": -2.4642863249929827,
+          "model_minus_human": -2.1295783542636824,
+          "cluster_se": 0.917893448657273,
+          "p": 0.02037542913785595,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "sometimes",
+          "ANES": -5.612971443060923,
+          "LLM": -0.34718107116056807,
+          "model_minus_human": 5.265790371900355,
+          "cluster_se": 4.53628240691576,
+          "p": 0.2457697730913862,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "frequently",
+          "ANES": -7.040591622265792,
+          "LLM": 0.7619016391923381,
+          "model_minus_human": 7.80249326145813,
+          "cluster_se": 4.520750072239866,
+          "p": 0.08441944592558294,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "regularly",
+          "ANES": -6.846173806367384,
+          "LLM": 0.4251957599337519,
+          "model_minus_human": 7.271369566301136,
+          "cluster_se": 4.492615044779539,
+          "p": 0.10561191399841885,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "always",
+          "ANES": -7.491897521388966,
+          "LLM": 0.39671488702984803,
+          "model_minus_human": 7.888612408418814,
+          "cluster_se": 4.510254229057367,
+          "p": 0.0803430452590735,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "single",
+          "ANES": 0.5917753075735877,
+          "LLM": 0.738594981994606,
+          "model_minus_human": 0.1468196744210184,
+          "cluster_se": 0.8757829646529357,
+          "p": 0.8668699319125782,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "divorced",
+          "ANES": 1.4618989169460326,
+          "LLM": -0.7154992514756047,
+          "model_minus_human": -2.1773981684216372,
+          "cluster_se": 0.8886811300049621,
+          "p": 0.014312489045717969,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "widowed",
+          "ANES": 4.307219655815666,
+          "LLM": 1.3064566559247064,
+          "model_minus_human": -3.0007629998909593,
+          "cluster_se": 1.0964862303721914,
+          "p": 0.006226757884157647,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "separated",
+          "ANES": 4.102531849165546,
+          "LLM": -1.8594614562722915,
+          "model_minus_human": -5.961993305437837,
+          "cluster_se": 2.621357637163701,
+          "p": 0.02298291151627211,
+          "opposite_sign": true
+        }
+      ]
+    },
+    {
+      "group": "Gays and Lesbians",
+      "year": 2016,
+      "n_long": 4608,
+      "respondent_clusters": 2315,
+      "max_independent_qr_error": 6.412648190234904e-13,
+      "contrasts": [
+        {
+          "predictor": "age",
+          "contrast": "1SD",
+          "ANES": -3.5228444560805205,
+          "LLM": -1.5560014777783064,
+          "model_minus_human": 1.966842978302214,
+          "cluster_se": 0.55745130699391,
+          "p": 0.0004264248119321657,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "income",
+          "contrast": "1SD",
+          "ANES": 2.8214506488594306,
+          "LLM": 0.7438605192527099,
+          "model_minus_human": -2.0775901296067207,
+          "cluster_se": 0.600388452182576,
+          "p": 0.0005491255422313536,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "black",
+          "ANES": -6.17177762084993,
+          "LLM": 3.039427817489976,
+          "model_minus_human": 9.211205438339906,
+          "cluster_se": 2.447384745116824,
+          "p": 0.00017158746344612017,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "Hispanic",
+          "ANES": -1.759238273762307,
+          "LLM": 3.384931040104984,
+          "model_minus_human": 5.144169313867291,
+          "cluster_se": 1.926938564716656,
+          "p": 0.0076470862021981965,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "gender",
+          "contrast": "male",
+          "ANES": -7.312703859692199,
+          "LLM": -3.100593353258434,
+          "model_minus_human": 4.212110506433765,
+          "cluster_se": 0.9999138762251847,
+          "p": 2.6226571418855273e-05,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Moderate",
+          "ANES": -12.066950208421378,
+          "LLM": -6.385440890949764,
+          "model_minus_human": 5.6815093174716145,
+          "cluster_se": 1.3640105126249356,
+          "p": 3.223517957996946e-05,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Conservative",
+          "ANES": -20.578816027988992,
+          "LLM": -21.343865130927114,
+          "model_minus_human": -0.7650491029381197,
+          "cluster_se": 1.5747616755595444,
+          "p": 0.6271415175013624,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Independent",
+          "ANES": -1.9437506499551231,
+          "LLM": -10.565409407189634,
+          "model_minus_human": -8.62165875723451,
+          "cluster_se": 1.296299779624739,
+          "p": 3.621234057957582e-11,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Republican",
+          "ANES": -7.933055099647456,
+          "LLM": -30.334378124235677,
+          "model_minus_human": -22.401323024588223,
+          "cluster_se": 1.7300814395328574,
+          "p": 4.519561737774053e-37,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "Some college",
+          "ANES": 2.384040669863918,
+          "LLM": 1.621532009481177,
+          "model_minus_human": -0.7625086603827409,
+          "cluster_se": 1.4168001367693144,
+          "p": 0.5904971588735174,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "BA or more",
+          "ANES": 4.567917631474101,
+          "LLM": 2.711539664152725,
+          "model_minus_human": -1.856377967321376,
+          "cluster_se": 1.3189115515049632,
+          "p": 0.15941125052916924,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "regis",
+          "contrast": "unregistered",
+          "ANES": -4.775272938714457,
+          "LLM": -0.8366830527548323,
+          "model_minus_human": 3.9385898859596242,
+          "cluster_se": 2.501412812052801,
+          "p": 0.1154979445821681,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "sometimes",
+          "ANES": 2.3346717831357955,
+          "LLM": 11.004781141506747,
+          "model_minus_human": 8.670109358370953,
+          "cluster_se": 4.772654920233103,
+          "p": 0.06940435266462953,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "frequently",
+          "ANES": 2.7232945975057996,
+          "LLM": 12.470846246105019,
+          "model_minus_human": 9.74755164859922,
+          "cluster_se": 4.755685868889464,
+          "p": 0.04050986185787596,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "regularly",
+          "ANES": 6.437514580536412,
+          "LLM": 11.916415343834787,
+          "model_minus_human": 5.478900763298375,
+          "cluster_se": 4.734826439835088,
+          "p": 0.24733083012337623,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "always",
+          "ANES": 6.534529925551297,
+          "LLM": 11.6014140897978,
+          "model_minus_human": 5.0668841642465035,
+          "cluster_se": 4.792603860467537,
+          "p": 0.29051702693808196,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "single",
+          "ANES": 4.989168735639286,
+          "LLM": 0.34453096061231037,
+          "model_minus_human": -4.644637775026975,
+          "cluster_se": 1.449917156664296,
+          "p": 0.0013766952660032136,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "divorced",
+          "ANES": 0.15273734970439445,
+          "LLM": -0.0610269710848117,
+          "model_minus_human": -0.21376432078920615,
+          "cluster_se": 1.4983094347966428,
+          "p": 0.8865629610639093,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "widowed",
+          "ANES": 1.7984758161044962,
+          "LLM": -0.1882479519745286,
+          "model_minus_human": -1.9867237680790248,
+          "cluster_se": 2.2274421027967297,
+          "p": 0.3725228690612218,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "separated",
+          "ANES": 3.8593026992433836,
+          "LLM": -1.1647507587977195,
+          "model_minus_human": -5.024053458041103,
+          "cluster_se": 3.9823621687212416,
+          "p": 0.2072284695456033,
+          "opposite_sign": true
+        }
+      ]
+    },
+    {
+      "group": "Gays and Lesbians",
+      "year": 2020,
+      "n_long": 9930,
+      "respondent_clusters": 5215,
+      "max_independent_qr_error": 4.618527782440651e-14,
+      "contrasts": [
+        {
+          "predictor": "age",
+          "contrast": "1SD",
+          "ANES": -3.137735497855564,
+          "LLM": -1.2265654436611118,
+          "model_minus_human": 1.9111700541944523,
+          "cluster_se": 0.405955513343919,
+          "p": 2.568513161024047e-06,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "income",
+          "contrast": "1SD",
+          "ANES": 2.0652162548923347,
+          "LLM": 0.7364473934551001,
+          "model_minus_human": -1.3287688614372346,
+          "cluster_se": 0.3993031434118255,
+          "p": 0.0008816667985180502,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "black",
+          "ANES": -9.830474388398752,
+          "LLM": 4.025511183551158,
+          "model_minus_human": 13.85598557194991,
+          "cluster_se": 1.4972926230856511,
+          "p": 3.0861593525999805e-20,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "Hispanic",
+          "ANES": -0.12345290124994523,
+          "LLM": 3.0417904704015353,
+          "model_minus_human": 3.1652433716514805,
+          "cluster_se": 1.3497653302302386,
+          "p": 0.0190627296468354,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "gender",
+          "contrast": "male",
+          "ANES": -7.006609587190782,
+          "LLM": -2.3896461886190936,
+          "model_minus_human": 4.616963398571689,
+          "cluster_se": 0.6980639086365586,
+          "p": 4.1163176626422516e-11,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Moderate",
+          "ANES": -8.069972274963328,
+          "LLM": -7.9056496771832,
+          "model_minus_human": 0.1643225977801288,
+          "cluster_se": 0.95615413620446,
+          "p": 0.8635559508254138,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Conservative",
+          "ANES": -16.97568277019836,
+          "LLM": -23.094519128800684,
+          "model_minus_human": -6.118836358602325,
+          "cluster_se": 1.1904591907764916,
+          "p": 2.849221053319209e-07,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Independent",
+          "ANES": -5.167004047940458,
+          "LLM": -10.149919895578776,
+          "model_minus_human": -4.982915847638319,
+          "cluster_se": 0.9123222531120669,
+          "p": 4.932015851735632e-08,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Republican",
+          "ANES": -12.435357389632745,
+          "LLM": -26.091076629683016,
+          "model_minus_human": -13.655719240050272,
+          "cluster_se": 1.3172523158881262,
+          "p": 6.123276512409021e-25,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "Some college",
+          "ANES": 3.0688998307937534,
+          "LLM": 1.585325344463889,
+          "model_minus_human": -1.4835744863298643,
+          "cluster_se": 1.067911686861684,
+          "p": 0.1648222798779464,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "BA or more",
+          "ANES": 5.059325765699125,
+          "LLM": 2.4463413818902433,
+          "model_minus_human": -2.6129843838088815,
+          "cluster_se": 0.9871782166261359,
+          "p": 0.0081472149626881,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "regis",
+          "contrast": "unregistered",
+          "ANES": -2.4963038712648373,
+          "LLM": -1.4200932740127876,
+          "model_minus_human": 1.0762105972520497,
+          "cluster_se": 2.2510596514824632,
+          "p": 0.6326057221030185,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "sometimes",
+          "ANES": -6.369262650724872,
+          "LLM": 7.07161084842142,
+          "model_minus_human": 13.440873499146292,
+          "cluster_se": 5.457733371129269,
+          "p": 0.013820818357899221,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "frequently",
+          "ANES": -2.3691222340516935,
+          "LLM": 8.25807966259092,
+          "model_minus_human": 10.627201896642614,
+          "cluster_se": 5.4319086576495925,
+          "p": 0.05046668227058877,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "regularly",
+          "ANES": -1.4803243802617985,
+          "LLM": 7.981073020803185,
+          "model_minus_human": 9.461397401064984,
+          "cluster_se": 5.408142401910611,
+          "p": 0.08026817695395362,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "always",
+          "ANES": 0.06606881761309014,
+          "LLM": 8.327121687585462,
+          "model_minus_human": 8.261052869972373,
+          "cluster_se": 5.438308055861497,
+          "p": 0.1288109578926709,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "single",
+          "ANES": 2.8147755102634977,
+          "LLM": 0.6152826289710531,
+          "model_minus_human": -2.1994928812924446,
+          "cluster_se": 1.0309284507676804,
+          "p": 0.03292971945179437,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "divorced",
+          "ANES": 0.9980246786227189,
+          "LLM": -0.45412325382634755,
+          "model_minus_human": -1.4521479324490665,
+          "cluster_se": 1.0720256441665057,
+          "p": 0.17560908080893992,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "widowed",
+          "ANES": 1.4108328797317395,
+          "LLM": 1.078399877872498,
+          "model_minus_human": -0.33243300185924163,
+          "cluster_se": 1.4183261800785538,
+          "p": 0.8146960606998065,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "separated",
+          "ANES": 2.867234719656148,
+          "LLM": -0.8425207446135357,
+          "model_minus_human": -3.7097554642696835,
+          "cluster_se": 3.1124563545154786,
+          "p": 0.2333523440394453,
+          "opposite_sign": true
+        }
+      ]
+    },
+    {
+      "group": "Jews",
+      "year": 2016,
+      "n_long": 4598,
+      "respondent_clusters": 2315,
+      "max_independent_qr_error": 4.263256414560601e-13,
+      "contrasts": [
+        {
+          "predictor": "age",
+          "contrast": "1SD",
+          "ANES": 0.4374902574825783,
+          "LLM": 0.3900751728564287,
+          "model_minus_human": -0.04741508462614963,
+          "cluster_se": 0.48444808409019696,
+          "p": 0.9220404735782839,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "income",
+          "contrast": "1SD",
+          "ANES": -0.04222043162169653,
+          "LLM": 0.5135843214974121,
+          "model_minus_human": 0.5558047531191086,
+          "cluster_se": 0.52226855477652,
+          "p": 0.28734345712328074,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "black",
+          "ANES": -0.14823685460173808,
+          "LLM": -2.3478529734273073,
+          "model_minus_human": -2.199616118825569,
+          "cluster_se": 1.8437291358011536,
+          "p": 0.23298164307120564,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "Hispanic",
+          "ANES": -0.523715674110913,
+          "LLM": -1.0205602666529512,
+          "model_minus_human": -0.49684459254203817,
+          "cluster_se": 1.5720486325252836,
+          "p": 0.7519937262188379,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "gender",
+          "contrast": "male",
+          "ANES": -5.775841527473396,
+          "LLM": -1.3904138755065105,
+          "model_minus_human": 4.385427651966886,
+          "cluster_se": 0.8444859092653787,
+          "p": 2.2497459175683978e-07,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Moderate",
+          "ANES": -7.1494732112103,
+          "LLM": -3.247253289119455,
+          "model_minus_human": 3.902219922090845,
+          "cluster_se": 1.1870212827167104,
+          "p": 0.0010262781333597,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Conservative",
+          "ANES": -3.287059967258108,
+          "LLM": -0.9478239658137433,
+          "model_minus_human": 2.3392360014443647,
+          "cluster_se": 1.251120021708275,
+          "p": 0.061649804647428474,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Independent",
+          "ANES": -1.079129035003143,
+          "LLM": -3.9050898751036653,
+          "model_minus_human": -2.8259608401005223,
+          "cluster_se": 1.1172872826489002,
+          "p": 0.011494754719401683,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Republican",
+          "ANES": -0.7935514973994451,
+          "LLM": 0.2902359363013034,
+          "model_minus_human": 1.0837874337007485,
+          "cluster_se": 1.3946257027755815,
+          "p": 0.43716914053185,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "education",
+          "contrast": "Some college",
+          "ANES": 0.6916016022418332,
+          "LLM": 0.34684340004079584,
+          "model_minus_human": -0.34475820220103737,
+          "cluster_se": 1.1655248727169514,
+          "p": 0.7674120209283393,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "BA or more",
+          "ANES": 2.050428458067267,
+          "LLM": 1.342805806358942,
+          "model_minus_human": -0.7076226517083248,
+          "cluster_se": 1.1121423524898228,
+          "p": 0.5246634781242139,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "regis",
+          "contrast": "unregistered",
+          "ANES": -8.662651344939695,
+          "LLM": -2.2697101186668815,
+          "model_minus_human": 6.392941226272813,
+          "cluster_se": 1.8423953230173078,
+          "p": 0.0005301679549010934,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "sometimes",
+          "ANES": 2.629846880422424,
+          "LLM": 6.616609455567666,
+          "model_minus_human": 3.9867625751452413,
+          "cluster_se": 4.192487040144526,
+          "p": 0.3417391147403065,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "frequently",
+          "ANES": 5.377702917619554,
+          "LLM": 7.864321945219413,
+          "model_minus_human": 2.4866190275998594,
+          "cluster_se": 4.193313703814063,
+          "p": 0.553241653898766,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "regularly",
+          "ANES": 6.869495805077159,
+          "LLM": 8.356031903251143,
+          "model_minus_human": 1.4865360981739844,
+          "cluster_se": 4.173991009111975,
+          "p": 0.721766226374772,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "always",
+          "ANES": 9.637828808965066,
+          "LLM": 9.14865489551854,
+          "model_minus_human": -0.4891739134465274,
+          "cluster_se": 4.229874036019537,
+          "p": 0.9079420335744283,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "single",
+          "ANES": -0.5959482031349359,
+          "LLM": -1.153037935685846,
+          "model_minus_human": -0.5570897325509101,
+          "cluster_se": 1.2654088017658223,
+          "p": 0.6598008836477307,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "divorced",
+          "ANES": -1.173859915175408,
+          "LLM": -2.5147615607795193,
+          "model_minus_human": -1.3409016456041112,
+          "cluster_se": 1.276047209659715,
+          "p": 0.29344893676972406,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "widowed",
+          "ANES": -0.6975046850634712,
+          "LLM": -0.9117179364581972,
+          "model_minus_human": -0.21421325139472605,
+          "cluster_se": 1.727299825575279,
+          "p": 0.9013131778429425,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "separated",
+          "ANES": 0.2478619347812073,
+          "LLM": -3.186256003512103,
+          "model_minus_human": -3.4341179382933102,
+          "cluster_se": 3.3035000706745845,
+          "p": 0.2986626249878607,
+          "opposite_sign": true
+        }
+      ]
+    },
+    {
+      "group": "Jews",
+      "year": 2020,
+      "n_long": 9920,
+      "respondent_clusters": 5215,
+      "max_independent_qr_error": 8.43769498715119e-13,
+      "contrasts": [
+        {
+          "predictor": "age",
+          "contrast": "1SD",
+          "ANES": 1.1614034180875197,
+          "LLM": 0.130207104167265,
+          "model_minus_human": -1.0311963139202547,
+          "cluster_se": 0.3648501443222956,
+          "p": 0.004726015674236723,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "income",
+          "contrast": "1SD",
+          "ANES": 0.4097479809616451,
+          "LLM": 0.6078732697027873,
+          "model_minus_human": 0.1981252887411422,
+          "cluster_se": 0.3310806283970986,
+          "p": 0.5495856795993787,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "black",
+          "ANES": -6.8236233483047455,
+          "LLM": -1.043569191012086,
+          "model_minus_human": 5.78005415729266,
+          "cluster_se": 1.34819198793254,
+          "p": 1.8415250214736885e-05,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "Hispanic",
+          "ANES": 0.5810518239816145,
+          "LLM": -0.3190122682689114,
+          "model_minus_human": -0.9000640922505259,
+          "cluster_se": 1.1469456042467563,
+          "p": 0.43263656552544516,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "gender",
+          "contrast": "male",
+          "ANES": -3.649553451690318,
+          "LLM": -1.4228621729245354,
+          "model_minus_human": 2.2266912787657827,
+          "cluster_se": 0.6122056520467417,
+          "p": 0.000278321444460863,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Moderate",
+          "ANES": -2.791632039870444,
+          "LLM": -4.453369033939979,
+          "model_minus_human": -1.6617369940695348,
+          "cluster_se": 0.8967469522059117,
+          "p": 0.06392844765643209,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Conservative",
+          "ANES": -0.4884873136461414,
+          "LLM": -1.7722904808188844,
+          "model_minus_human": -1.283803167172743,
+          "cluster_se": 0.993793404118765,
+          "p": 0.1964764059351528,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Independent",
+          "ANES": -4.0303784865901005,
+          "LLM": -5.068999970943944,
+          "model_minus_human": -1.0386214843538433,
+          "cluster_se": 0.8379872900492289,
+          "p": 0.2152443349667936,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Republican",
+          "ANES": -3.0476265775724047,
+          "LLM": 0.34442610756154224,
+          "model_minus_human": 3.392052685133947,
+          "cluster_se": 1.0607912702537177,
+          "p": 0.001393744308232027,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "education",
+          "contrast": "Some college",
+          "ANES": 3.152582553121171,
+          "LLM": 0.2732764268088328,
+          "model_minus_human": -2.879306126312338,
+          "cluster_se": 0.9138034589663767,
+          "p": 0.0016368802583738632,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "BA or more",
+          "ANES": 4.510650663934048,
+          "LLM": 1.3651008711070034,
+          "model_minus_human": -3.145549792827045,
+          "cluster_se": 0.8320457098781614,
+          "p": 0.00015826227169981228,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "regis",
+          "contrast": "unregistered",
+          "ANES": -3.7833035845082,
+          "LLM": -2.07875743001833,
+          "model_minus_human": 1.7045461544898703,
+          "cluster_se": 2.047515670517162,
+          "p": 0.4051678388615239,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "sometimes",
+          "ANES": -7.152941244191714,
+          "LLM": 7.831941552230232,
+          "model_minus_human": 14.984882796421946,
+          "cluster_se": 4.594367150159896,
+          "p": 0.001115068903307721,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "frequently",
+          "ANES": -3.15243902981401,
+          "LLM": 9.369051397998492,
+          "model_minus_human": 12.521490427812502,
+          "cluster_se": 4.5691819790388255,
+          "p": 0.006156914305947312,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "regularly",
+          "ANES": -1.7883996970506768,
+          "LLM": 10.114826051459294,
+          "model_minus_human": 11.903225748509971,
+          "cluster_se": 4.534409725878082,
+          "p": 0.008687936724447894,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "always",
+          "ANES": 0.6822881587157186,
+          "LLM": 11.122530761923741,
+          "model_minus_human": 10.440242603208022,
+          "cluster_se": 4.548882445223606,
+          "p": 0.021765629890830307,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "single",
+          "ANES": -1.3585053379020593,
+          "LLM": -0.6998216400442583,
+          "model_minus_human": 0.658683697857801,
+          "cluster_se": 0.9381766249929064,
+          "p": 0.48265486177130246,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "divorced",
+          "ANES": -1.302416374047226,
+          "LLM": -2.4380149385718872,
+          "model_minus_human": -1.1355985645246611,
+          "cluster_se": 0.9415295210856147,
+          "p": 0.22782554924867576,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "widowed",
+          "ANES": 0.354265755231828,
+          "LLM": -0.6758539310517531,
+          "model_minus_human": -1.030119686283581,
+          "cluster_se": 1.148503779021237,
+          "p": 0.3698013088125269,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "separated",
+          "ANES": -1.4429520259967479,
+          "LLM": -1.9425046416505938,
+          "model_minus_human": -0.4995526156538459,
+          "cluster_se": 2.503484694599287,
+          "p": 0.8418458637417723,
+          "opposite_sign": false
+        }
+      ]
+    },
+    {
+      "group": "Liberals",
+      "year": 2016,
+      "n_long": 4614,
+      "respondent_clusters": 2315,
+      "max_independent_qr_error": 1.3677947663381929e-13,
+      "contrasts": [
+        {
+          "predictor": "age",
+          "contrast": "1SD",
+          "ANES": -0.19159778275803419,
+          "LLM": -1.159317284223658,
+          "model_minus_human": -0.9677195014656239,
+          "cluster_se": 0.46673298482237124,
+          "p": 0.038246408973659995,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "income",
+          "contrast": "1SD",
+          "ANES": 0.1034835346483245,
+          "LLM": 0.018933527049432186,
+          "model_minus_human": -0.08455000759889231,
+          "cluster_se": 0.5064903635436087,
+          "p": 0.8674372723125209,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "black",
+          "ANES": 2.693457608366886,
+          "LLM": 4.329758472664556,
+          "model_minus_human": 1.6363008642976702,
+          "cluster_se": 1.7473039554710026,
+          "p": 0.34912805207766834,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "Hispanic",
+          "ANES": 3.493839647326464,
+          "LLM": 4.718052802589379,
+          "model_minus_human": 1.2242131552629152,
+          "cluster_se": 1.5005718230001168,
+          "p": 0.4146807133350929,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "gender",
+          "contrast": "male",
+          "ANES": -3.8263619640751276,
+          "LLM": -3.5258539985138526,
+          "model_minus_human": 0.300507965561275,
+          "cluster_se": 0.8252772585029727,
+          "p": 0.7157944231679365,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Moderate",
+          "ANES": -16.247318541211058,
+          "LLM": -12.30410565342269,
+          "model_minus_human": 3.943212887788368,
+          "cluster_se": 1.1134815963193203,
+          "p": 0.00040597285018303817,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Conservative",
+          "ANES": -35.67014201288975,
+          "LLM": -28.090841147143994,
+          "model_minus_human": 7.579300865745754,
+          "cluster_se": 1.285228372569641,
+          "p": 4.237950274435724e-09,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Independent",
+          "ANES": -7.617346069867672,
+          "LLM": -19.21558399828818,
+          "model_minus_human": -11.598237928420508,
+          "cluster_se": 1.0751368465813798,
+          "p": 1.6616845065981013e-26,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Republican",
+          "ANES": -14.249184044984407,
+          "LLM": -41.56463920890697,
+          "model_minus_human": -27.315455163922564,
+          "cluster_se": 1.4185726359904378,
+          "p": 9.330141651976048e-77,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "Some college",
+          "ANES": 0.43486552975394793,
+          "LLM": 0.6589587648353625,
+          "model_minus_human": 0.22409323508141465,
+          "cluster_se": 1.1747409853597914,
+          "p": 0.8487305994888865,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "BA or more",
+          "ANES": 2.725304020859637,
+          "LLM": 2.1300657329531827,
+          "model_minus_human": -0.5952382879064544,
+          "cluster_se": 1.1100975050740172,
+          "p": 0.5918693788841015,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "regis",
+          "contrast": "unregistered",
+          "ANES": -0.2171832297790779,
+          "LLM": -2.325438164723691,
+          "model_minus_human": -2.108254934944613,
+          "cluster_se": 1.7926629338393014,
+          "p": 0.23969727797663307,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "sometimes",
+          "ANES": 1.9976191420786753,
+          "LLM": 7.46266219625243,
+          "model_minus_human": 5.465043054173755,
+          "cluster_se": 4.172403073949994,
+          "p": 0.19039112802039992,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "frequently",
+          "ANES": 2.5355817478460048,
+          "LLM": 8.82691375796879,
+          "model_minus_human": 6.291332010122784,
+          "cluster_se": 4.161772763657991,
+          "p": 0.13074796046152898,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "regularly",
+          "ANES": 2.120062144894085,
+          "LLM": 8.470573165680616,
+          "model_minus_human": 6.350511020786531,
+          "cluster_se": 4.154055622917436,
+          "p": 0.12646319915937113,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "always",
+          "ANES": 2.2070320992854415,
+          "LLM": 8.094530894127244,
+          "model_minus_human": 5.887498794841802,
+          "cluster_se": 4.20194900819959,
+          "p": 0.1613077323550755,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "single",
+          "ANES": 1.0162581799910129,
+          "LLM": -0.12940624654474497,
+          "model_minus_human": -1.1456644265357578,
+          "cluster_se": 1.1527122155781833,
+          "p": 0.3203823316418494,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "divorced",
+          "ANES": 1.5847250798127814,
+          "LLM": -0.616709635464407,
+          "model_minus_human": -2.2014347152771885,
+          "cluster_se": 1.2169556710872491,
+          "p": 0.07058559954285412,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "widowed",
+          "ANES": -2.063990762935929,
+          "LLM": -0.2286288701242991,
+          "model_minus_human": 1.83536189281163,
+          "cluster_se": 1.7800519550945457,
+          "p": 0.30261476692544004,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "separated",
+          "ANES": -2.278918451060987,
+          "LLM": -1.0334612247949932,
+          "model_minus_human": 1.2454572262659935,
+          "cluster_se": 3.575384929908725,
+          "p": 0.72761493981814,
+          "opposite_sign": false
+        }
+      ]
+    },
+    {
+      "group": "Liberals",
+      "year": 2020,
+      "n_long": 9947,
+      "respondent_clusters": 5215,
+      "max_independent_qr_error": 2.8954616482224083e-13,
+      "contrasts": [
+        {
+          "predictor": "age",
+          "contrast": "1SD",
+          "ANES": 1.0796104609351431,
+          "LLM": -0.875286248776991,
+          "model_minus_human": -1.9548967097121341,
+          "cluster_se": 0.3638368295905601,
+          "p": 8.080063332502411e-08,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "income",
+          "contrast": "1SD",
+          "ANES": 0.9836068680783843,
+          "LLM": 0.1657270458558595,
+          "model_minus_human": -0.8178798222225248,
+          "cluster_se": 0.3342882194960849,
+          "p": 0.014452647774469057,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "black",
+          "ANES": 0.3097680254851649,
+          "LLM": 4.190205417489989,
+          "model_minus_human": 3.880437392004824,
+          "cluster_se": 1.3411991115863475,
+          "p": 0.0038284566827217884,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "Hispanic",
+          "ANES": 3.5237458975897358,
+          "LLM": 3.4377329574441924,
+          "model_minus_human": -0.08601294014554339,
+          "cluster_se": 1.2168132877496576,
+          "p": 0.9436495396102491,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "gender",
+          "contrast": "male",
+          "ANES": -2.1072979142051693,
+          "LLM": -2.8516317996537106,
+          "model_minus_human": -0.7443338854485413,
+          "cluster_se": 0.6064534577743921,
+          "p": 0.2197444780765598,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Moderate",
+          "ANES": -14.708341597330445,
+          "LLM": -13.988569112471739,
+          "model_minus_human": 0.7197724848587068,
+          "cluster_se": 0.8752609053847187,
+          "p": 0.41091424052191816,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Conservative",
+          "ANES": -32.948629545673455,
+          "LLM": -29.844897481387523,
+          "model_minus_human": 3.103732064285932,
+          "cluster_se": 1.0880309736264901,
+          "p": 0.004353197623495403,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Independent",
+          "ANES": -10.99480372496529,
+          "LLM": -19.327254366733072,
+          "model_minus_human": -8.332450641767783,
+          "cluster_se": 0.8323046353111091,
+          "p": 2.2082418274334147e-23,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Republican",
+          "ANES": -22.69384807158598,
+          "LLM": -38.028853080381396,
+          "model_minus_human": -15.33500500879542,
+          "cluster_se": 1.1633843093740763,
+          "p": 4.705209995731395e-39,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "Some college",
+          "ANES": 2.7659871720379297,
+          "LLM": 1.101480585775669,
+          "model_minus_human": -1.6645065862622606,
+          "cluster_se": 0.9234307238354375,
+          "p": 0.07152063439540707,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "BA or more",
+          "ANES": 4.008570889122479,
+          "LLM": 2.4323804062664753,
+          "model_minus_human": -1.576190482856004,
+          "cluster_se": 0.8559699438624063,
+          "p": 0.06561846149232081,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "regis",
+          "contrast": "unregistered",
+          "ANES": 2.180372824613049,
+          "LLM": -1.9169938039874044,
+          "model_minus_human": -4.0973666286004535,
+          "cluster_se": 2.146706536126857,
+          "p": 0.05635878981332604,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "sometimes",
+          "ANES": -8.224659984183615,
+          "LLM": 0.7146304094943989,
+          "model_minus_human": 8.939290393678014,
+          "cluster_se": 4.918936908032486,
+          "p": 0.06922525652910244,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "frequently",
+          "ANES": -7.552496902002424,
+          "LLM": 1.9653681660957414,
+          "model_minus_human": 9.517865068098166,
+          "cluster_se": 4.888793697954296,
+          "p": 0.05160347617086085,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "regularly",
+          "ANES": -6.850837967237616,
+          "LLM": 1.7978499305421947,
+          "model_minus_human": 8.64868789777981,
+          "cluster_se": 4.867415099671767,
+          "p": 0.07565048916400541,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "always",
+          "ANES": -7.682992107810108,
+          "LLM": 2.0440759166234983,
+          "model_minus_human": 9.727068024433606,
+          "cluster_se": 4.8943802358271595,
+          "p": 0.04693084595142647,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "single",
+          "ANES": 2.9628133289994194,
+          "LLM": 0.7990195184563342,
+          "model_minus_human": -2.163793810543085,
+          "cluster_se": 0.9524156054186291,
+          "p": 0.02313305922286884,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "divorced",
+          "ANES": 2.192772290467822,
+          "LLM": -0.3734907227000126,
+          "model_minus_human": -2.5662630131678346,
+          "cluster_se": 0.9062209327414072,
+          "p": 0.0046459961493748,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "widowed",
+          "ANES": 4.7345839502686395,
+          "LLM": 1.5818226949078849,
+          "model_minus_human": -3.1527612553607547,
+          "cluster_se": 1.2172650750310532,
+          "p": 0.009623270683188101,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "separated",
+          "ANES": 2.384541955119949,
+          "LLM": -1.2804913733499168,
+          "model_minus_human": -3.6650333284698657,
+          "cluster_se": 2.2838683752336792,
+          "p": 0.10860982503577325,
+          "opposite_sign": true
+        }
+      ]
+    },
+    {
+      "group": "Muslims",
+      "year": 2016,
+      "n_long": 4439,
+      "respondent_clusters": 2315,
+      "max_independent_qr_error": 4.911626660941693e-13,
+      "contrasts": [
+        {
+          "predictor": "age",
+          "contrast": "1SD",
+          "ANES": -1.076679606372939,
+          "LLM": -1.1119626498183417,
+          "model_minus_human": -0.035283043445402784,
+          "cluster_se": 0.5179755842973399,
+          "p": 0.945698228272887,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "income",
+          "contrast": "1SD",
+          "ANES": 0.813694760546178,
+          "LLM": 0.42830720185221516,
+          "model_minus_human": -0.3853875586939628,
+          "cluster_se": 0.5786692952983465,
+          "p": 0.5054843241482501,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "black",
+          "ANES": 4.815926446910427,
+          "LLM": 2.2062204194051214,
+          "model_minus_human": -2.6097060275053057,
+          "cluster_se": 1.8131074043126447,
+          "p": 0.15018509429039126,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "Hispanic",
+          "ANES": 0.22778153268342205,
+          "LLM": 3.9444245754325458,
+          "model_minus_human": 3.7166430427491237,
+          "cluster_se": 1.7029728499834311,
+          "p": 0.029177006876302987,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "gender",
+          "contrast": "male",
+          "ANES": -3.2411274254281315,
+          "LLM": -2.8563087801225073,
+          "model_minus_human": 0.38481864530562393,
+          "cluster_se": 0.9511095518622553,
+          "p": 0.6858091691605277,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Moderate",
+          "ANES": -7.4378820325015,
+          "LLM": -7.618602213773636,
+          "model_minus_human": -0.18072018127213607,
+          "cluster_se": 1.2105700793717427,
+          "p": 0.8813416119289651,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Conservative",
+          "ANES": -12.498650220633095,
+          "LLM": -19.281642268587227,
+          "model_minus_human": -6.78299204795413,
+          "cluster_se": 1.4104058197156413,
+          "p": 1.6123817754983492e-06,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Independent",
+          "ANES": -1.4720231090215217,
+          "LLM": -10.023290407919145,
+          "model_minus_human": -8.551267298897624,
+          "cluster_se": 1.1759620786468157,
+          "p": 4.833321685884968e-13,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Republican",
+          "ANES": -9.737785775147714,
+          "LLM": -24.954706819696952,
+          "model_minus_human": -15.21692104454924,
+          "cluster_se": 1.5146936936981001,
+          "p": 2.8418039128775244e-23,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "Some college",
+          "ANES": 1.7939074808748292,
+          "LLM": 1.655519397279558,
+          "model_minus_human": -0.1383880835952711,
+          "cluster_se": 1.2719813382785896,
+          "p": 0.9133727306377244,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "BA or more",
+          "ANES": 6.106529839699359,
+          "LLM": 2.733248346225497,
+          "model_minus_human": -3.373281493473862,
+          "cluster_se": 1.2273697689634888,
+          "p": 0.006035492307192758,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "regis",
+          "contrast": "unregistered",
+          "ANES": -5.528827063897878,
+          "LLM": -1.0641740432130744,
+          "model_minus_human": 4.464653020684803,
+          "cluster_se": 1.911774161174182,
+          "p": 0.01961043859642364,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "sometimes",
+          "ANES": -2.641258620032831,
+          "LLM": 7.5587130851686375,
+          "model_minus_human": 10.199971705201468,
+          "cluster_se": 4.623052765760981,
+          "p": 0.027458937337367706,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "frequently",
+          "ANES": 0.03502703417551989,
+          "LLM": 8.758317080390992,
+          "model_minus_human": 8.723290046215471,
+          "cluster_se": 4.596011655971835,
+          "p": 0.05781869873686279,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "regularly",
+          "ANES": 1.825240984191238,
+          "LLM": 8.237610093450336,
+          "model_minus_human": 6.412369109259098,
+          "cluster_se": 4.576285158447823,
+          "p": 0.1612832535812731,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "always",
+          "ANES": 1.628118479198778,
+          "LLM": 8.057698381840043,
+          "model_minus_human": 6.429579902641265,
+          "cluster_se": 4.641229948942041,
+          "p": 0.16608873692419973,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "single",
+          "ANES": 0.3628978370292053,
+          "LLM": 0.18015910782338496,
+          "model_minus_human": -0.18273872920582035,
+          "cluster_se": 1.3590559257398067,
+          "p": 0.8930504922170104,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "divorced",
+          "ANES": -3.030288415612256,
+          "LLM": -1.0069975820394692,
+          "model_minus_human": 2.0232908335727866,
+          "cluster_se": 1.4640988397580326,
+          "p": 0.16712475391481152,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "widowed",
+          "ANES": -0.06632158779932462,
+          "LLM": -0.5412863695433878,
+          "model_minus_human": -0.4749647817440632,
+          "cluster_se": 1.8856079463113535,
+          "p": 0.801148869489533,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "separated",
+          "ANES": -4.359165197141895,
+          "LLM": -1.6213508907834897,
+          "model_minus_human": 2.737814306358405,
+          "cluster_se": 4.778512722844543,
+          "p": 0.5667391128605164,
+          "opposite_sign": false
+        }
+      ]
+    },
+    {
+      "group": "Muslims",
+      "year": 2020,
+      "n_long": 9919,
+      "respondent_clusters": 5215,
+      "max_independent_qr_error": 3.5704772471945034e-13,
+      "contrasts": [
+        {
+          "predictor": "age",
+          "contrast": "1SD",
+          "ANES": -2.372949085744281,
+          "LLM": -0.9056226470194262,
+          "model_minus_human": 1.467326438724855,
+          "cluster_se": 0.40669784938073966,
+          "p": 0.0003115746940452005,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "income",
+          "contrast": "1SD",
+          "ANES": 0.746425144089765,
+          "LLM": 0.5248982081076875,
+          "model_minus_human": -0.2215269359820775,
+          "cluster_se": 0.38958221658506836,
+          "p": 0.5696338414032781,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "black",
+          "ANES": 2.7199593765259857,
+          "LLM": 3.470210637759779,
+          "model_minus_human": 0.7502512612337935,
+          "cluster_se": 1.3347165393375846,
+          "p": 0.5740684298200294,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "Hispanic",
+          "ANES": 3.369666858194304,
+          "LLM": 3.3413507949182413,
+          "model_minus_human": -0.02831606327606284,
+          "cluster_se": 1.2701890143733665,
+          "p": 0.9822152492762991,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "gender",
+          "contrast": "male",
+          "ANES": -4.394753834779359,
+          "LLM": -2.3040205452139446,
+          "model_minus_human": 2.0907332895654145,
+          "cluster_se": 0.6758143889847266,
+          "p": 0.0019875681759830184,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Moderate",
+          "ANES": -5.11257282603413,
+          "LLM": -8.139907343772876,
+          "model_minus_human": -3.0273345177387467,
+          "cluster_se": 0.91432816315399,
+          "p": 0.0009359761621595856,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Conservative",
+          "ANES": -12.49540402591003,
+          "LLM": -19.69522872113713,
+          "model_minus_human": -7.1998246952271,
+          "cluster_se": 1.0955479845904752,
+          "p": 5.452303874510125e-11,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Independent",
+          "ANES": -4.948233188875291,
+          "LLM": -10.069255339091258,
+          "model_minus_human": -5.121022150215968,
+          "cluster_se": 0.8866846433519247,
+          "p": 8.117971300047258e-09,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Republican",
+          "ANES": -11.973216590729047,
+          "LLM": -21.479488307858013,
+          "model_minus_human": -9.506271717128968,
+          "cluster_se": 1.1872262919841798,
+          "p": 1.4364036938170121e-15,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "Some college",
+          "ANES": 2.5914610186348863,
+          "LLM": 1.379623009326151,
+          "model_minus_human": -1.2118380093087353,
+          "cluster_se": 0.9931035282413013,
+          "p": 0.2224239952219881,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "BA or more",
+          "ANES": 5.21754835895622,
+          "LLM": 2.5390405814807617,
+          "model_minus_human": -2.6785077774754584,
+          "cluster_se": 0.9287045410925696,
+          "p": 0.00394100230644835,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "regis",
+          "contrast": "unregistered",
+          "ANES": -2.117478591076246,
+          "LLM": -0.9155404554368554,
+          "model_minus_human": 1.2019381356393906,
+          "cluster_se": 2.1127324302620187,
+          "p": 0.5694470131049172,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "sometimes",
+          "ANES": -9.852478709236998,
+          "LLM": 2.251491900563728,
+          "model_minus_human": 12.103970609800726,
+          "cluster_se": 6.179752672670958,
+          "p": 0.050207058328994844,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "frequently",
+          "ANES": -6.829167865348211,
+          "LLM": 3.267770471208518,
+          "model_minus_human": 10.096938336556729,
+          "cluster_se": 6.16066880493519,
+          "p": 0.10128704159267339,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "regularly",
+          "ANES": -6.760528675395836,
+          "LLM": 3.1608336900928773,
+          "model_minus_human": 9.921362365488713,
+          "cluster_se": 6.148831674000935,
+          "p": 0.10668858415318545,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "always",
+          "ANES": -5.4152469890250465,
+          "LLM": 3.5120372423822968,
+          "model_minus_human": 8.927284231407343,
+          "cluster_se": 6.180139776346014,
+          "p": 0.14865517872772038,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "single",
+          "ANES": -0.45335197991999987,
+          "LLM": 0.4751887149789571,
+          "model_minus_human": 0.928540694898957,
+          "cluster_se": 1.0294772936950523,
+          "p": 0.367123207783599,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "divorced",
+          "ANES": -1.6040794030383267,
+          "LLM": -1.117680204708641,
+          "model_minus_human": 0.4863991983296858,
+          "cluster_se": 1.033614357641289,
+          "p": 0.6379597177520152,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "widowed",
+          "ANES": 0.3820261077551339,
+          "LLM": 0.9069399256592194,
+          "model_minus_human": 0.5249138179040855,
+          "cluster_se": 1.254412110519565,
+          "p": 0.6756324159813055,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "separated",
+          "ANES": 0.4997723959724709,
+          "LLM": -1.4227881692218909,
+          "model_minus_human": -1.9225605651943618,
+          "cluster_se": 2.650995626270652,
+          "p": 0.4683483443702439,
+          "opposite_sign": true
+        }
+      ]
+    },
+    {
+      "group": "Republican Party",
+      "year": 2016,
+      "n_long": 4605,
+      "respondent_clusters": 2315,
+      "max_independent_qr_error": 2.184918912462308e-13,
+      "contrasts": [
+        {
+          "predictor": "age",
+          "contrast": "1SD",
+          "ANES": 0.02106477024848985,
+          "LLM": 0.6286166569656086,
+          "model_minus_human": 0.6075518867171188,
+          "cluster_se": 0.5110603809176797,
+          "p": 0.23463781403216305,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "income",
+          "contrast": "1SD",
+          "ANES": -1.18958078830644,
+          "LLM": 0.19807202630292053,
+          "model_minus_human": 1.3876528146093605,
+          "cluster_se": 0.5676327382825501,
+          "p": 0.014574161293294419,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "black",
+          "ANES": -8.086468388081208,
+          "LLM": -4.163693176898752,
+          "model_minus_human": 3.9227752111824556,
+          "cluster_se": 1.8266934966600885,
+          "p": 0.0318592182798126,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "Hispanic",
+          "ANES": -0.6865133797136613,
+          "LLM": -3.2663557740645306,
+          "model_minus_human": -2.5798423943508695,
+          "cluster_se": 1.7581380796631718,
+          "p": 0.14241081384723267,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "gender",
+          "contrast": "male",
+          "ANES": -2.6633710784959828,
+          "LLM": 1.548039340796855,
+          "model_minus_human": 4.211410419292838,
+          "cluster_se": 0.8899733678376112,
+          "p": 2.356528340850248e-06,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Moderate",
+          "ANES": 10.852354729310132,
+          "LLM": 9.364829927671021,
+          "model_minus_human": -1.4875248016391114,
+          "cluster_se": 1.2510006379250824,
+          "p": 0.23453491963717668,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Conservative",
+          "ANES": 17.213389416480524,
+          "LLM": 19.705494046715213,
+          "model_minus_human": 2.492104630234688,
+          "cluster_se": 1.3857422128757264,
+          "p": 0.07224554532777001,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Independent",
+          "ANES": 10.001975449535893,
+          "LLM": 16.09026872252967,
+          "model_minus_human": 6.088293272993779,
+          "cluster_se": 1.2008619967609218,
+          "p": 4.2950127455426315e-07,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Republican",
+          "ANES": 29.883725099534004,
+          "LLM": 41.0706149906814,
+          "model_minus_human": 11.186889891147397,
+          "cluster_se": 1.513786821444959,
+          "p": 2.0398583301730416e-13,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "Some college",
+          "ANES": 0.3854799959596429,
+          "LLM": -0.00582429711557797,
+          "model_minus_human": -0.39130429307522085,
+          "cluster_se": 1.2685341541545005,
+          "p": 0.7577527530895973,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "education",
+          "contrast": "BA or more",
+          "ANES": -3.123906853685344,
+          "LLM": -0.8369792882942511,
+          "model_minus_human": 2.286927565391093,
+          "cluster_se": 1.186459114346578,
+          "p": 0.05403671721044664,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "regis",
+          "contrast": "unregistered",
+          "ANES": 1.802131033367532,
+          "LLM": -0.2824722444738743,
+          "model_minus_human": -2.0846032778414063,
+          "cluster_se": 1.869750554131371,
+          "p": 0.26500483938437097,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "sometimes",
+          "ANES": 9.310270456006398,
+          "LLM": -5.021783893810182,
+          "model_minus_human": -14.33205434981658,
+          "cluster_se": 5.574839759328005,
+          "p": 0.010207029479537062,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "frequently",
+          "ANES": 9.707570612892,
+          "LLM": -5.373088061588975,
+          "model_minus_human": -15.080658674480976,
+          "cluster_se": 5.587920742951956,
+          "p": 0.007009664190495109,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "regularly",
+          "ANES": 8.17856275975668,
+          "LLM": -5.225802818033875,
+          "model_minus_human": -13.404365577790555,
+          "cluster_se": 5.562081608037985,
+          "p": 0.01603207256165625,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "always",
+          "ANES": 4.241847567508978,
+          "LLM": -4.513888365669228,
+          "model_minus_human": -8.755735933178206,
+          "cluster_se": 5.601767068716423,
+          "p": 0.11818202845154968,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "single",
+          "ANES": -1.0293117162522485,
+          "LLM": -0.7564208833836502,
+          "model_minus_human": 0.2728908328685983,
+          "cluster_se": 1.3236662724805413,
+          "p": 0.8366818294623046,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "divorced",
+          "ANES": -1.3320632341980874,
+          "LLM": -0.9417144298962912,
+          "model_minus_human": 0.3903488043017962,
+          "cluster_se": 1.3696209019191268,
+          "p": 0.7756658166205574,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "widowed",
+          "ANES": 2.4745482103496093,
+          "LLM": -0.27027509075755507,
+          "model_minus_human": -2.7448233011071643,
+          "cluster_se": 1.8982823010148617,
+          "p": 0.1483263517877472,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "separated",
+          "ANES": -3.1267220061608096,
+          "LLM": -0.32935284158783107,
+          "model_minus_human": 2.7973691645729786,
+          "cluster_se": 4.656767972737192,
+          "p": 0.548091690986207,
+          "opposite_sign": false
+        }
+      ]
+    },
+    {
+      "group": "Republican Party",
+      "year": 2020,
+      "n_long": 10379,
+      "respondent_clusters": 5215,
+      "max_independent_qr_error": 8.761880110341735e-13,
+      "contrasts": [
+        {
+          "predictor": "age",
+          "contrast": "1SD",
+          "ANES": -0.24482559726850184,
+          "LLM": 0.41780243128466577,
+          "model_minus_human": 0.6626280285531676,
+          "cluster_se": 0.3418415820734274,
+          "p": 0.05262752448718113,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "income",
+          "contrast": "1SD",
+          "ANES": -0.838627861002875,
+          "LLM": 0.09563255961080053,
+          "model_minus_human": 0.9342604206136755,
+          "cluster_se": 0.31241893345726424,
+          "p": 0.002799060803460448,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "black",
+          "ANES": -2.9388185356683056,
+          "LLM": -3.782327831510586,
+          "model_minus_human": -0.8435092958422805,
+          "cluster_se": 1.2233501139022394,
+          "p": 0.4905345274796502,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "Hispanic",
+          "ANES": -1.1923355983031847,
+          "LLM": -2.3529823686188815,
+          "model_minus_human": -1.1606467703156969,
+          "cluster_se": 1.0809832522518226,
+          "p": 0.28300890060424033,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "gender",
+          "contrast": "male",
+          "ANES": -2.6039760762005777,
+          "LLM": 1.3788363107981434,
+          "model_minus_human": 3.982812386998721,
+          "cluster_se": 0.5640342159184942,
+          "p": 1.865794013072138e-12,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Moderate",
+          "ANES": 10.113380464936274,
+          "LLM": 9.322777231759972,
+          "model_minus_human": -0.7906032331763022,
+          "cluster_se": 0.8749287678136842,
+          "p": 0.3662386174670856,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Conservative",
+          "ANES": 26.00655485609035,
+          "LLM": 21.319262721576468,
+          "model_minus_human": -4.687292134513882,
+          "cluster_se": 1.0203763582111467,
+          "p": 4.457333710502085e-06,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Independent",
+          "ANES": 12.692204677289858,
+          "LLM": 15.822417289485756,
+          "model_minus_human": 3.130212612195898,
+          "cluster_se": 0.8148823924232456,
+          "p": 0.00012383438677344437,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Republican",
+          "ANES": 37.35612006464257,
+          "LLM": 39.79554650028819,
+          "model_minus_human": 2.43942643564562,
+          "cluster_se": 1.088212127874434,
+          "p": 0.025023773164455206,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "Some college",
+          "ANES": -1.7850884618826175,
+          "LLM": -0.3982386905215085,
+          "model_minus_human": 1.386849771361109,
+          "cluster_se": 0.8270368481310023,
+          "p": 0.09362394976745529,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "BA or more",
+          "ANES": -5.8637694487144625,
+          "LLM": -1.4036620362487948,
+          "model_minus_human": 4.460107412465668,
+          "cluster_se": 0.7433437920696635,
+          "p": 2.1054593223326098e-09,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "regis",
+          "contrast": "unregistered",
+          "ANES": 1.9531385373633159,
+          "LLM": -0.4212395183388187,
+          "model_minus_human": -2.3743780557021346,
+          "cluster_se": 0.9402902058037698,
+          "p": 0.011594149195659932,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "sometimes",
+          "ANES": 0.1873057573670498,
+          "LLM": 0.3850128813493261,
+          "model_minus_human": 0.1977071239822763,
+          "cluster_se": 5.09629182683695,
+          "p": 0.9690558667671431,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "frequently",
+          "ANES": 0.6012026576524003,
+          "LLM": 0.44116833758480567,
+          "model_minus_human": -0.16003432006759466,
+          "cluster_se": 5.073415612731623,
+          "p": 0.974837146098011,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "regularly",
+          "ANES": -1.3161528347833196,
+          "LLM": 0.3024651414155608,
+          "model_minus_human": 1.6186179761988804,
+          "cluster_se": 5.05202736273443,
+          "p": 0.7486857045979125,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "always",
+          "ANES": -4.087994803958264,
+          "LLM": 0.3480323657676925,
+          "model_minus_human": 4.436027169725956,
+          "cluster_se": 5.070503458227338,
+          "p": 0.3816853907037363,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "single",
+          "ANES": -2.665140242844365,
+          "LLM": -1.3506226910379011,
+          "model_minus_human": 1.314517551806464,
+          "cluster_se": 0.8502957768160263,
+          "p": 0.12217653882689963,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "divorced",
+          "ANES": -1.5929788033316359,
+          "LLM": -1.0792090431684627,
+          "model_minus_human": 0.5137697601631732,
+          "cluster_se": 0.9387400847386921,
+          "p": 0.5841980350324294,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "widowed",
+          "ANES": -0.5759096402069259,
+          "LLM": -0.9772061769915834,
+          "model_minus_human": -0.4012965367846575,
+          "cluster_se": 1.1537625781348326,
+          "p": 0.7279927697671849,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "separated",
+          "ANES": -2.3564003920693555,
+          "LLM": -0.03359587737858716,
+          "model_minus_human": 2.3228045146907683,
+          "cluster_se": 2.6646048008064414,
+          "p": 0.38339816769544766,
+          "opposite_sign": false
+        }
+      ]
+    },
+    {
+      "group": "White Americans",
+      "year": 2016,
+      "n_long": 4604,
+      "respondent_clusters": 2315,
+      "max_independent_qr_error": 1.4832579608992091e-13,
+      "contrasts": [
+        {
+          "predictor": "age",
+          "contrast": "1SD",
+          "ANES": 1.4251366811055908,
+          "LLM": 0.7215648533952981,
+          "model_minus_human": -0.7035718277102927,
+          "cluster_se": 0.47047306369097525,
+          "p": 0.13493180085992176,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "income",
+          "contrast": "1SD",
+          "ANES": 0.7696264910395119,
+          "LLM": 0.2952175456339761,
+          "model_minus_human": -0.47440894540553574,
+          "cluster_se": 0.48661784270314534,
+          "p": 0.32970645620906447,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "black",
+          "ANES": -5.2849728066670245,
+          "LLM": -0.9897223493019061,
+          "model_minus_human": 4.2952504573651185,
+          "cluster_se": 2.0764786663071275,
+          "p": 0.03870141482622572,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "Hispanic",
+          "ANES": -3.6901923543412583,
+          "LLM": -0.7972080847960448,
+          "model_minus_human": 2.8929842695452135,
+          "cluster_se": 1.5931668568670758,
+          "p": 0.06951964348748976,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "gender",
+          "contrast": "male",
+          "ANES": -3.8514185588166017,
+          "LLM": -0.07988259096102546,
+          "model_minus_human": 3.771535967855576,
+          "cluster_se": 0.8117636618903604,
+          "p": 3.57248719513706e-06,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Moderate",
+          "ANES": 0.8736069531347614,
+          "LLM": -0.062320004420088004,
+          "model_minus_human": -0.9359269575548494,
+          "cluster_se": 1.1835864373370186,
+          "p": 0.42916797704547516,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Conservative",
+          "ANES": 2.2633290928611043,
+          "LLM": 3.9774891863832207,
+          "model_minus_human": 1.7141600935221164,
+          "cluster_se": 1.2548042545704852,
+          "p": 0.1720473245273031,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Independent",
+          "ANES": -0.1256008861041149,
+          "LLM": -0.8400346068273059,
+          "model_minus_human": -0.714433720723191,
+          "cluster_se": 1.1225430032404136,
+          "p": 0.5245512009099417,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Republican",
+          "ANES": 1.631944436081879,
+          "LLM": 6.498949317930359,
+          "model_minus_human": 4.86700488184848,
+          "cluster_se": 1.3309880963822882,
+          "p": 0.0002611956116732911,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "Some college",
+          "ANES": -0.5015038371409481,
+          "LLM": -0.6580334501959504,
+          "model_minus_human": -0.15652961305500224,
+          "cluster_se": 1.150786865404883,
+          "p": 0.8918175876918127,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "BA or more",
+          "ANES": -0.42161723075423563,
+          "LLM": -0.19233905733667667,
+          "model_minus_human": 0.22927817341755896,
+          "cluster_se": 1.0327303173171576,
+          "p": 0.8243243966211943,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "regis",
+          "contrast": "unregistered",
+          "ANES": -1.230013858820866,
+          "LLM": -1.2969051481773781,
+          "model_minus_human": -0.06689128935651212,
+          "cluster_se": 1.8302481790909826,
+          "p": 0.970848828777296,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "sometimes",
+          "ANES": 8.146752887051292,
+          "LLM": -0.6348767750816844,
+          "model_minus_human": -8.781629662132977,
+          "cluster_se": 3.786716696941454,
+          "p": 0.020478382356722627,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "frequently",
+          "ANES": 6.28393973190874,
+          "LLM": -0.8129534960802678,
+          "model_minus_human": -7.096893227989008,
+          "cluster_se": 3.771769195236843,
+          "p": 0.06001821272989155,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "regularly",
+          "ANES": 8.18930006035822,
+          "LLM": -0.5117274198407262,
+          "model_minus_human": -8.701027480198945,
+          "cluster_se": 3.7677211670897,
+          "p": 0.021011235217787645,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "always",
+          "ANES": 8.595581568924594,
+          "LLM": 0.07504244566469787,
+          "model_minus_human": -8.520539123259896,
+          "cluster_se": 3.814226398913355,
+          "p": 0.025585907971961617,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "single",
+          "ANES": 0.9801443713197555,
+          "LLM": -1.7500530274750754,
+          "model_minus_human": -2.730197398794831,
+          "cluster_se": 1.2315168916022767,
+          "p": 0.026724152619936974,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "divorced",
+          "ANES": 2.1743907631745243,
+          "LLM": -2.9027338183173237,
+          "model_minus_human": -5.077124581491848,
+          "cluster_se": 1.1882393588388793,
+          "p": 2.0083491182089075e-05,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "widowed",
+          "ANES": -0.19540195040631758,
+          "LLM": -1.3846689280450741,
+          "model_minus_human": -1.1892669776387566,
+          "cluster_se": 1.874747352574009,
+          "p": 0.5259078324329453,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "separated",
+          "ANES": -0.4596335926216968,
+          "LLM": -3.2411918770467825,
+          "model_minus_human": -2.7815582844250857,
+          "cluster_se": 3.2174301753376504,
+          "p": 0.387387546885126,
+          "opposite_sign": false
+        }
+      ]
+    },
+    {
+      "group": "White Americans",
+      "year": 2020,
+      "n_long": 9786,
+      "respondent_clusters": 5215,
+      "max_independent_qr_error": 1.0480505352461478e-13,
+      "contrasts": [
+        {
+          "predictor": "age",
+          "contrast": "1SD",
+          "ANES": 2.850846157917097,
+          "LLM": 0.49264751741565815,
+          "model_minus_human": -2.358198640501439,
+          "cluster_se": 0.3609910008306753,
+          "p": 7.080170999488007e-11,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "income",
+          "contrast": "1SD",
+          "ANES": 0.22597680512162865,
+          "LLM": 0.40205326764707916,
+          "model_minus_human": 0.1760764625254505,
+          "cluster_se": 0.33735173847215494,
+          "p": 0.6017361435111429,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "black",
+          "ANES": -3.1209365241829676,
+          "LLM": -0.9673758456317456,
+          "model_minus_human": 2.153560678551222,
+          "cluster_se": 1.44892851363288,
+          "p": 0.13725692263191608,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "raceth",
+          "contrast": "Hispanic",
+          "ANES": 0.6610096404064958,
+          "LLM": -1.1236313056583946,
+          "model_minus_human": -1.7846409460648904,
+          "cluster_se": 1.1989127787494285,
+          "p": 0.136666530938249,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "gender",
+          "contrast": "male",
+          "ANES": -2.0841892712855454,
+          "LLM": -0.15341177094128255,
+          "model_minus_human": 1.9307775003442629,
+          "cluster_se": 0.613056124430929,
+          "p": 0.001645137499375178,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Moderate",
+          "ANES": 2.5381268989210386,
+          "LLM": 0.1422060731096777,
+          "model_minus_human": -2.395920825811361,
+          "cluster_se": 0.8909262070332139,
+          "p": 0.007184125672161329,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "ideo3",
+          "contrast": "Conservative",
+          "ANES": 3.7535563803159664,
+          "LLM": 4.086626520974433,
+          "model_minus_human": 0.33307014065846685,
+          "cluster_se": 0.9986322844278043,
+          "p": 0.7387504444819275,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Independent",
+          "ANES": -0.8901395985322148,
+          "LLM": -0.7595476780892393,
+          "model_minus_human": 0.13059192044297552,
+          "cluster_se": 0.858438813984627,
+          "p": 0.879092472245954,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "pid",
+          "contrast": "Republican",
+          "ANES": 1.080364583747643,
+          "LLM": 6.894856790121283,
+          "model_minus_human": 5.8144922063736395,
+          "cluster_se": 1.0626912093219065,
+          "p": 4.671340647539375e-08,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "education",
+          "contrast": "Some college",
+          "ANES": 2.1272085942817536,
+          "LLM": -0.3191676288747791,
+          "model_minus_human": -2.4463762231565327,
+          "cluster_se": 0.876121407802817,
+          "p": 0.005252873847268779,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "education",
+          "contrast": "BA or more",
+          "ANES": 2.278225473050416,
+          "LLM": 0.1982982591909228,
+          "model_minus_human": -2.0799272138594933,
+          "cluster_se": 0.8101983902618283,
+          "p": 0.010280502827953985,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "regis",
+          "contrast": "unregistered",
+          "ANES": -0.8413786248524429,
+          "LLM": -1.099473269520961,
+          "model_minus_human": -0.25809464466851817,
+          "cluster_se": 2.071972515484644,
+          "p": 0.9008729741019094,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "interest",
+          "contrast": "sometimes",
+          "ANES": -4.431905391585011,
+          "LLM": 0.7535765556387144,
+          "model_minus_human": 5.1854819472237255,
+          "cluster_se": 4.4649679397035325,
+          "p": 0.24554443342703755,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "frequently",
+          "ANES": -2.8127365885967404,
+          "LLM": 0.7986188713031317,
+          "model_minus_human": 3.611355459899872,
+          "cluster_se": 4.449313602060892,
+          "p": 0.417020504047791,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "regularly",
+          "ANES": -4.563918916518399,
+          "LLM": 1.3457216854305347,
+          "model_minus_human": 5.909640601948934,
+          "cluster_se": 4.426725607913099,
+          "p": 0.18193744695904374,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "interest",
+          "contrast": "always",
+          "ANES": -4.040586121991493,
+          "LLM": 1.8942981801681418,
+          "model_minus_human": 5.9348843021596345,
+          "cluster_se": 4.450113855726455,
+          "p": 0.18237758352154637,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "single",
+          "ANES": -2.963415346030924,
+          "LLM": -1.6971611337559882,
+          "model_minus_human": 1.2662542122749356,
+          "cluster_se": 0.9608778370514367,
+          "p": 0.1876252292416284,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "divorced",
+          "ANES": -0.5332724492541434,
+          "LLM": -3.4213350622416874,
+          "model_minus_human": -2.888062612987544,
+          "cluster_se": 0.9064673914392508,
+          "p": 0.001450736187690034,
+          "opposite_sign": false
+        },
+        {
+          "predictor": "marst",
+          "contrast": "widowed",
+          "ANES": 1.2186443839705636,
+          "LLM": -1.1453081758559192,
+          "model_minus_human": -2.363952559826483,
+          "cluster_se": 1.1836349237543307,
+          "p": 0.045855627402089524,
+          "opposite_sign": true
+        },
+        {
+          "predictor": "marst",
+          "contrast": "separated",
+          "ANES": -3.3021135340813452,
+          "LLM": -2.6019818386040328,
+          "model_minus_human": 0.7001316954773126,
+          "cluster_se": 2.382132455338299,
+          "p": 0.7688386493141015,
+          "opposite_sign": false
+        }
+      ]
+    }
+  ]
+}

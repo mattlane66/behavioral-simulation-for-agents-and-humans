@@ -1,0 +1,50 @@
+{
+  "dataset_revision": "048481111a4425ed83dc0eacf15f8431f252b21a",
+  "verified_row_count": 2901390,
+  "verified_study_count": 210,
+  "official_study_split_counts": [
+    170,
+    40
+  ],
+  "calibration_responses": 243692,
+  "holdout_responses": 238950,
+  "holdout_cells_omitted": {
+    "UNDEFINED_HOLDOUT_RANGE": 2
+  },
+  "holdout_responses_omitted": {
+    "UNDEFINED_HOLDOUT_RANGE": 36
+  },
+  "baselines": {
+    "CELL_MEDIAN": {
+      "individual_accuracy": 0.7564865973407288,
+      "distribution_distance": 0.2399442516303129,
+      "n_studies": 40,
+      "n_cells": 801,
+      "n_responses": 238914
+    },
+    "CALIBRATION_DISTRIBUTION_DRAW": {
+      "individual_accuracy": 0.6804947728431203,
+      "distribution_distance": 0.034612055547964454,
+      "n_studies": 40,
+      "n_cells": 801,
+      "n_responses": 238914
+    }
+  },
+  "limits": "Within-study participant holdout in the 40 designated studies. No fine-tuned model replay, calibration claim for an LLM, or unseen-study prediction.",
+  "source_reference_comparators": {
+    "method": "SOCSCI210_PROCEEDINGS_SECTION_5_2_REFERENCE_COMPARATORS",
+    "draws_per_cell": 100,
+    "seed": 20261130,
+    "uniform_individual_accuracy": 0.6103605572376,
+    "uniform_distribution_distance": 0.1963985017172289,
+    "empirical_bootstrap_distance": 0.013161813782974069,
+    "note": "Continuous uniform expectations and seeded within-cell bootstrap. These are reference comparators; original parsing and model replay are separate.",
+    "studies": 40,
+    "cells": 801,
+    "responses": 482568,
+    "undefined_range_omissions": {
+      "cells": 2,
+      "responses": 74
+    }
+  }
+}

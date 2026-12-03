@@ -1,0 +1,34 @@
+{
+  "dataset_revision": "048481111a4425ed83dc0eacf15f8431f252b21a",
+  "verified_row_count": 2901390,
+  "verified_study_count": 210,
+  "official_study_split_counts": [
+    170,
+    40
+  ],
+  "calibration_responses": 243692,
+  "holdout_responses": 238950,
+  "holdout_cells_omitted": {
+    "UNDEFINED_HOLDOUT_RANGE": 2
+  },
+  "holdout_responses_omitted": {
+    "UNDEFINED_HOLDOUT_RANGE": 36
+  },
+  "baselines": {
+    "CELL_MEDIAN": {
+      "individual_accuracy": 0.7564865973407288,
+      "distribution_distance": 0.2399442516303129,
+      "n_studies": 40,
+      "n_cells": 801,
+      "n_responses": 238914
+    },
+    "CALIBRATION_DISTRIBUTION_DRAW": {
+      "individual_accuracy": 0.6804947728431203,
+      "distribution_distance": 0.034612055547964454,
+      "n_studies": 40,
+      "n_cells": 801,
+      "n_responses": 238914
+    }
+  },
+  "limits": "Within-study participant holdout in the 40 designated studies. No fine-tuned model replay, calibration claim for an LLM, or unseen-study prediction."
+}
