@@ -51,3 +51,7 @@ Predeclare:
 - revalidation date/trigger.
 
 A threshold from another product or study is a reference class, not a law.
+
+## SocSci210 subgroup distribution alignment
+
+Use `socsci210_subgroup_parity` in `mathematical_evaluation.py` for matched baseline/candidate predictions on the same held-out observed responses. Declare group definitions, minimum per-group cell count, model/dataset revisions, split and provenance. Rows include unit_id, study_id, condition_id, outcome_id, group (null for unknown), human_outcome, baseline_prediction, candidate_prediction. Common support requires every declared group in a cell, and a positive pooled human range. Equal cell weights within equal study weights. Return both gap after aggregation and aggregated cell gaps, with excluded cells/studies and zero-baseline ratios left undefined. These named conventions do not reproduce the original Figure 5 computation (support/weights unknown). See [Kolluri et al. §5.6](https://arxiv.org/html/2509.05830v1). No evidence-grade promotion.
