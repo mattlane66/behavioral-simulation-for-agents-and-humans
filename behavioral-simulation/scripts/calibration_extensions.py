@@ -295,5 +295,7 @@ def stratified_frame_design(request):
                     "No confidence interval or empirical validity claim."}
 
 
-OPERATIONS={"stratified_frame_design":stratified_frame_design,"isotonic_error_calibration":isotonic_error_calibration,"dimensional_distortion":dimensional_distortion,
+from probability_design import bernoulli_cluster_frame_design
+
+OPERATIONS={"bernoulli_cluster_frame_design":bernoulli_cluster_frame_design,"stratified_frame_design":stratified_frame_design,"isotonic_error_calibration":isotonic_error_calibration,"dimensional_distortion":dimensional_distortion,
             "coefficient_distortion":coefficient_distortion,"fixed_frame_replay":fixed_frame_replay,"fixed_frame_design":fixed_frame_design}

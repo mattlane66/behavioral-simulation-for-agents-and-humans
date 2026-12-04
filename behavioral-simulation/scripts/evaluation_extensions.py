@@ -362,7 +362,14 @@ def socsci210_reference_baselines(request):
                     "These are reference comparators; original parsing and model replay are separate."}
 
 
-OPERATIONS={"socsci210_reference_baselines":socsci210_reference_baselines,
+from socsci210_subgroup import socsci210_subgroup_parity
+from bisbee_diagnostics import rationale_diagnostics, bradley_terry, transfer_f1
+from socsci210_training import socsci210_training_objectives, socsci210_demographic_pairs
+
+OPERATIONS={"socsci210_training_objectives":socsci210_training_objectives,"socsci210_demographic_pairs":socsci210_demographic_pairs,
+            "rationale_diagnostics":rationale_diagnostics,"bradley_terry":bradley_terry,"transfer_f1":transfer_f1,
+            "socsci210_subgroup_parity":socsci210_subgroup_parity,
+            "socsci210_reference_baselines":socsci210_reference_baselines,
             "socsci210_evaluate":socsci210_evaluate,"item_distortion":item_distortion,"retest_accuracy":retest_accuracy,"subgroup_error":subgroup_error,
             "empirical_sampling_baseline":empirical_sampling_baseline,"intervention_effect":intervention_effect,
             "joint_distortion":joint_distortion,"measurement_artifacts":measurement_artifacts,"ppi_allocation":ppi_allocation}
