@@ -67,7 +67,12 @@ def socsci210_subgroup_parity(request):
                        for m,p in (("baseline",b),("candidate",c))}
         if not all(math.isfinite(v) for s in scores.values() for v in s.values()): raise ValueError("Nonfinite normalized distance")
         def gap(m): return max(s[m] for s in scores.values())-min(s[m] for s in scores.values())
-        item={**cell,"scores":scores,"gaps":{m:gap(m) for m in ("baseline","candidate")}}
+        # A lower disparity can result from making every group equally wrong.
+        observed = [row for row in items if row[0] is not None]
+        accuracy = {model: mean(abs(row[column] - row[1]) / width for row in observed)
+                    for model, column in (("baseline", 2), ("candidate", 3))}
+        item={**cell,"scores":scores,"gaps":{m:gap(m) for m in ("baseline","candidate")},
+              "paired_normalized_mae": accuracy}
         retained.append(item); study[key[0]].append(item)
     base={"method":"SOCSCI210_COMMON_SUPPORT_SUBGROUP_AUDIT","attribute":design["attribute"],
           "groups":groups,"min_group_cell_n":min_n,"n_responses":len(rows),"unknown_group_n":unknown_total,
@@ -77,7 +82,7 @@ def socsci210_subgroup_parity(request):
           "retained_cells":retained,"excluded_cells":excluded,
           "limitation":"Matched holdout attested, not proven. Common support may select a nonrepresentative subset. No clipping, no causal or fairness claim; original Figure 5 support and aggregation unresolved."}
     if not retained:
-        return {**base,"status":"INSUFFICIENT_COMMON_SUPPORT","group_scores":None,"aggregate_then_gap":None,"gap_then_aggregate":None}
+        return {**base,"paired_accuracy":None,"status":"INSUFFICIENT_COMMON_SUPPORT","group_scores":None,"aggregate_then_gap":None,"gap_then_aggregate":None}
     models=("baseline","candidate")
     scores={g:{m:mean(mean(cell["scores"][g][m] for cell in cs) for cs in study.values())
                for m in models} for g in groups}
@@ -86,6 +91,10 @@ def socsci210_subgroup_parity(request):
                 "relative_reduction":(b-c)/b if b>0 else None}
     agg={m:max(s[m] for s in scores.values())-min(s[m] for s in scores.values()) for m in models}
     cellagg={m:mean(mean(c["gaps"][m] for c in cs) for cs in study.values()) for m in models}
+    raw_accuracy = {model: mean(mean(cell["paired_normalized_mae"][model] for cell in cs)
+                                for cs in study.values()) for model in models}
     return {**base,"status":"DESCRIPTIVE_COMMON_SUPPORT","group_scores":scores,
+            "paired_accuracy":{"normalized_mae":compare(raw_accuracy["baseline"],raw_accuracy["candidate"]),
+                               "weighting":"EQUAL_STUDIES_THEN_CELLS_THEN_KNOWN_GROUP_UNITS"},
             "aggregate_then_gap":compare(agg["baseline"],agg["candidate"]),
             "gap_then_aggregate":compare(cellagg["baseline"],cellagg["candidate"])}

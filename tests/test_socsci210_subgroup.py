@@ -49,6 +49,17 @@ class SubgroupTests(unittest.TestCase):
                 for m in ("baseline","candidate"):
                     self.assertAlmostEqual(cell["scores"][g][m],float(oracle(y,[r[m+"_prediction"] for r in rows],2)))
 
+    def test_group_gap_can_fall_while_matched_accuracy_gets_worse(self):
+        request = fixture()
+        for row in request["rows"]:
+            row["candidate_prediction"] = row["human_outcome"] + 4
+        result = run(request)["result"]
+        self.assertEqual(0, result["gap_then_aggregate"]["candidate"])
+        accuracy = result["paired_accuracy"]["normalized_mae"]
+        self.assertEqual(.5, accuracy["baseline"])
+        self.assertEqual(2, accuracy["candidate"])
+        self.assertEqual(1.5, accuracy["absolute_change"])
+
     def test_support_missing_and_constant(self):
         q=fixture(); q["rows"][0]["group"]=None
         x=run(q)["result"]
